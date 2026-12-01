@@ -1,0 +1,46 @@
+# Additional revision 4 extension surfaces. All existing IDs and payloads are unchanged.
+struct PluginService @since(4) { name: string; version: u32 = 1; channel: string; description: string; }
+struct PluginServiceEntry @since(4) { plugin: string; service: PluginService; }
+struct PluginProfile @since(4) { enabled: bool; events: u64; eventNanos: u64; maxEventNanos: u64; hostCalls: u64; hostNanos: u64; requestBytes: u64; responseBytes: u64; }
+op ServicePublish = 0x8200 @since(4) @hosts(client) @category(mods) PluginService @doc("Advertise a versioned local service; use directed ModSend on its channel. Registration is scoped to this loaded plugin instance");
+op ServiceRemove = 0x8201 @since(4) @hosts(client) @category(mods) (name: string);
+op ServiceList = 0x8202 @since(4) @hosts(client) @category(mods) (name: string) -> (services: list<PluginServiceEntry>);
+op PluginProfileGet = 0x8203 @since(4) @hosts(client) @category(mods) -> PluginProfile @doc("This instance's completed event wall time and guest-to-host call counters, in nanoseconds");
+op PluginProfileReset = 0x8204 @since(4) @hosts(client) @category(mods);
+op PluginReloadSelf = 0x8205 @since(4) @hosts(client) @permission(Control) @category(mods) @doc("Queue own reload for the next manager scan; never unload inside a guest callback");
+op PluginProfileEnable = 0x8206 @since(4) @hosts(client) @category(mods) (enabled: bool) @doc("Enable opt-in profiling; disabled by default to minimize hot-path overhead");
+struct RuntimeAsset @since(4) { path: string; data: bytes; }
+op RuntimeAssetsReplace = 0x8210 @since(4) @hosts(client) @permission(Files) @category(resources) (assets: list<RuntimeAsset>) @doc("Atomically replace the caller's highest-priority in-memory Bedrock asset layer; up to 8 MiB and 256 files. Empty removes the layer. Resource caches refresh on the main thread");
+op RuntimeAssetsList = 0x8211 @since(4) @hosts(client) @permission(Files) @category(resources) -> (paths: list<string>);
+struct AudioVoiceData @since(4) {
+    name: string; sampleRate: u32 = 48000; channels: u32 = 1; category: AudioCategory = Voice;
+    pcm: bytes; volume: f32 = 1; pitch: f32 = 1; loop: bool = false;
+    positional: bool = false; x: f64 = 0; y: f64 = 0; z: f64 = 0; range: f32 = 16;
+}
+struct AudioVoiceControl @since(4) {
+    id: u64; volume: f32 = 1; pitch: f32 = 1; paused: bool = false;
+    positional: bool = false; x: f64 = 0; y: f64 = 0; z: f64 = 0; range: f32 = 16;
+}
+op AudioVoiceStart = 0x8220 @since(4) @hosts(client) @category(audio) AudioVoiceData -> u64 @doc("Start owned, finite PCM16LE sample, up to 2 MiB. Supports looping, spatialization and category mixer routing");
+op AudioVoiceUpdate = 0x8221 @since(4) @hosts(client) @category(audio) AudioVoiceControl;
+op AudioVoiceSeek = 0x8222 @since(4) @hosts(client) @category(audio) (id: u64, seconds: f32);
+op AudioVoiceStop = 0x8223 @since(4) @hosts(client) @category(audio) (id: u64);
+op AudioVoiceList = 0x8224 @since(4) @hosts(client) @category(audio) -> (ids: list<u64>);
+op AudioMixerGet = 0x8225 @since(4) @hosts(client) @category(audio) -> (gains: list<f32>, activeVoices: u32, deviceOpen: bool) @doc("Effective gains in AudioCategory order; includes plugin mixer multipliers");
+op AudioMixerSet = 0x8226 @since(4) @hosts(client) @permission(Control) @category(audio) (gains: list<f32>) @doc("Ten per-category gain multipliers from 0 to 1, multiplied with user settings and other plugins; empty clears own contribution");
+enum ScreenRoute: u8 @since(4) { Title = 0; Disconnect = 1; Loading = 2; Replay = 3; Credits = 4; Death = 5; Form = 6; Inventory = 7; Pause = 8; Bed = 9; Chat = 10; Asset = 11; }
+struct ScreenReplacement @since(4) { route: ScreenRoute; enabled: bool = true; }
+struct EventScreenReplace @since(4) { route: ScreenRoute; guiWidth: i32; guiHeight: i32; mouseX: f32; mouseY: f32; }
+op ScreenReplace = 0x8230 @since(4) @hosts(client) @permission(Control) @category(ui) ScreenReplacement @doc("Register replacement for an open native screen. Owner must cancel ScreenReplaceFrame each frame to suppress native update/render; Escape always falls back to native UI");
+op ScreenReplaceList = 0x8231 @since(4) @hosts(client) @category(ui) -> (routes: list<ScreenRoute>);
+op ScreenCloseCustom = 0x8232 @since(4) @hosts(client) @category(ui) @doc("Close only your own custom screen");
+event ScreenReplaceFrame = 80 @since(4) @hosts(client) @cancellable @hot @category(ui) EventScreenReplace;
+struct VirtualSection @since(4) { chunkX: i32; chunkZ: i32; sectionY: i32; palette: list<u32>; indices: list<u16>; liquids: list<u16>; biomes: bytes; }
+op VirtualSectionSet = 0x8240 @since(4) @hosts(client) @permission(Control) @category(world) VirtualSection @doc("Populate a client-only offline chunk section. 4096 indices in YZX order, optional 4096 liquid indices and biome bytes; runtime IDs use the active local palette. Never modifies a remote server");
+op VirtualChunkRemove = 0x8241 @since(4) @hosts(client) @permission(Control) @category(world) (x: i32, z: i32) @doc("Remove a plugin-owned offline chunk only");
+struct LocalActorTransform @since(4) { id: u64; x: f64; y: f64; z: f64; yaw: f32; pitch: f32; headYaw: f32; }
+op LocalActorMove = 0x8250 @since(4) @hosts(client) @permission(Control) @category(actors) @hot LocalActorTransform;
+op LocalActorVariableSet = 0x8251 @since(4) @hosts(client) @permission(Control) @category(actors) (id: u64, name: string, value: f32);
+op LocalActorVariableRemove = 0x8252 @since(4) @hosts(client) @permission(Control) @category(actors) (id: u64, name: string);
+op PostEffectGet = 0x8260 @since(4) @hosts(client) @category(render) -> PostEffectData @doc("Read the calling plugin's active world post effect or disabled defaults");
+op PostEffectAvailable = 0x8261 @since(4) @hosts(client) @category(render) -> bool @doc("True if the active renderer and shader chain support the built-in effect");

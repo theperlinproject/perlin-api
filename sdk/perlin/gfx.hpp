@@ -273,6 +273,23 @@ namespace perlin::gfx {
     }
 
     inline Result<void> clear(std::string_view layer);
+    inline Result<void> configure(const abi::GfxLayerConfig& cfg) { return perlin::call<Op::GfxLayerConfigure>(cfg); }
+    inline Result<abi::GfxLayerInfo> info(std::string_view layer) { return perlin::call<Op::GfxLayerGet>(abi::GfxLayerGetRequest{std::string(layer)}); }
+    inline Result<abi::GfxUsage> usage() { return perlin::call<Op::GfxUsageGet>(); }
+    inline Result<void> patch_vertices(std::string_view layer, uint32_t first, std::span<const Vertex> vertices) {
+        if (vertices.size_bytes() > abi::kGfxMaxBytes) return unexpected(Error{Status::BadArguments});
+        auto& w = internal::gfx_scratch();
+        w.Clear(); w.Reserve(12 + layer.size() + vertices.size_bytes());
+        w.str(layer).put(first).put(static_cast<uint32_t>(vertices.size())).raw(vertices.data(), vertices.size_bytes());
+        return detail::call_void(Op::GfxLayerPatchVertices, w);
+    }
+    inline Result<void> patch_commands(std::string_view layer, uint32_t first, std::span<const Command> commands) {
+        if (commands.size_bytes() > abi::kGfxMaxBytes) return unexpected(Error{Status::BadArguments});
+        auto& w = internal::gfx_scratch();
+        w.Clear(); w.Reserve(12 + layer.size() + commands.size_bytes());
+        w.str(layer).put(first).put(static_cast<uint32_t>(commands.size())).raw(commands.data(), commands.size_bytes());
+        return detail::call_void(Op::GfxLayerPatchCommands, w);
+    }
 
     class Layer {
     public:
@@ -280,7 +297,7 @@ namespace perlin::gfx {
         Layer(const Layer&) = delete;
         Layer& operator=(const Layer&) = delete;
         ~Layer() {
-            if (sent_)
+            if (owned_)
                 (void)gfx::clear(name_);
         }
 
@@ -294,29 +311,37 @@ namespace perlin::gfx {
             abi::Writer& a = internal::gfx_scratch();
             internal::gfx_write<uint32_t>(a, name_, z_, list_.vertices(), list_.indices(), list_.commands(),
                                         fits_narrow(list_));
-            const uint64_t h = internal::gfx_hash(a.Data(), a.Size());
-            if (sent_ && h == hash_) {
+            const size_t header = 12 + name_.size(); // name length, name, z, blob length
+            const uint64_t h = internal::gfx_hash(a.Data() + header, a.Size() - header);
+            if (sent_ && h == hash_ && lastZ_ == z_) {
                 skipped_++;
                 return {};
             }
             auto r = detail::call_void(Op::GfxSubmit, a);
             if (r) {
                 hash_ = h;
-                sent_ = true;
+                sent_ = owned_ = true;
+                lastZ_ = z_;
             }
             return r;
         }
 
+        Result<void> configure(abi::GfxLayerConfig cfg) {
+            cfg.name = name_;
+            auto result = gfx::configure(cfg);
+            if (result) { z_ = lastZ_ = cfg.z; }
+            return result;
+        }
         void set_z(int z) { z_ = z; }
         uint64_t skipped() const { return skipped_; }
         void invalidate() { sent_ = false; }
 
     private:
         std::string name_;
-        int z_ = 0;
+        int z_ = 0, lastZ_ = 0;
         DrawList list_;
         uint64_t hash_ = 0, skipped_ = 0;
-        bool sent_ = false;
+        bool sent_ = false, owned_ = false;
     };
 
     inline Result<void> clear(std::string_view layer) {

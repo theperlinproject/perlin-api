@@ -1,6 +1,7 @@
 #pragma once
 #include "perlin/meta.hpp"
 #include "perlin/abi.hpp"
+#include "perlin/batch.hpp"
 #include "perlin/act.hpp"
 #include "perlin/adv.hpp"
 #include "perlin/anim.hpp"

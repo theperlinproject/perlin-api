@@ -170,10 +170,15 @@ namespace perlin {
         }
 
         inline Result<void> call_void(Op op, const abi::Writer& args) {
-            auto bytes = call(op, args);
-            if (!bytes)
-                return unexpected(bytes.error());
-            return {};
+            // Void operations need no heap-backed reply buffer. A small valid buffer
+            // also works with hosts that require a non-null output address.
+            std::array<uint8_t, 32> out{};
+            const int32_t rc = perlin_host_call(static_cast<uint32_t>(op), args.Data(),
+                                                static_cast<uint32_t>(args.Size()), out.data(),
+                                                static_cast<uint32_t>(out.size()));
+            if (rc >= 0) return {};
+            // Never retry a mutating operation just because its reply is larger.
+            return unexpected(Error{rc < -abi::kNeedMoreBase ? Status::Failed : static_cast<Status>(rc)});
         }
 
         inline Result<void> call_void(Op op) {

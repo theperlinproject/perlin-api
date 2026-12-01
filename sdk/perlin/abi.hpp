@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <cstring>
 #include <optional>
+#include <span>
 #include <string>
 #include <string_view>
 #include <tuple>
@@ -58,12 +59,12 @@ namespace perlin::abi {
         Writer& bytes(const void* p, size_t n) {
             put<uint32_t>(static_cast<uint32_t>(n));
             const auto* b = static_cast<const uint8_t*>(p);
-            data.insert(data.end(), b, b + n);
+            if (n) data.insert(data.end(), b, b + n);
             return *this;
         }
         Writer& raw(const void* p, size_t n) {
             const auto* b = static_cast<const uint8_t*>(p);
-            data.insert(data.end(), b, b + n);
+            if (n) data.insert(data.end(), b, b + n);
             return *this;
         }
         Writer& boolean(bool v) { return put<uint8_t>(v ? 1 : 0); }
@@ -128,7 +129,7 @@ namespace perlin::abi {
     class Reader {
     public:
         Reader() = default;
-        Reader(const uint8_t* p, size_t n) : cur(p), end(p + n) {}
+        Reader(const uint8_t* p, size_t n) : cur(p ? p : &empty), end(cur + (p ? n : 0)) {}
 
         template <class T> T get() {
             T value{};
@@ -152,16 +153,20 @@ namespace perlin::abi {
             cur += n;
             return out;
         }
-        std::vector<uint8_t> bytes() {
+        std::span<const uint8_t> bytes_view() {
             const uint32_t n = get<uint32_t>();
-            if (failed || static_cast<size_t>(end - cur) < n) {
-                failed = true;
-                cur = end;
+            if (failed || Remaining() < n) {
+                fail();
                 return {};
             }
-            std::vector<uint8_t> out(cur, cur + n);
+            const std::span<const uint8_t> out(cur, n);
             cur += n;
             return out;
+        }
+        std::vector<uint8_t> bytes() {
+            const auto view = bytes_view();
+            if (view.empty()) return {};
+            return {view.begin(), view.end()};
         }
         bool boolean() { return get<uint8_t>() != 0; }
 
@@ -259,6 +264,7 @@ namespace perlin::abi {
         }
 
     private:
+        inline static constexpr uint8_t empty = 0;
         template <size_t I, class V> void read_alternative(V& v, size_t index) {
             if constexpr (I < std::variant_size_v<V>) {
                 if (index == I) {
@@ -276,8 +282,8 @@ namespace perlin::abi {
             cur = end;
         }
 
-        const uint8_t* cur = nullptr;
-        const uint8_t* end = nullptr;
+        const uint8_t* cur = &empty;
+        const uint8_t* end = &empty;
         bool failed = false;
     };
 

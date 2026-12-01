@@ -1,0 +1,53 @@
+# Revision 4: replay automation, windowless clients, and local resource-pack actors.
+enum ReplayAction: i32 @since(4) {
+    RecordStart = 0; RecordStop = 1; Open = 2; Close = 3; Seek = 4; Transport = 5;
+    SetTimeline = 6; SaveTimeline = 7; ExportStart = 8; ExportCancel = 9; MarkerAdd = 10;
+}
+enum ReplayCameraMode: i32 @since(4) { Free = 0; Follow = 1; Keyframes = 2; }
+enum ReplayInterpolation: i32 @since(4) { Smooth = 0; Linear = 1; Hold = 2; EaseIn = 3; EaseOut = 4; EaseInOut = 5; }
+enum ReplayExportState: i32 @since(4) { Idle = 0; Running = 1; Succeeded = 2; Failed = 3; Cancelled = 4; }
+struct ReplayCameraKey @since(4) {
+    timeMs: f64; x: f64; y: f64; z: f64; yaw: f32; pitch: f32; roll: f32; fov: f32 = 70;
+    interpolation: ReplayInterpolation = Smooth;
+}
+struct ReplayValueKey @since(4) { timeMs: f64; value: f32; interpolation: ReplayInterpolation = Linear; }
+struct ReplayTimelineData @since(4) {
+    camera: list<ReplayCameraKey>; speed: list<ReplayValueKey>; timeOfDay: list<ReplayValueKey>;
+    freezeTimeOfDay: bool = false;
+}
+struct ReplayExportSettings @since(4) {
+    container: string; codec: string; width: i32 = 1920; height: i32 = 1080; fps: f64 = 60;
+    crf: i32 = 20; bitrateKbps: i32 = 0; ssaa: i32 = 1; hideGui: bool = true; transparent: bool = false;
+    startMs: f64 = -1; endMs: f64 = -1; outputDir: string; nameTemplate: string;
+    preset: string; pixelFormat: string; screenshot: bool = false;
+}
+struct ReplayActionData @since(4) @doc("Only fields relevant to the selected action are used. Open/close/record/export commands run at a frame boundary; poll the returned ticket for completion.") {
+    action: ReplayAction = RecordStart; path: string; timeMs: f64; paused: bool = true; speed: f64 = 1;
+    cameraMode: ReplayCameraMode = Free; timeline: ReplayTimelineData; exportSettings: ReplayExportSettings;
+    marker: string;
+}
+struct ReplayCommandInfo @since(4) { ticket: u64; done: bool; success: bool; message: string; outputPath: string; }
+struct ReplayStateInfo @since(4) {
+    recording: bool; recordingMs: u32; recordingBytes: u64; playing: bool; path: string;
+    timeMs: f64; durationMs: u32; speed: f64; paused: bool; seeking: bool; atEnd: bool;
+    cameraMode: ReplayCameraMode = Free; exportState: ReplayExportState = Idle;
+    framesWritten: u64; framesTotal: u64; exportPath: string; exportError: string;
+    lastRecordingPath: string; recordingError: string;
+}
+struct LocalActorVariable @since(4) { name: string; value: f32; }
+struct LocalActorState @since(4) @doc("A render-only entity in the current client session, not a server entity. Update replaces the entire state, including Molang overrides.") {
+    type: string; x: f64; y: f64; z: f64; yaw: f32; pitch: f32; headYaw: f32;
+    variant: i32 = 0; markVariant: i32 = 0; color: i32 = 0; scale: f32 = 1;
+    nameTag: string; onGround: bool = true; variables: list<LocalActorVariable>;
+}
+struct LocalActorEntry @since(4) { id: u64; state: LocalActorState; }
+op ReplaySubmit = 0x8000 @since(4) @hosts(client) @permission(Control, Files) @category(replay) ReplayActionData -> u64;
+op ReplayResult = 0x8001 @since(4) @hosts(client) @permission(Control, Files) @category(replay) (ticket: u64) -> ReplayCommandInfo;
+op ReplayStatus = 0x8002 @since(4) @hosts(client) @permission(Control, Files) @category(replay) -> ReplayStateInfo;
+op ReplayTimelineGet = 0x8003 @since(4) @hosts(client) @permission(Control, Files) @category(replay) -> ReplayTimelineData;
+op LocalActorSpawn = 0x8010 @since(4) @hosts(client) @permission(Control) @category(actors) LocalActorState -> u64;
+op LocalActorUpdate = 0x8011 @since(4) @hosts(client) @permission(Control) @category(actors) LocalActorEntry;
+op LocalActorGet = 0x8012 @since(4) @hosts(client) @permission(Control) @category(actors) (id: u64) -> LocalActorState;
+op LocalActorRemove = 0x8013 @since(4) @hosts(client) @permission(Control) @category(actors) (id: u64);
+op LocalActorList = 0x8014 @since(4) @hosts(client) @permission(Control) @category(actors) -> (actors: list<LocalActorEntry>);
+op ClientHeadless = 0x8020 @since(4) @hosts(client) @category(core) -> bool;

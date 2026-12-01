@@ -25,3 +25,9 @@ PERLIN_REGISTER(Hello)
 * Every operation and event: [docs/API.md](docs/API.md).
 * Use the headers from CMake: `FetchContent_Declare(perlin_api GIT_REPOSITORY https://github.com/theperlinproject/perlin-api.git GIT_TAG main)`, then `target_link_libraries(my_plugin PRIVATE perlin::api)`. Or just add `sdk/` to the include path.
 * Changing the API: [docs/contributing.md](docs/contributing.md).
+
+For revision 4 replay and local-actor examples, see [Client automation](docs/AUTOMATION.md).
+
+For revision 4, see [Retained graphics and expanded host access](docs/RETAINED_GRAPHICS.md).
+
+See [Subsystem extensions](docs/EXTENSIONS.md) for the consolidated revision 4 expansion.

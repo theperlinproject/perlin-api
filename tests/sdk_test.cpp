@@ -48,6 +48,17 @@ extern "C" int32_t perlin_host_call(uint32_t op, const void* in, uint32_t inLen,
     abi::Reader r(bytes, inLen);
     abi::Writer w;
     switch (o) {
+    case Op::BatchRead: {
+        const auto req = r.read<abi::BatchReadRequest>();
+        abi::BatchReadResponse reply;
+        for (const auto& c : req.calls) {
+            abi::Writer payload;
+            if (c.operation == static_cast<uint32_t>(Op::Clock)) { payload.put<int64_t>(42); reply.results.push_back({Status::Ok, std::move(payload.data)}); }
+            else reply.results.push_back({Status::Denied, {}});
+        }
+        w.write(reply);
+        break;
+    }
     case Op::LocalMessage:
         localMessages += r.str() + "\n";
         break;
@@ -320,6 +331,20 @@ int main() {
         CHECK(calls.back().op == Op::EntityBonePoseClear && !player.playing());
     }
     {
+        const auto response = batch::read({batch::request<Op::Clock>(),batch::request<Op::PlayerState>()});
+        CHECK(response && response->results.size() == 2);
+        if (response && response->results.size() == 2) {
+            auto clock = batch::decode<Op::Clock>(response->results[0]);
+            CHECK(clock && *clock == 42);
+            auto player = batch::decode<Op::PlayerState>(response->results[1]);
+            CHECK(!player && player.error().denied());
+        }
+        const std::array<gfx::Vertex,1> verts{{{1,2,0,0,0xffffffff}}};
+        const std::array<gfx::Command,1> cmds{{{{0,0,50,50},0,0,3,0}}};
+        CHECK(gfx::patch_vertices("hud",0,verts));
+        CHECK(gfx::patch_commands("hud",0,cmds));
+    }
+    {
         gfx::DrawList list;
         list.batch(0, 0, 0, 100, 100).rect(0, 0, 10, 10, 0xFFFFFFFF);
         list.batch(0, 0, 0, 100, 100).rect(10, 10, 20, 20, 0xFFFFFFFF);
@@ -341,6 +366,11 @@ int main() {
             std::memcpy(&h, blob.data(), sizeof(h));
             CHECK(r.Ok() && (h.flags & abi::kGfxIndex32) == 0 && h.indexCount == 6 &&
                   blob.size() == sizeof(h) + 4 * sizeof(gfx::Vertex) + 6 * 2 + sizeof(gfx::Command));
+            abi::GfxLayerConfig config; config.z = 110; config.translateX = 20;
+            CHECK(layer.configure(config) && calls.back().op == Op::GfxLayerConfigure);
+            const size_t configured = calls.size();
+            CHECK(layer.submit() && calls.size() == configured);
+            layer.invalidate(); // invalidation must not leak the owned host layer on destruction
         }
         CHECK(calls.back().op == Op::GfxClear);
     }

@@ -1,6 +1,6 @@
 {
  "api": "perlin",
- "version": 3,
+ "version": 4,
  "tags": [
   {
    "name": "doc",
@@ -174,8 +174,8 @@
    "type": "u32",
    "value": {
     "kind": "int",
-    "value": 3,
-    "text": "3"
+    "value": 4,
+    "text": "4"
    },
    "tags": [
     {
@@ -3213,6 +3213,266 @@
        ]
       }
      ]
+    }
+   ]
+  },
+  {
+   "name": "ReplayAction",
+   "base": "i32",
+   "flags": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "members": [
+    {
+     "name": "RecordStart",
+     "value": 0,
+     "tags": []
+    },
+    {
+     "name": "RecordStop",
+     "value": 1,
+     "tags": []
+    },
+    {
+     "name": "Open",
+     "value": 2,
+     "tags": []
+    },
+    {
+     "name": "Close",
+     "value": 3,
+     "tags": []
+    },
+    {
+     "name": "Seek",
+     "value": 4,
+     "tags": []
+    },
+    {
+     "name": "Transport",
+     "value": 5,
+     "tags": []
+    },
+    {
+     "name": "SetTimeline",
+     "value": 6,
+     "tags": []
+    },
+    {
+     "name": "SaveTimeline",
+     "value": 7,
+     "tags": []
+    },
+    {
+     "name": "ExportStart",
+     "value": 8,
+     "tags": []
+    },
+    {
+     "name": "ExportCancel",
+     "value": 9,
+     "tags": []
+    },
+    {
+     "name": "MarkerAdd",
+     "value": 10,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ReplayCameraMode",
+   "base": "i32",
+   "flags": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "members": [
+    {
+     "name": "Free",
+     "value": 0,
+     "tags": []
+    },
+    {
+     "name": "Follow",
+     "value": 1,
+     "tags": []
+    },
+    {
+     "name": "Keyframes",
+     "value": 2,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ReplayInterpolation",
+   "base": "i32",
+   "flags": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "members": [
+    {
+     "name": "Smooth",
+     "value": 0,
+     "tags": []
+    },
+    {
+     "name": "Linear",
+     "value": 1,
+     "tags": []
+    },
+    {
+     "name": "Hold",
+     "value": 2,
+     "tags": []
+    },
+    {
+     "name": "EaseIn",
+     "value": 3,
+     "tags": []
+    },
+    {
+     "name": "EaseOut",
+     "value": 4,
+     "tags": []
+    },
+    {
+     "name": "EaseInOut",
+     "value": 5,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ReplayExportState",
+   "base": "i32",
+   "flags": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "members": [
+    {
+     "name": "Idle",
+     "value": 0,
+     "tags": []
+    },
+    {
+     "name": "Running",
+     "value": 1,
+     "tags": []
+    },
+    {
+     "name": "Succeeded",
+     "value": 2,
+     "tags": []
+    },
+    {
+     "name": "Failed",
+     "value": 3,
+     "tags": []
+    },
+    {
+     "name": "Cancelled",
+     "value": 4,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ScreenRoute",
+   "base": "u8",
+   "flags": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "members": [
+    {
+     "name": "Title",
+     "value": 0,
+     "tags": []
+    },
+    {
+     "name": "Disconnect",
+     "value": 1,
+     "tags": []
+    },
+    {
+     "name": "Loading",
+     "value": 2,
+     "tags": []
+    },
+    {
+     "name": "Replay",
+     "value": 3,
+     "tags": []
+    },
+    {
+     "name": "Credits",
+     "value": 4,
+     "tags": []
+    },
+    {
+     "name": "Death",
+     "value": 5,
+     "tags": []
+    },
+    {
+     "name": "Form",
+     "value": 6,
+     "tags": []
+    },
+    {
+     "name": "Inventory",
+     "value": 7,
+     "tags": []
+    },
+    {
+     "name": "Pause",
+     "value": 8,
+     "tags": []
+    },
+    {
+     "name": "Bed",
+     "value": 9,
+     "tags": []
+    },
+    {
+     "name": "Chat",
+     "value": 10,
+     "tags": []
+    },
+    {
+     "name": "Asset",
+     "value": 11,
+     "tags": []
     }
    ]
   }
@@ -20179,6 +20439,2270 @@
      ]
     }
    ]
+  },
+  {
+   "name": "ReplayCameraKey",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "timeMs",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "x",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "y",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "z",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "yaw",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "pitch",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "roll",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "fov",
+     "type": "f32",
+     "default": {
+      "kind": "int",
+      "value": 70,
+      "text": "70"
+     },
+     "tags": []
+    },
+    {
+     "name": "interpolation",
+     "type": "ReplayInterpolation",
+     "default": {
+      "kind": "ident",
+      "value": "Smooth",
+      "text": "Smooth"
+     },
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ReplayValueKey",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "timeMs",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "value",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "interpolation",
+     "type": "ReplayInterpolation",
+     "default": {
+      "kind": "ident",
+      "value": "Linear",
+      "text": "Linear"
+     },
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ReplayTimelineData",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "camera",
+     "type": {
+      "generic": "list",
+      "args": [
+       "ReplayCameraKey"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "speed",
+     "type": {
+      "generic": "list",
+      "args": [
+       "ReplayValueKey"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "timeOfDay",
+     "type": {
+      "generic": "list",
+      "args": [
+       "ReplayValueKey"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "freezeTimeOfDay",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": false,
+      "text": "false"
+     },
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ReplayExportSettings",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "container",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "codec",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "width",
+     "type": "i32",
+     "default": {
+      "kind": "int",
+      "value": 1920,
+      "text": "1920"
+     },
+     "tags": []
+    },
+    {
+     "name": "height",
+     "type": "i32",
+     "default": {
+      "kind": "int",
+      "value": 1080,
+      "text": "1080"
+     },
+     "tags": []
+    },
+    {
+     "name": "fps",
+     "type": "f64",
+     "default": {
+      "kind": "int",
+      "value": 60,
+      "text": "60"
+     },
+     "tags": []
+    },
+    {
+     "name": "crf",
+     "type": "i32",
+     "default": {
+      "kind": "int",
+      "value": 20,
+      "text": "20"
+     },
+     "tags": []
+    },
+    {
+     "name": "bitrateKbps",
+     "type": "i32",
+     "default": {
+      "kind": "int",
+      "value": 0,
+      "text": "0"
+     },
+     "tags": []
+    },
+    {
+     "name": "ssaa",
+     "type": "i32",
+     "default": {
+      "kind": "int",
+      "value": 1,
+      "text": "1"
+     },
+     "tags": []
+    },
+    {
+     "name": "hideGui",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": true,
+      "text": "true"
+     },
+     "tags": []
+    },
+    {
+     "name": "transparent",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": false,
+      "text": "false"
+     },
+     "tags": []
+    },
+    {
+     "name": "startMs",
+     "type": "f64",
+     "default": {
+      "kind": "int",
+      "value": -1,
+      "text": "-1"
+     },
+     "tags": []
+    },
+    {
+     "name": "endMs",
+     "type": "f64",
+     "default": {
+      "kind": "int",
+      "value": -1,
+      "text": "-1"
+     },
+     "tags": []
+    },
+    {
+     "name": "outputDir",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "nameTemplate",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "preset",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "pixelFormat",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "screenshot",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": false,
+      "text": "false"
+     },
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ReplayActionData",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Only fields relevant to the selected action are used. Open/close/record/export commands run at a frame boundary; poll the returned ticket for completion."
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "action",
+     "type": "ReplayAction",
+     "default": {
+      "kind": "ident",
+      "value": "RecordStart",
+      "text": "RecordStart"
+     },
+     "tags": []
+    },
+    {
+     "name": "path",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "timeMs",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "paused",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": true,
+      "text": "true"
+     },
+     "tags": []
+    },
+    {
+     "name": "speed",
+     "type": "f64",
+     "default": {
+      "kind": "int",
+      "value": 1,
+      "text": "1"
+     },
+     "tags": []
+    },
+    {
+     "name": "cameraMode",
+     "type": "ReplayCameraMode",
+     "default": {
+      "kind": "ident",
+      "value": "Free",
+      "text": "Free"
+     },
+     "tags": []
+    },
+    {
+     "name": "timeline",
+     "type": "ReplayTimelineData",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "exportSettings",
+     "type": "ReplayExportSettings",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "marker",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ReplayCommandInfo",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "ticket",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "done",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "success",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "message",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "outputPath",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ReplayStateInfo",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "recording",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "recordingMs",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "recordingBytes",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "playing",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "path",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "timeMs",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "durationMs",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "speed",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "paused",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "seeking",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "atEnd",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "cameraMode",
+     "type": "ReplayCameraMode",
+     "default": {
+      "kind": "ident",
+      "value": "Free",
+      "text": "Free"
+     },
+     "tags": []
+    },
+    {
+     "name": "exportState",
+     "type": "ReplayExportState",
+     "default": {
+      "kind": "ident",
+      "value": "Idle",
+      "text": "Idle"
+     },
+     "tags": []
+    },
+    {
+     "name": "framesWritten",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "framesTotal",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "exportPath",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "exportError",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "lastRecordingPath",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "recordingError",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "LocalActorVariable",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "value",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "LocalActorState",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A render-only entity in the current client session, not a server entity. Update replaces the entire state, including Molang overrides."
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "type",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "x",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "y",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "z",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "yaw",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "pitch",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "headYaw",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "variant",
+     "type": "i32",
+     "default": {
+      "kind": "int",
+      "value": 0,
+      "text": "0"
+     },
+     "tags": []
+    },
+    {
+     "name": "markVariant",
+     "type": "i32",
+     "default": {
+      "kind": "int",
+      "value": 0,
+      "text": "0"
+     },
+     "tags": []
+    },
+    {
+     "name": "color",
+     "type": "i32",
+     "default": {
+      "kind": "int",
+      "value": 0,
+      "text": "0"
+     },
+     "tags": []
+    },
+    {
+     "name": "scale",
+     "type": "f32",
+     "default": {
+      "kind": "int",
+      "value": 1,
+      "text": "1"
+     },
+     "tags": []
+    },
+    {
+     "name": "nameTag",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "onGround",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": true,
+      "text": "true"
+     },
+     "tags": []
+    },
+    {
+     "name": "variables",
+     "type": {
+      "generic": "list",
+      "args": [
+       "LocalActorVariable"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "LocalActorEntry",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "id",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "state",
+     "type": "LocalActorState",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ReplayResultRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "ticket",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "LocalActorGetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "id",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "LocalActorRemoveRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "id",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "LocalActorListResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "actors",
+     "type": {
+      "generic": "list",
+      "args": [
+       "LocalActorEntry"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "GfxLayerConfig",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "z",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "visible",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": true,
+      "text": "true"
+     },
+     "tags": []
+    },
+    {
+     "name": "streaming",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": false,
+      "text": "false"
+     },
+     "tags": []
+    },
+    {
+     "name": "translateX",
+     "type": "f32",
+     "default": {
+      "kind": "int",
+      "value": 0,
+      "text": "0"
+     },
+     "tags": []
+    },
+    {
+     "name": "translateY",
+     "type": "f32",
+     "default": {
+      "kind": "int",
+      "value": 0,
+      "text": "0"
+     },
+     "tags": []
+    },
+    {
+     "name": "scaleX",
+     "type": "f32",
+     "default": {
+      "kind": "int",
+      "value": 1,
+      "text": "1"
+     },
+     "tags": []
+    },
+    {
+     "name": "scaleY",
+     "type": "f32",
+     "default": {
+      "kind": "int",
+      "value": 1,
+      "text": "1"
+     },
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "GfxLayerInfo",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "config",
+     "type": "GfxLayerConfig",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "geometryBytes",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "geometryVersion",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "GfxUsage",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "layers",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "textures",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "geometryBytes",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "textureBytes",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "acceptedSubmissions",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "unchangedSubmissions",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "HostBatchCall",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "operation",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "request",
+     "type": "bytes",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "HostBatchResult",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "status",
+     "type": "Status",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "response",
+     "type": "bytes",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ResourceLayerInfo",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "index",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "java",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ResourceLayerSnapshot",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "generation",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "layers",
+     "type": {
+      "generic": "list",
+      "args": [
+       "ResourceLayerInfo"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "GfxLayerGetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "GfxLayerListResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "layers",
+     "type": {
+      "generic": "list",
+      "args": [
+       "GfxLayerInfo"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "GfxLayerPatchVerticesRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "first",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "vertices",
+     "type": {
+      "generic": "list",
+      "args": [
+       "GfxVertex"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "GfxLayerPatchCommandsRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "first",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "commands",
+     "type": {
+      "generic": "list",
+      "args": [
+       "GfxCmd"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "BatchReadRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "calls",
+     "type": {
+      "generic": "list",
+      "args": [
+       "HostBatchCall"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "BatchReadResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "results",
+     "type": {
+      "generic": "list",
+      "args": [
+       "HostBatchResult"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "BatchApplyRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "calls",
+     "type": {
+      "generic": "list",
+      "args": [
+       "HostBatchCall"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "BatchApplyResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "statuses",
+     "type": {
+      "generic": "list",
+      "args": [
+       "Status"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "BatchSupportedResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "reads",
+     "type": {
+      "generic": "list",
+      "args": [
+       "u32"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "writes",
+     "type": {
+      "generic": "list",
+      "args": [
+       "u32"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ResourceLayerReadRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "generation",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "index",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "path",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ResourceLayerReadResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "data",
+     "type": "bytes",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ResourceLayerFilesRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "generation",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "index",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "directory",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "suffix",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ResourceLayerFilesResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "files",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "PluginService",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "version",
+     "type": "u32",
+     "default": {
+      "kind": "int",
+      "value": 1,
+      "text": "1"
+     },
+     "tags": []
+    },
+    {
+     "name": "channel",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "PluginServiceEntry",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "plugin",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "service",
+     "type": "PluginService",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "PluginProfile",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "enabled",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "events",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "eventNanos",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "maxEventNanos",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "hostCalls",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "hostNanos",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "requestBytes",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "responseBytes",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ServiceRemoveRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ServiceListRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ServiceListResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "services",
+     "type": {
+      "generic": "list",
+      "args": [
+       "PluginServiceEntry"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "PluginProfileEnableRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "enabled",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "RuntimeAsset",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "path",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "data",
+     "type": "bytes",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "RuntimeAssetsReplaceRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "assets",
+     "type": {
+      "generic": "list",
+      "args": [
+       "RuntimeAsset"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "RuntimeAssetsListResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "paths",
+     "type": {
+      "generic": "list",
+      "args": [
+       "string"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "AudioVoiceData",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "sampleRate",
+     "type": "u32",
+     "default": {
+      "kind": "int",
+      "value": 48000,
+      "text": "48000"
+     },
+     "tags": []
+    },
+    {
+     "name": "channels",
+     "type": "u32",
+     "default": {
+      "kind": "int",
+      "value": 1,
+      "text": "1"
+     },
+     "tags": []
+    },
+    {
+     "name": "category",
+     "type": "AudioCategory",
+     "default": {
+      "kind": "ident",
+      "value": "Voice",
+      "text": "Voice"
+     },
+     "tags": []
+    },
+    {
+     "name": "pcm",
+     "type": "bytes",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "volume",
+     "type": "f32",
+     "default": {
+      "kind": "int",
+      "value": 1,
+      "text": "1"
+     },
+     "tags": []
+    },
+    {
+     "name": "pitch",
+     "type": "f32",
+     "default": {
+      "kind": "int",
+      "value": 1,
+      "text": "1"
+     },
+     "tags": []
+    },
+    {
+     "name": "loop",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": false,
+      "text": "false"
+     },
+     "tags": []
+    },
+    {
+     "name": "positional",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": false,
+      "text": "false"
+     },
+     "tags": []
+    },
+    {
+     "name": "x",
+     "type": "f64",
+     "default": {
+      "kind": "int",
+      "value": 0,
+      "text": "0"
+     },
+     "tags": []
+    },
+    {
+     "name": "y",
+     "type": "f64",
+     "default": {
+      "kind": "int",
+      "value": 0,
+      "text": "0"
+     },
+     "tags": []
+    },
+    {
+     "name": "z",
+     "type": "f64",
+     "default": {
+      "kind": "int",
+      "value": 0,
+      "text": "0"
+     },
+     "tags": []
+    },
+    {
+     "name": "range",
+     "type": "f32",
+     "default": {
+      "kind": "int",
+      "value": 16,
+      "text": "16"
+     },
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "AudioVoiceControl",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "id",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "volume",
+     "type": "f32",
+     "default": {
+      "kind": "int",
+      "value": 1,
+      "text": "1"
+     },
+     "tags": []
+    },
+    {
+     "name": "pitch",
+     "type": "f32",
+     "default": {
+      "kind": "int",
+      "value": 1,
+      "text": "1"
+     },
+     "tags": []
+    },
+    {
+     "name": "paused",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": false,
+      "text": "false"
+     },
+     "tags": []
+    },
+    {
+     "name": "positional",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": false,
+      "text": "false"
+     },
+     "tags": []
+    },
+    {
+     "name": "x",
+     "type": "f64",
+     "default": {
+      "kind": "int",
+      "value": 0,
+      "text": "0"
+     },
+     "tags": []
+    },
+    {
+     "name": "y",
+     "type": "f64",
+     "default": {
+      "kind": "int",
+      "value": 0,
+      "text": "0"
+     },
+     "tags": []
+    },
+    {
+     "name": "z",
+     "type": "f64",
+     "default": {
+      "kind": "int",
+      "value": 0,
+      "text": "0"
+     },
+     "tags": []
+    },
+    {
+     "name": "range",
+     "type": "f32",
+     "default": {
+      "kind": "int",
+      "value": 16,
+      "text": "16"
+     },
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "AudioVoiceSeekRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "id",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "seconds",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "AudioVoiceStopRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "id",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "AudioVoiceListResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "ids",
+     "type": {
+      "generic": "list",
+      "args": [
+       "u64"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "AudioMixerGetResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "gains",
+     "type": {
+      "generic": "list",
+      "args": [
+       "f32"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "activeVoices",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "deviceOpen",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "AudioMixerSetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "gains",
+     "type": {
+      "generic": "list",
+      "args": [
+       "f32"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ScreenReplacement",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "route",
+     "type": "ScreenRoute",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "enabled",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": true,
+      "text": "true"
+     },
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "EventScreenReplace",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "route",
+     "type": "ScreenRoute",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "guiWidth",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "guiHeight",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "mouseX",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "mouseY",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ScreenReplaceListResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "routes",
+     "type": {
+      "generic": "list",
+      "args": [
+       "ScreenRoute"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "VirtualSection",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "chunkX",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "chunkZ",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "sectionY",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "palette",
+     "type": {
+      "generic": "list",
+      "args": [
+       "u32"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "indices",
+     "type": {
+      "generic": "list",
+      "args": [
+       "u16"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "liquids",
+     "type": {
+      "generic": "list",
+      "args": [
+       "u16"
+      ]
+     },
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "biomes",
+     "type": "bytes",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "VirtualChunkRemoveRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "x",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "z",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "LocalActorTransform",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "id",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "x",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "y",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "z",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "yaw",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "pitch",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "headYaw",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "LocalActorVariableSetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "id",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "value",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "LocalActorVariableRemoveRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "id",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
   }
  ],
  "ops": [
@@ -27527,6 +30051,1806 @@
      ]
     }
    ]
+  },
+  {
+   "name": "ReplaySubmit",
+   "id": 32768,
+   "request": "ReplayActionData",
+   "response": "u64",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control",
+    "Files"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control",
+      "Files"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "replay"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ReplayResult",
+   "id": 32769,
+   "request": "ReplayResultRequest",
+   "response": "ReplayCommandInfo",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control",
+    "Files"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control",
+      "Files"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "replay"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ReplayStatus",
+   "id": 32770,
+   "request": null,
+   "response": "ReplayStateInfo",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control",
+    "Files"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control",
+      "Files"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "replay"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ReplayTimelineGet",
+   "id": 32771,
+   "request": null,
+   "response": "ReplayTimelineData",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control",
+    "Files"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control",
+      "Files"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "replay"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "LocalActorSpawn",
+   "id": 32784,
+   "request": "LocalActorState",
+   "response": "u64",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "actors"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "LocalActorUpdate",
+   "id": 32785,
+   "request": "LocalActorEntry",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "actors"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "LocalActorGet",
+   "id": 32786,
+   "request": "LocalActorGetRequest",
+   "response": "LocalActorState",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "actors"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "LocalActorRemove",
+   "id": 32787,
+   "request": "LocalActorRemoveRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "actors"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "LocalActorList",
+   "id": 32788,
+   "request": null,
+   "response": "LocalActorListResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "actors"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientHeadless",
+   "id": 32800,
+   "request": null,
+   "response": "bool",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "core"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "GfxLayerConfigure",
+   "id": 33024,
+   "request": "GfxLayerConfig",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "gfx"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Change existing layer visibility, order, positive scale and translation without resending geometry; streaming opts into frame-ring meshes"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "GfxLayerGet",
+   "id": 33025,
+   "request": "GfxLayerGetRequest",
+   "response": "GfxLayerInfo",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "gfx"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "GfxLayerList",
+   "id": 33026,
+   "request": null,
+   "response": "GfxLayerListResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "gfx"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "GfxUsageGet",
+   "id": 33027,
+   "request": null,
+   "response": "GfxUsage",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "gfx"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "GfxLayerPatchVertices",
+   "id": 33028,
+   "request": "GfxLayerPatchVerticesRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "gfx"
+     ]
+    },
+    {
+     "name": "hot",
+     "args": []
+    }
+   ]
+  },
+  {
+   "name": "GfxLayerPatchCommands",
+   "id": 33029,
+   "request": "GfxLayerPatchCommandsRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "gfx"
+     ]
+    },
+    {
+     "name": "hot",
+     "args": []
+    }
+   ]
+  },
+  {
+   "name": "BatchRead",
+   "id": 33040,
+   "request": "BatchReadRequest",
+   "response": "BatchReadResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "core"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "At most 64 allowlisted read-only calls, 1 MiB request, 4 MiB response; each retains its own permission and status"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "BatchApply",
+   "id": 33041,
+   "request": "BatchApplyRequest",
+   "response": "BatchApplyResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "core"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "At most 64 allowlisted void operations, 8 MiB request. Ordered, non-transactional, each retains its permission and status. No side effects if output buffer is too small"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "BatchSupported",
+   "id": 33042,
+   "request": null,
+   "response": "BatchSupportedResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "core"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ResourceLayerList",
+   "id": 33056,
+   "request": null,
+   "response": "ResourceLayerSnapshot",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Files"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Files"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "resources"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Mounted local texture pack stack, in mount order; generation guards against stale layer indexes"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ResourceLayerRead",
+   "id": 33057,
+   "request": "ResourceLayerReadRequest",
+   "response": "ResourceLayerReadResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Files"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Files"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "resources"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Read up to 1 MiB from a mounted local texture pack, not arbitrary disk paths"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ResourceLayerFiles",
+   "id": 33058,
+   "request": "ResourceLayerFilesRequest",
+   "response": "ResourceLayerFilesResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Files"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Files"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "resources"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "List direct children of a directory in a mounted local texture pack, up to 4096 results"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientExit",
+   "id": 33072,
+   "request": null,
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "core"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Request orderly process shutdown on the main thread, including headless sessions"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ServicePublish",
+   "id": 33280,
+   "request": "PluginService",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "mods"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Advertise a versioned local service; use directed ModSend on its channel. Registration is scoped to this loaded plugin instance"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ServiceRemove",
+   "id": 33281,
+   "request": "ServiceRemoveRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "mods"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ServiceList",
+   "id": 33282,
+   "request": "ServiceListRequest",
+   "response": "ServiceListResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "mods"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "PluginProfileGet",
+   "id": 33283,
+   "request": null,
+   "response": "PluginProfile",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "mods"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "This instance's completed event wall time and guest-to-host call counters, in nanoseconds"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "PluginProfileReset",
+   "id": 33284,
+   "request": null,
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "mods"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "PluginReloadSelf",
+   "id": 33285,
+   "request": null,
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "mods"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Queue own reload for the next manager scan; never unload inside a guest callback"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "PluginProfileEnable",
+   "id": 33286,
+   "request": "PluginProfileEnableRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "mods"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Enable opt-in profiling; disabled by default to minimize hot-path overhead"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "RuntimeAssetsReplace",
+   "id": 33296,
+   "request": "RuntimeAssetsReplaceRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Files"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Files"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "resources"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Atomically replace the caller's highest-priority in-memory Bedrock asset layer; up to 8 MiB and 256 files. Empty removes the layer. Resource caches refresh on the main thread"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "RuntimeAssetsList",
+   "id": 33297,
+   "request": null,
+   "response": "RuntimeAssetsListResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Files"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Files"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "resources"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "AudioVoiceStart",
+   "id": 33312,
+   "request": "AudioVoiceData",
+   "response": "u64",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "audio"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Start owned, finite PCM16LE sample, up to 2 MiB. Supports looping, spatialization and category mixer routing"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "AudioVoiceUpdate",
+   "id": 33313,
+   "request": "AudioVoiceControl",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "audio"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "AudioVoiceSeek",
+   "id": 33314,
+   "request": "AudioVoiceSeekRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "audio"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "AudioVoiceStop",
+   "id": 33315,
+   "request": "AudioVoiceStopRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "audio"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "AudioVoiceList",
+   "id": 33316,
+   "request": null,
+   "response": "AudioVoiceListResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "audio"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "AudioMixerGet",
+   "id": 33317,
+   "request": null,
+   "response": "AudioMixerGetResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "audio"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Effective gains in AudioCategory order; includes plugin mixer multipliers"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "AudioMixerSet",
+   "id": 33318,
+   "request": "AudioMixerSetRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "audio"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Ten per-category gain multipliers from 0 to 1, multiplied with user settings and other plugins; empty clears own contribution"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ScreenReplace",
+   "id": 33328,
+   "request": "ScreenReplacement",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Register replacement for an open native screen. Owner must cancel ScreenReplaceFrame each frame to suppress native update/render; Escape always falls back to native UI"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ScreenReplaceList",
+   "id": 33329,
+   "request": null,
+   "response": "ScreenReplaceListResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ScreenCloseCustom",
+   "id": 33330,
+   "request": null,
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Close only your own custom screen"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "VirtualSectionSet",
+   "id": 33344,
+   "request": "VirtualSection",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Populate a client-only offline chunk section. 4096 indices in YZX order, optional 4096 liquid indices and biome bytes; runtime IDs use the active local palette. Never modifies a remote server"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "VirtualChunkRemove",
+   "id": 33345,
+   "request": "VirtualChunkRemoveRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Remove a plugin-owned offline chunk only"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "LocalActorMove",
+   "id": 33360,
+   "request": "LocalActorTransform",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "actors"
+     ]
+    },
+    {
+     "name": "hot",
+     "args": []
+    }
+   ]
+  },
+  {
+   "name": "LocalActorVariableSet",
+   "id": 33361,
+   "request": "LocalActorVariableSetRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "actors"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "LocalActorVariableRemove",
+   "id": 33362,
+   "request": "LocalActorVariableRemoveRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "actors"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "PostEffectGet",
+   "id": 33376,
+   "request": null,
+   "response": "PostEffectData",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Read the calling plugin's active world post effect or disabled defaults"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "PostEffectAvailable",
+   "id": 33377,
+   "request": null,
+   "response": "bool",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "True if the active renderer and shader chain support the built-in effect"
+     ]
+    }
+   ]
   }
  ],
  "events": [
@@ -29068,6 +33392,42 @@
      "name": "doc",
      "args": [
       "the server sent its content list; ContentList has it"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ScreenReplaceFrame",
+   "id": 80,
+   "payload": "EventScreenReplace",
+   "hosts": [
+    "client"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      4
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "cancellable",
+     "args": []
+    },
+    {
+     "name": "hot",
+     "args": []
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
      ]
     }
    ]

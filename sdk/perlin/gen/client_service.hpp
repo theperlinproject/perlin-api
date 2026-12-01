@@ -198,6 +198,55 @@ namespace perlin::abi::host {
         virtual Result<HandStateData> OpHandState(Ctx&) { return std::unexpected(Status::Unavailable); }
         virtual Result<ContentListResponse> OpContentList(Ctx&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpModChannelSend(Ctx&, const ModChannelMessage&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<uint64_t> OpReplaySubmit(Ctx&, const ReplayActionData&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ReplayCommandInfo> OpReplayResult(Ctx&, const ReplayResultRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ReplayStateInfo> OpReplayStatus(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ReplayTimelineData> OpReplayTimelineGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<uint64_t> OpLocalActorSpawn(Ctx&, const LocalActorState&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpLocalActorUpdate(Ctx&, const LocalActorEntry&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<LocalActorState> OpLocalActorGet(Ctx&, const LocalActorGetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpLocalActorRemove(Ctx&, const LocalActorRemoveRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<LocalActorListResponse> OpLocalActorList(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<bool> OpClientHeadless(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpGfxLayerConfigure(Ctx&, const GfxLayerConfig&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<GfxLayerInfo> OpGfxLayerGet(Ctx&, const GfxLayerGetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<GfxLayerListResponse> OpGfxLayerList(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<GfxUsage> OpGfxUsageGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpGfxLayerPatchVertices(Ctx&, const GfxLayerPatchVerticesRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpGfxLayerPatchCommands(Ctx&, const GfxLayerPatchCommandsRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<BatchReadResponse> OpBatchRead(Ctx&, const BatchReadRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<BatchApplyResponse> OpBatchApply(Ctx&, const BatchApplyRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<BatchSupportedResponse> OpBatchSupported(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ResourceLayerSnapshot> OpResourceLayerList(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ResourceLayerReadResponse> OpResourceLayerRead(Ctx&, const ResourceLayerReadRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ResourceLayerFilesResponse> OpResourceLayerFiles(Ctx&, const ResourceLayerFilesRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientExit(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpServicePublish(Ctx&, const PluginService&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpServiceRemove(Ctx&, const ServiceRemoveRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ServiceListResponse> OpServiceList(Ctx&, const ServiceListRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<PluginProfile> OpPluginProfileGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpPluginProfileReset(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpPluginReloadSelf(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpPluginProfileEnable(Ctx&, const PluginProfileEnableRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpRuntimeAssetsReplace(Ctx&, const RuntimeAssetsReplaceRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<RuntimeAssetsListResponse> OpRuntimeAssetsList(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<uint64_t> OpAudioVoiceStart(Ctx&, const AudioVoiceData&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpAudioVoiceUpdate(Ctx&, const AudioVoiceControl&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpAudioVoiceSeek(Ctx&, const AudioVoiceSeekRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpAudioVoiceStop(Ctx&, const AudioVoiceStopRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<AudioVoiceListResponse> OpAudioVoiceList(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<AudioMixerGetResponse> OpAudioMixerGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpAudioMixerSet(Ctx&, const AudioMixerSetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpScreenReplace(Ctx&, const ScreenReplacement&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ScreenReplaceListResponse> OpScreenReplaceList(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpScreenCloseCustom(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpVirtualSectionSet(Ctx&, const VirtualSection&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpVirtualChunkRemove(Ctx&, const VirtualChunkRemoveRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpLocalActorMove(Ctx&, const LocalActorTransform&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpLocalActorVariableSet(Ctx&, const LocalActorVariableSetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpLocalActorVariableRemove(Ctx&, const LocalActorVariableRemoveRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<PostEffectData> OpPostEffectGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<bool> OpPostEffectAvailable(Ctx&) { return std::unexpected(Status::Unavailable); }
 
         void Bind(OpTable<Ctx>& table) {
             table.template Handle<Op::Log>([this](Ctx& c, const LogRequest& r) { return OpLog(c, r); });
@@ -392,6 +441,55 @@ namespace perlin::abi::host {
             table.template Handle<Op::HandState>([this](Ctx& c) { return OpHandState(c); });
             table.template Handle<Op::ContentList>([this](Ctx& c) { return OpContentList(c); });
             table.template Handle<Op::ModChannelSend>([this](Ctx& c, const ModChannelMessage& r) { return OpModChannelSend(c, r); });
+            table.template Handle<Op::ReplaySubmit>([this](Ctx& c, const ReplayActionData& r) { return OpReplaySubmit(c, r); });
+            table.template Handle<Op::ReplayResult>([this](Ctx& c, const ReplayResultRequest& r) { return OpReplayResult(c, r); });
+            table.template Handle<Op::ReplayStatus>([this](Ctx& c) { return OpReplayStatus(c); });
+            table.template Handle<Op::ReplayTimelineGet>([this](Ctx& c) { return OpReplayTimelineGet(c); });
+            table.template Handle<Op::LocalActorSpawn>([this](Ctx& c, const LocalActorState& r) { return OpLocalActorSpawn(c, r); });
+            table.template Handle<Op::LocalActorUpdate>([this](Ctx& c, const LocalActorEntry& r) { return OpLocalActorUpdate(c, r); });
+            table.template Handle<Op::LocalActorGet>([this](Ctx& c, const LocalActorGetRequest& r) { return OpLocalActorGet(c, r); });
+            table.template Handle<Op::LocalActorRemove>([this](Ctx& c, const LocalActorRemoveRequest& r) { return OpLocalActorRemove(c, r); });
+            table.template Handle<Op::LocalActorList>([this](Ctx& c) { return OpLocalActorList(c); });
+            table.template Handle<Op::ClientHeadless>([this](Ctx& c) { return OpClientHeadless(c); });
+            table.template Handle<Op::GfxLayerConfigure>([this](Ctx& c, const GfxLayerConfig& r) { return OpGfxLayerConfigure(c, r); });
+            table.template Handle<Op::GfxLayerGet>([this](Ctx& c, const GfxLayerGetRequest& r) { return OpGfxLayerGet(c, r); });
+            table.template Handle<Op::GfxLayerList>([this](Ctx& c) { return OpGfxLayerList(c); });
+            table.template Handle<Op::GfxUsageGet>([this](Ctx& c) { return OpGfxUsageGet(c); });
+            table.template Handle<Op::GfxLayerPatchVertices>([this](Ctx& c, const GfxLayerPatchVerticesRequest& r) { return OpGfxLayerPatchVertices(c, r); });
+            table.template Handle<Op::GfxLayerPatchCommands>([this](Ctx& c, const GfxLayerPatchCommandsRequest& r) { return OpGfxLayerPatchCommands(c, r); });
+            table.template Handle<Op::BatchRead>([this](Ctx& c, const BatchReadRequest& r) { return OpBatchRead(c, r); });
+            table.template Handle<Op::BatchApply>([this](Ctx& c, const BatchApplyRequest& r) { return OpBatchApply(c, r); });
+            table.template Handle<Op::BatchSupported>([this](Ctx& c) { return OpBatchSupported(c); });
+            table.template Handle<Op::ResourceLayerList>([this](Ctx& c) { return OpResourceLayerList(c); });
+            table.template Handle<Op::ResourceLayerRead>([this](Ctx& c, const ResourceLayerReadRequest& r) { return OpResourceLayerRead(c, r); });
+            table.template Handle<Op::ResourceLayerFiles>([this](Ctx& c, const ResourceLayerFilesRequest& r) { return OpResourceLayerFiles(c, r); });
+            table.template Handle<Op::ClientExit>([this](Ctx& c) { return OpClientExit(c); });
+            table.template Handle<Op::ServicePublish>([this](Ctx& c, const PluginService& r) { return OpServicePublish(c, r); });
+            table.template Handle<Op::ServiceRemove>([this](Ctx& c, const ServiceRemoveRequest& r) { return OpServiceRemove(c, r); });
+            table.template Handle<Op::ServiceList>([this](Ctx& c, const ServiceListRequest& r) { return OpServiceList(c, r); });
+            table.template Handle<Op::PluginProfileGet>([this](Ctx& c) { return OpPluginProfileGet(c); });
+            table.template Handle<Op::PluginProfileReset>([this](Ctx& c) { return OpPluginProfileReset(c); });
+            table.template Handle<Op::PluginReloadSelf>([this](Ctx& c) { return OpPluginReloadSelf(c); });
+            table.template Handle<Op::PluginProfileEnable>([this](Ctx& c, const PluginProfileEnableRequest& r) { return OpPluginProfileEnable(c, r); });
+            table.template Handle<Op::RuntimeAssetsReplace>([this](Ctx& c, const RuntimeAssetsReplaceRequest& r) { return OpRuntimeAssetsReplace(c, r); });
+            table.template Handle<Op::RuntimeAssetsList>([this](Ctx& c) { return OpRuntimeAssetsList(c); });
+            table.template Handle<Op::AudioVoiceStart>([this](Ctx& c, const AudioVoiceData& r) { return OpAudioVoiceStart(c, r); });
+            table.template Handle<Op::AudioVoiceUpdate>([this](Ctx& c, const AudioVoiceControl& r) { return OpAudioVoiceUpdate(c, r); });
+            table.template Handle<Op::AudioVoiceSeek>([this](Ctx& c, const AudioVoiceSeekRequest& r) { return OpAudioVoiceSeek(c, r); });
+            table.template Handle<Op::AudioVoiceStop>([this](Ctx& c, const AudioVoiceStopRequest& r) { return OpAudioVoiceStop(c, r); });
+            table.template Handle<Op::AudioVoiceList>([this](Ctx& c) { return OpAudioVoiceList(c); });
+            table.template Handle<Op::AudioMixerGet>([this](Ctx& c) { return OpAudioMixerGet(c); });
+            table.template Handle<Op::AudioMixerSet>([this](Ctx& c, const AudioMixerSetRequest& r) { return OpAudioMixerSet(c, r); });
+            table.template Handle<Op::ScreenReplace>([this](Ctx& c, const ScreenReplacement& r) { return OpScreenReplace(c, r); });
+            table.template Handle<Op::ScreenReplaceList>([this](Ctx& c) { return OpScreenReplaceList(c); });
+            table.template Handle<Op::ScreenCloseCustom>([this](Ctx& c) { return OpScreenCloseCustom(c); });
+            table.template Handle<Op::VirtualSectionSet>([this](Ctx& c, const VirtualSection& r) { return OpVirtualSectionSet(c, r); });
+            table.template Handle<Op::VirtualChunkRemove>([this](Ctx& c, const VirtualChunkRemoveRequest& r) { return OpVirtualChunkRemove(c, r); });
+            table.template Handle<Op::LocalActorMove>([this](Ctx& c, const LocalActorTransform& r) { return OpLocalActorMove(c, r); });
+            table.template Handle<Op::LocalActorVariableSet>([this](Ctx& c, const LocalActorVariableSetRequest& r) { return OpLocalActorVariableSet(c, r); });
+            table.template Handle<Op::LocalActorVariableRemove>([this](Ctx& c, const LocalActorVariableRemoveRequest& r) { return OpLocalActorVariableRemove(c, r); });
+            table.template Handle<Op::PostEffectGet>([this](Ctx& c) { return OpPostEffectGet(c); });
+            table.template Handle<Op::PostEffectAvailable>([this](Ctx& c) { return OpPostEffectAvailable(c); });
         }
     };
 }

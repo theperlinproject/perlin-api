@@ -9,9 +9,15 @@
 
 using namespace perlin::mods;
 
-static uint32_t RevisionOf(const std::string& path, bool& ok) {
+static uint32_t RevisionOf(const std::string& path, bool& ok, uint32_t future = 0) {
     std::ifstream f(path, std::ios::binary);
-    const std::vector<uint8_t> bytes((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
+    std::vector<uint8_t> bytes((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
+    // The checked-in rev2/rev4 fixtures differ only at the i32.const immediate
+    // of perlin_api_revision. Preserve the rest of the module when testing a future host.
+    if (future) {
+        if (future >= 64 || bytes.size() <= 326 || bytes[324] != 0x41 || bytes[325] != 2) { ok = false; return 0; }
+        bytes[325] = static_cast<uint8_t>(future);
+    }
     WasmInstance instance;
     std::string error;
     const WasmInstance::Resolver resolver = [](const std::string&, const std::string&) -> WasmInstance::HostFn {
@@ -38,7 +44,7 @@ int main(int argc, char** argv) {
     const uint32_t current = static_cast<uint32_t>(std::stoul(argv[2]));
     int failures = 0;
     bool ok = false;
-    const uint32_t newer = RevisionOf(dir + "/hello_rev2.wasm", ok);
+    const uint32_t newer = RevisionOf(dir + "/hello_rev2.wasm", ok, current + 1);
     if (!ok || newer != current + 1) {
         std::printf("FAIL: a plugin built for a newer revision declares %u, expected %u\n", newer, current + 1);
         failures++;

@@ -773,4 +773,151 @@ namespace perlin::api {
     inline ::perlin::Result<void> mod_channel_send(const ::perlin::abi::ModChannelMessage& request) {
         return ::perlin::call<::perlin::abi::Op::ModChannelSend>(request);
     }
+    inline ::perlin::Result<uint64_t> replay_submit(const ::perlin::abi::ReplayActionData& request) {
+        return ::perlin::call<::perlin::abi::Op::ReplaySubmit>(request);
+    }
+    inline ::perlin::Result<::perlin::abi::ReplayCommandInfo> replay_result(uint64_t ticket) {
+        return ::perlin::call<::perlin::abi::Op::ReplayResult>(::perlin::abi::ReplayResultRequest{ticket});
+    }
+    inline ::perlin::Result<::perlin::abi::ReplayStateInfo> replay_status() {
+        return ::perlin::call<::perlin::abi::Op::ReplayStatus>();
+    }
+    inline ::perlin::Result<::perlin::abi::ReplayTimelineData> replay_timeline_get() {
+        return ::perlin::call<::perlin::abi::Op::ReplayTimelineGet>();
+    }
+    inline ::perlin::Result<uint64_t> local_actor_spawn(const ::perlin::abi::LocalActorState& request) {
+        return ::perlin::call<::perlin::abi::Op::LocalActorSpawn>(request);
+    }
+    inline ::perlin::Result<void> local_actor_update(const ::perlin::abi::LocalActorEntry& request) {
+        return ::perlin::call<::perlin::abi::Op::LocalActorUpdate>(request);
+    }
+    inline ::perlin::Result<::perlin::abi::LocalActorState> local_actor_get(uint64_t id) {
+        return ::perlin::call<::perlin::abi::Op::LocalActorGet>(::perlin::abi::LocalActorGetRequest{id});
+    }
+    inline ::perlin::Result<void> local_actor_remove(uint64_t id) {
+        return ::perlin::call<::perlin::abi::Op::LocalActorRemove>(::perlin::abi::LocalActorRemoveRequest{id});
+    }
+    inline ::perlin::Result<::perlin::abi::LocalActorListResponse> local_actor_list() {
+        return ::perlin::call<::perlin::abi::Op::LocalActorList>();
+    }
+    inline ::perlin::Result<bool> client_headless() {
+        return ::perlin::call<::perlin::abi::Op::ClientHeadless>();
+    }
+    inline ::perlin::Result<void> gfx_layer_configure(const ::perlin::abi::GfxLayerConfig& request) {
+        return ::perlin::call<::perlin::abi::Op::GfxLayerConfigure>(request);
+    }
+    inline ::perlin::Result<::perlin::abi::GfxLayerInfo> gfx_layer_get(std::string name) {
+        return ::perlin::call<::perlin::abi::Op::GfxLayerGet>(::perlin::abi::GfxLayerGetRequest{std::move(name)});
+    }
+    inline ::perlin::Result<::perlin::abi::GfxLayerListResponse> gfx_layer_list() {
+        return ::perlin::call<::perlin::abi::Op::GfxLayerList>();
+    }
+    inline ::perlin::Result<::perlin::abi::GfxUsage> gfx_usage_get() {
+        return ::perlin::call<::perlin::abi::Op::GfxUsageGet>();
+    }
+    inline ::perlin::Result<void> gfx_layer_patch_vertices(std::string name, uint32_t first, std::vector<::perlin::abi::GfxVertex> vertices) {
+        return ::perlin::call<::perlin::abi::Op::GfxLayerPatchVertices>(::perlin::abi::GfxLayerPatchVerticesRequest{std::move(name), first, std::move(vertices)});
+    }
+    inline ::perlin::Result<void> gfx_layer_patch_commands(std::string name, uint32_t first, std::vector<::perlin::abi::GfxCmd> commands) {
+        return ::perlin::call<::perlin::abi::Op::GfxLayerPatchCommands>(::perlin::abi::GfxLayerPatchCommandsRequest{std::move(name), first, std::move(commands)});
+    }
+    inline ::perlin::Result<::perlin::abi::BatchReadResponse> batch_read(std::vector<::perlin::abi::HostBatchCall> calls) {
+        return ::perlin::call<::perlin::abi::Op::BatchRead>(::perlin::abi::BatchReadRequest{std::move(calls)});
+    }
+    inline ::perlin::Result<::perlin::abi::BatchApplyResponse> batch_apply(std::vector<::perlin::abi::HostBatchCall> calls) {
+        return ::perlin::call<::perlin::abi::Op::BatchApply>(::perlin::abi::BatchApplyRequest{std::move(calls)});
+    }
+    inline ::perlin::Result<::perlin::abi::BatchSupportedResponse> batch_supported() {
+        return ::perlin::call<::perlin::abi::Op::BatchSupported>();
+    }
+    inline ::perlin::Result<::perlin::abi::ResourceLayerSnapshot> resource_layer_list() {
+        return ::perlin::call<::perlin::abi::Op::ResourceLayerList>();
+    }
+    inline ::perlin::Result<::perlin::abi::ResourceLayerReadResponse> resource_layer_read(uint64_t generation, uint32_t index, std::string path) {
+        return ::perlin::call<::perlin::abi::Op::ResourceLayerRead>(::perlin::abi::ResourceLayerReadRequest{generation, index, std::move(path)});
+    }
+    inline ::perlin::Result<::perlin::abi::ResourceLayerFilesResponse> resource_layer_files(uint64_t generation, uint32_t index, std::string directory, std::string suffix) {
+        return ::perlin::call<::perlin::abi::Op::ResourceLayerFiles>(::perlin::abi::ResourceLayerFilesRequest{generation, index, std::move(directory), std::move(suffix)});
+    }
+    inline ::perlin::Result<void> client_exit() {
+        return ::perlin::call<::perlin::abi::Op::ClientExit>();
+    }
+    inline ::perlin::Result<void> service_publish(const ::perlin::abi::PluginService& request) {
+        return ::perlin::call<::perlin::abi::Op::ServicePublish>(request);
+    }
+    inline ::perlin::Result<void> service_remove(std::string name) {
+        return ::perlin::call<::perlin::abi::Op::ServiceRemove>(::perlin::abi::ServiceRemoveRequest{std::move(name)});
+    }
+    inline ::perlin::Result<::perlin::abi::ServiceListResponse> service_list(std::string name) {
+        return ::perlin::call<::perlin::abi::Op::ServiceList>(::perlin::abi::ServiceListRequest{std::move(name)});
+    }
+    inline ::perlin::Result<::perlin::abi::PluginProfile> plugin_profile_get() {
+        return ::perlin::call<::perlin::abi::Op::PluginProfileGet>();
+    }
+    inline ::perlin::Result<void> plugin_profile_reset() {
+        return ::perlin::call<::perlin::abi::Op::PluginProfileReset>();
+    }
+    inline ::perlin::Result<void> plugin_reload_self() {
+        return ::perlin::call<::perlin::abi::Op::PluginReloadSelf>();
+    }
+    inline ::perlin::Result<void> plugin_profile_enable(bool enabled) {
+        return ::perlin::call<::perlin::abi::Op::PluginProfileEnable>(::perlin::abi::PluginProfileEnableRequest{enabled});
+    }
+    inline ::perlin::Result<void> runtime_assets_replace(std::vector<::perlin::abi::RuntimeAsset> assets) {
+        return ::perlin::call<::perlin::abi::Op::RuntimeAssetsReplace>(::perlin::abi::RuntimeAssetsReplaceRequest{std::move(assets)});
+    }
+    inline ::perlin::Result<::perlin::abi::RuntimeAssetsListResponse> runtime_assets_list() {
+        return ::perlin::call<::perlin::abi::Op::RuntimeAssetsList>();
+    }
+    inline ::perlin::Result<uint64_t> audio_voice_start(const ::perlin::abi::AudioVoiceData& request) {
+        return ::perlin::call<::perlin::abi::Op::AudioVoiceStart>(request);
+    }
+    inline ::perlin::Result<void> audio_voice_update(const ::perlin::abi::AudioVoiceControl& request) {
+        return ::perlin::call<::perlin::abi::Op::AudioVoiceUpdate>(request);
+    }
+    inline ::perlin::Result<void> audio_voice_seek(uint64_t id, float seconds) {
+        return ::perlin::call<::perlin::abi::Op::AudioVoiceSeek>(::perlin::abi::AudioVoiceSeekRequest{id, seconds});
+    }
+    inline ::perlin::Result<void> audio_voice_stop(uint64_t id) {
+        return ::perlin::call<::perlin::abi::Op::AudioVoiceStop>(::perlin::abi::AudioVoiceStopRequest{id});
+    }
+    inline ::perlin::Result<::perlin::abi::AudioVoiceListResponse> audio_voice_list() {
+        return ::perlin::call<::perlin::abi::Op::AudioVoiceList>();
+    }
+    inline ::perlin::Result<::perlin::abi::AudioMixerGetResponse> audio_mixer_get() {
+        return ::perlin::call<::perlin::abi::Op::AudioMixerGet>();
+    }
+    inline ::perlin::Result<void> audio_mixer_set(std::vector<float> gains) {
+        return ::perlin::call<::perlin::abi::Op::AudioMixerSet>(::perlin::abi::AudioMixerSetRequest{std::move(gains)});
+    }
+    inline ::perlin::Result<void> screen_replace(const ::perlin::abi::ScreenReplacement& request) {
+        return ::perlin::call<::perlin::abi::Op::ScreenReplace>(request);
+    }
+    inline ::perlin::Result<::perlin::abi::ScreenReplaceListResponse> screen_replace_list() {
+        return ::perlin::call<::perlin::abi::Op::ScreenReplaceList>();
+    }
+    inline ::perlin::Result<void> screen_close_custom() {
+        return ::perlin::call<::perlin::abi::Op::ScreenCloseCustom>();
+    }
+    inline ::perlin::Result<void> virtual_section_set(const ::perlin::abi::VirtualSection& request) {
+        return ::perlin::call<::perlin::abi::Op::VirtualSectionSet>(request);
+    }
+    inline ::perlin::Result<void> virtual_chunk_remove(int32_t x, int32_t z) {
+        return ::perlin::call<::perlin::abi::Op::VirtualChunkRemove>(::perlin::abi::VirtualChunkRemoveRequest{x, z});
+    }
+    inline ::perlin::Result<void> local_actor_move(const ::perlin::abi::LocalActorTransform& request) {
+        return ::perlin::call<::perlin::abi::Op::LocalActorMove>(request);
+    }
+    inline ::perlin::Result<void> local_actor_variable_set(uint64_t id, std::string name, float value) {
+        return ::perlin::call<::perlin::abi::Op::LocalActorVariableSet>(::perlin::abi::LocalActorVariableSetRequest{id, std::move(name), value});
+    }
+    inline ::perlin::Result<void> local_actor_variable_remove(uint64_t id, std::string name) {
+        return ::perlin::call<::perlin::abi::Op::LocalActorVariableRemove>(::perlin::abi::LocalActorVariableRemoveRequest{id, std::move(name)});
+    }
+    inline ::perlin::Result<::perlin::abi::PostEffectData> post_effect_get() {
+        return ::perlin::call<::perlin::abi::Op::PostEffectGet>();
+    }
+    inline ::perlin::Result<bool> post_effect_available() {
+        return ::perlin::call<::perlin::abi::Op::PostEffectAvailable>();
+    }
 }

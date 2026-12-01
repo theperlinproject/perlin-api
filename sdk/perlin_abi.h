@@ -165,9 +165,9 @@ static inline int32_t perlin_invoke(uint32_t op, const perlin_writer* request, p
     return -6;
 }
 
-#define PERLIN_SCHEMA_VERSION 3
+#define PERLIN_SCHEMA_VERSION 4
 #define PERLIN_API_VERSION (1u)
-#define PERLIN_API_REVISION (3u)
+#define PERLIN_API_REVISION (4u)
 #define PERLIN_API_OLDEST_REVISION (1u)
 #define PERLIN_NEED_MORE_BASE (16)
 #define PERLIN_EVENT_CANCEL (1u)
@@ -758,6 +758,58 @@ enum {
     PERLIN_BONE_BLEND_ADD = 0,
     PERLIN_BONE_BLEND_REPLACE = 1,
 };
+typedef int32_t PerlinReplayAction;
+enum {
+    PERLIN_REPLAY_ACTION_RECORD_START = 0,
+    PERLIN_REPLAY_ACTION_RECORD_STOP = 1,
+    PERLIN_REPLAY_ACTION_OPEN = 2,
+    PERLIN_REPLAY_ACTION_CLOSE = 3,
+    PERLIN_REPLAY_ACTION_SEEK = 4,
+    PERLIN_REPLAY_ACTION_TRANSPORT = 5,
+    PERLIN_REPLAY_ACTION_SET_TIMELINE = 6,
+    PERLIN_REPLAY_ACTION_SAVE_TIMELINE = 7,
+    PERLIN_REPLAY_ACTION_EXPORT_START = 8,
+    PERLIN_REPLAY_ACTION_EXPORT_CANCEL = 9,
+    PERLIN_REPLAY_ACTION_MARKER_ADD = 10,
+};
+typedef int32_t PerlinReplayCameraMode;
+enum {
+    PERLIN_REPLAY_CAMERA_MODE_FREE = 0,
+    PERLIN_REPLAY_CAMERA_MODE_FOLLOW = 1,
+    PERLIN_REPLAY_CAMERA_MODE_KEYFRAMES = 2,
+};
+typedef int32_t PerlinReplayInterpolation;
+enum {
+    PERLIN_REPLAY_INTERPOLATION_SMOOTH = 0,
+    PERLIN_REPLAY_INTERPOLATION_LINEAR = 1,
+    PERLIN_REPLAY_INTERPOLATION_HOLD = 2,
+    PERLIN_REPLAY_INTERPOLATION_EASE_IN = 3,
+    PERLIN_REPLAY_INTERPOLATION_EASE_OUT = 4,
+    PERLIN_REPLAY_INTERPOLATION_EASE_IN_OUT = 5,
+};
+typedef int32_t PerlinReplayExportState;
+enum {
+    PERLIN_REPLAY_EXPORT_STATE_IDLE = 0,
+    PERLIN_REPLAY_EXPORT_STATE_RUNNING = 1,
+    PERLIN_REPLAY_EXPORT_STATE_SUCCEEDED = 2,
+    PERLIN_REPLAY_EXPORT_STATE_FAILED = 3,
+    PERLIN_REPLAY_EXPORT_STATE_CANCELLED = 4,
+};
+typedef uint8_t PerlinScreenRoute;
+enum {
+    PERLIN_SCREEN_ROUTE_TITLE = 0,
+    PERLIN_SCREEN_ROUTE_DISCONNECT = 1,
+    PERLIN_SCREEN_ROUTE_LOADING = 2,
+    PERLIN_SCREEN_ROUTE_REPLAY = 3,
+    PERLIN_SCREEN_ROUTE_CREDITS = 4,
+    PERLIN_SCREEN_ROUTE_DEATH = 5,
+    PERLIN_SCREEN_ROUTE_FORM = 6,
+    PERLIN_SCREEN_ROUTE_INVENTORY = 7,
+    PERLIN_SCREEN_ROUTE_PAUSE = 8,
+    PERLIN_SCREEN_ROUTE_BED = 9,
+    PERLIN_SCREEN_ROUTE_CHAT = 10,
+    PERLIN_SCREEN_ROUTE_ASSET = 11,
+};
 
 enum PerlinOpId {
     PERLIN_OP_LOG = 0x0001,
@@ -1017,6 +1069,55 @@ enum PerlinOpId {
     PERLIN_OP_CONTENT_UNREGISTER = 0x7104,
     PERLIN_OP_CONTENT_LIST = 0x7105,
     PERLIN_OP_MOD_CHANNEL_SEND = 0x7106,
+    PERLIN_OP_REPLAY_SUBMIT = 0x8000,
+    PERLIN_OP_REPLAY_RESULT = 0x8001,
+    PERLIN_OP_REPLAY_STATUS = 0x8002,
+    PERLIN_OP_REPLAY_TIMELINE_GET = 0x8003,
+    PERLIN_OP_LOCAL_ACTOR_SPAWN = 0x8010,
+    PERLIN_OP_LOCAL_ACTOR_UPDATE = 0x8011,
+    PERLIN_OP_LOCAL_ACTOR_GET = 0x8012,
+    PERLIN_OP_LOCAL_ACTOR_REMOVE = 0x8013,
+    PERLIN_OP_LOCAL_ACTOR_LIST = 0x8014,
+    PERLIN_OP_CLIENT_HEADLESS = 0x8020,
+    PERLIN_OP_GFX_LAYER_CONFIGURE = 0x8100,
+    PERLIN_OP_GFX_LAYER_GET = 0x8101,
+    PERLIN_OP_GFX_LAYER_LIST = 0x8102,
+    PERLIN_OP_GFX_USAGE_GET = 0x8103,
+    PERLIN_OP_GFX_LAYER_PATCH_VERTICES = 0x8104,
+    PERLIN_OP_GFX_LAYER_PATCH_COMMANDS = 0x8105,
+    PERLIN_OP_BATCH_READ = 0x8110,
+    PERLIN_OP_BATCH_APPLY = 0x8111,
+    PERLIN_OP_BATCH_SUPPORTED = 0x8112,
+    PERLIN_OP_RESOURCE_LAYER_LIST = 0x8120,
+    PERLIN_OP_RESOURCE_LAYER_READ = 0x8121,
+    PERLIN_OP_RESOURCE_LAYER_FILES = 0x8122,
+    PERLIN_OP_CLIENT_EXIT = 0x8130,
+    PERLIN_OP_SERVICE_PUBLISH = 0x8200,
+    PERLIN_OP_SERVICE_REMOVE = 0x8201,
+    PERLIN_OP_SERVICE_LIST = 0x8202,
+    PERLIN_OP_PLUGIN_PROFILE_GET = 0x8203,
+    PERLIN_OP_PLUGIN_PROFILE_RESET = 0x8204,
+    PERLIN_OP_PLUGIN_RELOAD_SELF = 0x8205,
+    PERLIN_OP_PLUGIN_PROFILE_ENABLE = 0x8206,
+    PERLIN_OP_RUNTIME_ASSETS_REPLACE = 0x8210,
+    PERLIN_OP_RUNTIME_ASSETS_LIST = 0x8211,
+    PERLIN_OP_AUDIO_VOICE_START = 0x8220,
+    PERLIN_OP_AUDIO_VOICE_UPDATE = 0x8221,
+    PERLIN_OP_AUDIO_VOICE_SEEK = 0x8222,
+    PERLIN_OP_AUDIO_VOICE_STOP = 0x8223,
+    PERLIN_OP_AUDIO_VOICE_LIST = 0x8224,
+    PERLIN_OP_AUDIO_MIXER_GET = 0x8225,
+    PERLIN_OP_AUDIO_MIXER_SET = 0x8226,
+    PERLIN_OP_SCREEN_REPLACE = 0x8230,
+    PERLIN_OP_SCREEN_REPLACE_LIST = 0x8231,
+    PERLIN_OP_SCREEN_CLOSE_CUSTOM = 0x8232,
+    PERLIN_OP_VIRTUAL_SECTION_SET = 0x8240,
+    PERLIN_OP_VIRTUAL_CHUNK_REMOVE = 0x8241,
+    PERLIN_OP_LOCAL_ACTOR_MOVE = 0x8250,
+    PERLIN_OP_LOCAL_ACTOR_VARIABLE_SET = 0x8251,
+    PERLIN_OP_LOCAL_ACTOR_VARIABLE_REMOVE = 0x8252,
+    PERLIN_OP_POST_EFFECT_GET = 0x8260,
+    PERLIN_OP_POST_EFFECT_AVAILABLE = 0x8261,
 };
 enum PerlinEventId {
     PERLIN_EVENT_LOAD = 1,
@@ -1098,8 +1199,9 @@ enum PerlinEventId {
     PERLIN_EVENT_CHUNK_GENERATED = 77,
     PERLIN_EVENT_MOD_CHANNEL = 78,
     PERLIN_EVENT_CONTENT_ANNOUNCED = 79,
+    PERLIN_EVENT_SCREEN_REPLACE_FRAME = 80,
 };
-#define PERLIN_EVENT_COUNT 80
+#define PERLIN_EVENT_COUNT 81
 #define PERLIN_SUBSCRIPTION_WORDS 3
 #define PERLIN_SUBSCRIBE(words, event) ((words)[(event) / 32] |= (1u << ((event) % 32)))
 
@@ -1462,6 +1564,65 @@ typedef struct PerlinEventModChannel PerlinEventModChannel;
 typedef struct PerlinContentUnregisterRequest PerlinContentUnregisterRequest;
 typedef struct PerlinContentListResponse PerlinContentListResponse;
 typedef struct PerlinEventContentAnnounced PerlinEventContentAnnounced;
+typedef struct PerlinReplayCameraKey PerlinReplayCameraKey;
+typedef struct PerlinReplayValueKey PerlinReplayValueKey;
+typedef struct PerlinReplayTimelineData PerlinReplayTimelineData;
+typedef struct PerlinReplayExportSettings PerlinReplayExportSettings;
+typedef struct PerlinReplayActionData PerlinReplayActionData;
+typedef struct PerlinReplayCommandInfo PerlinReplayCommandInfo;
+typedef struct PerlinReplayStateInfo PerlinReplayStateInfo;
+typedef struct PerlinLocalActorVariable PerlinLocalActorVariable;
+typedef struct PerlinLocalActorState PerlinLocalActorState;
+typedef struct PerlinLocalActorEntry PerlinLocalActorEntry;
+typedef struct PerlinReplayResultRequest PerlinReplayResultRequest;
+typedef struct PerlinLocalActorGetRequest PerlinLocalActorGetRequest;
+typedef struct PerlinLocalActorRemoveRequest PerlinLocalActorRemoveRequest;
+typedef struct PerlinLocalActorListResponse PerlinLocalActorListResponse;
+typedef struct PerlinGfxLayerConfig PerlinGfxLayerConfig;
+typedef struct PerlinGfxLayerInfo PerlinGfxLayerInfo;
+typedef struct PerlinGfxUsage PerlinGfxUsage;
+typedef struct PerlinHostBatchCall PerlinHostBatchCall;
+typedef struct PerlinHostBatchResult PerlinHostBatchResult;
+typedef struct PerlinResourceLayerInfo PerlinResourceLayerInfo;
+typedef struct PerlinResourceLayerSnapshot PerlinResourceLayerSnapshot;
+typedef struct PerlinGfxLayerGetRequest PerlinGfxLayerGetRequest;
+typedef struct PerlinGfxLayerListResponse PerlinGfxLayerListResponse;
+typedef struct PerlinGfxLayerPatchVerticesRequest PerlinGfxLayerPatchVerticesRequest;
+typedef struct PerlinGfxLayerPatchCommandsRequest PerlinGfxLayerPatchCommandsRequest;
+typedef struct PerlinBatchReadRequest PerlinBatchReadRequest;
+typedef struct PerlinBatchReadResponse PerlinBatchReadResponse;
+typedef struct PerlinBatchApplyRequest PerlinBatchApplyRequest;
+typedef struct PerlinBatchApplyResponse PerlinBatchApplyResponse;
+typedef struct PerlinBatchSupportedResponse PerlinBatchSupportedResponse;
+typedef struct PerlinResourceLayerReadRequest PerlinResourceLayerReadRequest;
+typedef struct PerlinResourceLayerReadResponse PerlinResourceLayerReadResponse;
+typedef struct PerlinResourceLayerFilesRequest PerlinResourceLayerFilesRequest;
+typedef struct PerlinResourceLayerFilesResponse PerlinResourceLayerFilesResponse;
+typedef struct PerlinPluginService PerlinPluginService;
+typedef struct PerlinPluginServiceEntry PerlinPluginServiceEntry;
+typedef struct PerlinPluginProfile PerlinPluginProfile;
+typedef struct PerlinServiceRemoveRequest PerlinServiceRemoveRequest;
+typedef struct PerlinServiceListRequest PerlinServiceListRequest;
+typedef struct PerlinServiceListResponse PerlinServiceListResponse;
+typedef struct PerlinPluginProfileEnableRequest PerlinPluginProfileEnableRequest;
+typedef struct PerlinRuntimeAsset PerlinRuntimeAsset;
+typedef struct PerlinRuntimeAssetsReplaceRequest PerlinRuntimeAssetsReplaceRequest;
+typedef struct PerlinRuntimeAssetsListResponse PerlinRuntimeAssetsListResponse;
+typedef struct PerlinAudioVoiceData PerlinAudioVoiceData;
+typedef struct PerlinAudioVoiceControl PerlinAudioVoiceControl;
+typedef struct PerlinAudioVoiceSeekRequest PerlinAudioVoiceSeekRequest;
+typedef struct PerlinAudioVoiceStopRequest PerlinAudioVoiceStopRequest;
+typedef struct PerlinAudioVoiceListResponse PerlinAudioVoiceListResponse;
+typedef struct PerlinAudioMixerGetResponse PerlinAudioMixerGetResponse;
+typedef struct PerlinAudioMixerSetRequest PerlinAudioMixerSetRequest;
+typedef struct PerlinScreenReplacement PerlinScreenReplacement;
+typedef struct PerlinEventScreenReplace PerlinEventScreenReplace;
+typedef struct PerlinScreenReplaceListResponse PerlinScreenReplaceListResponse;
+typedef struct PerlinVirtualSection PerlinVirtualSection;
+typedef struct PerlinVirtualChunkRemoveRequest PerlinVirtualChunkRemoveRequest;
+typedef struct PerlinLocalActorTransform PerlinLocalActorTransform;
+typedef struct PerlinLocalActorVariableSetRequest PerlinLocalActorVariableSetRequest;
+typedef struct PerlinLocalActorVariableRemoveRequest PerlinLocalActorVariableRemoveRequest;
 
 typedef struct PerlinPair_I32_I32 { int32_t first; int32_t second; } PerlinPair_I32_I32;
 typedef struct PerlinList_Pair_I32_I32 { PerlinPair_I32_I32* data; uint32_t len; } PerlinList_Pair_I32_I32;
@@ -1508,6 +1669,22 @@ typedef struct PerlinList_BonePoseEntry { PerlinBonePoseEntry* data; uint32_t le
 typedef struct PerlinList_ContentDrop { PerlinContentDrop* data; uint32_t len; } PerlinList_ContentDrop;
 typedef struct PerlinList_ContentSpawn { PerlinContentSpawn* data; uint32_t len; } PerlinList_ContentSpawn;
 typedef struct PerlinList_ContentEntry { PerlinContentEntry* data; uint32_t len; } PerlinList_ContentEntry;
+typedef struct PerlinList_ReplayCameraKey { PerlinReplayCameraKey* data; uint32_t len; } PerlinList_ReplayCameraKey;
+typedef struct PerlinList_ReplayValueKey { PerlinReplayValueKey* data; uint32_t len; } PerlinList_ReplayValueKey;
+typedef struct PerlinList_LocalActorVariable { PerlinLocalActorVariable* data; uint32_t len; } PerlinList_LocalActorVariable;
+typedef struct PerlinList_LocalActorEntry { PerlinLocalActorEntry* data; uint32_t len; } PerlinList_LocalActorEntry;
+typedef struct PerlinList_ResourceLayerInfo { PerlinResourceLayerInfo* data; uint32_t len; } PerlinList_ResourceLayerInfo;
+typedef struct PerlinList_GfxLayerInfo { PerlinGfxLayerInfo* data; uint32_t len; } PerlinList_GfxLayerInfo;
+typedef struct PerlinList_GfxVertex { PerlinGfxVertex* data; uint32_t len; } PerlinList_GfxVertex;
+typedef struct PerlinList_GfxCmd { PerlinGfxCmd* data; uint32_t len; } PerlinList_GfxCmd;
+typedef struct PerlinList_HostBatchCall { PerlinHostBatchCall* data; uint32_t len; } PerlinList_HostBatchCall;
+typedef struct PerlinList_HostBatchResult { PerlinHostBatchResult* data; uint32_t len; } PerlinList_HostBatchResult;
+typedef struct PerlinList_Status { PerlinStatus* data; uint32_t len; } PerlinList_Status;
+typedef struct PerlinList_PluginServiceEntry { PerlinPluginServiceEntry* data; uint32_t len; } PerlinList_PluginServiceEntry;
+typedef struct PerlinList_RuntimeAsset { PerlinRuntimeAsset* data; uint32_t len; } PerlinList_RuntimeAsset;
+typedef struct PerlinList_U64 { uint64_t* data; uint32_t len; } PerlinList_U64;
+typedef struct PerlinList_F32 { float* data; uint32_t len; } PerlinList_F32;
+typedef struct PerlinList_ScreenRoute { PerlinScreenRoute* data; uint32_t len; } PerlinList_ScreenRoute;
 struct PerlinItem {
     perlin_str name;
     int32_t count;
@@ -3686,6 +3863,342 @@ struct PerlinContentListResponse {
 struct PerlinEventContentAnnounced {
     uint32_t count;
 };
+struct PerlinReplayCameraKey {
+    double timeMs;
+    double x;
+    double y;
+    double z;
+    float yaw;
+    float pitch;
+    float roll;
+    float fov;
+    PerlinReplayInterpolation interpolation;
+};
+struct PerlinReplayValueKey {
+    double timeMs;
+    float value;
+    PerlinReplayInterpolation interpolation;
+};
+struct PerlinReplayTimelineData {
+    PerlinList_ReplayCameraKey camera;
+    PerlinList_ReplayValueKey speed;
+    PerlinList_ReplayValueKey timeOfDay;
+    uint8_t freezeTimeOfDay;
+};
+struct PerlinReplayExportSettings {
+    perlin_str container;
+    perlin_str codec;
+    int32_t width;
+    int32_t height;
+    double fps;
+    int32_t crf;
+    int32_t bitrateKbps;
+    int32_t ssaa;
+    uint8_t hideGui;
+    uint8_t transparent;
+    double startMs;
+    double endMs;
+    perlin_str outputDir;
+    perlin_str nameTemplate;
+    perlin_str preset;
+    perlin_str pixelFormat;
+    uint8_t screenshot;
+};
+struct PerlinReplayActionData {
+    PerlinReplayAction action;
+    perlin_str path;
+    double timeMs;
+    uint8_t paused;
+    double speed;
+    PerlinReplayCameraMode cameraMode;
+    PerlinReplayTimelineData timeline;
+    PerlinReplayExportSettings exportSettings;
+    perlin_str marker;
+};
+struct PerlinReplayCommandInfo {
+    uint64_t ticket;
+    uint8_t done;
+    uint8_t success;
+    perlin_str message;
+    perlin_str outputPath;
+};
+struct PerlinReplayStateInfo {
+    uint8_t recording;
+    uint32_t recordingMs;
+    uint64_t recordingBytes;
+    uint8_t playing;
+    perlin_str path;
+    double timeMs;
+    uint32_t durationMs;
+    double speed;
+    uint8_t paused;
+    uint8_t seeking;
+    uint8_t atEnd;
+    PerlinReplayCameraMode cameraMode;
+    PerlinReplayExportState exportState;
+    uint64_t framesWritten;
+    uint64_t framesTotal;
+    perlin_str exportPath;
+    perlin_str exportError;
+    perlin_str lastRecordingPath;
+    perlin_str recordingError;
+};
+struct PerlinLocalActorVariable {
+    perlin_str name;
+    float value;
+};
+struct PerlinLocalActorState {
+    perlin_str type;
+    double x;
+    double y;
+    double z;
+    float yaw;
+    float pitch;
+    float headYaw;
+    int32_t variant;
+    int32_t markVariant;
+    int32_t color;
+    float scale;
+    perlin_str nameTag;
+    uint8_t onGround;
+    PerlinList_LocalActorVariable variables;
+};
+struct PerlinLocalActorEntry {
+    uint64_t id;
+    PerlinLocalActorState state;
+};
+struct PerlinReplayResultRequest {
+    uint64_t ticket;
+};
+struct PerlinLocalActorGetRequest {
+    uint64_t id;
+};
+struct PerlinLocalActorRemoveRequest {
+    uint64_t id;
+};
+struct PerlinLocalActorListResponse {
+    PerlinList_LocalActorEntry actors;
+};
+struct PerlinGfxLayerConfig {
+    perlin_str name;
+    int32_t z;
+    uint8_t visible;
+    uint8_t streaming;
+    float translateX;
+    float translateY;
+    float scaleX;
+    float scaleY;
+};
+struct PerlinGfxLayerInfo {
+    PerlinGfxLayerConfig config;
+    uint64_t geometryBytes;
+    uint64_t geometryVersion;
+};
+struct PerlinGfxUsage {
+    uint32_t layers;
+    uint32_t textures;
+    uint64_t geometryBytes;
+    uint64_t textureBytes;
+    uint64_t acceptedSubmissions;
+    uint64_t unchangedSubmissions;
+};
+struct PerlinHostBatchCall {
+    uint32_t operation;
+    perlin_bytes request;
+};
+struct PerlinHostBatchResult {
+    PerlinStatus status;
+    perlin_bytes response;
+};
+struct PerlinResourceLayerInfo {
+    uint32_t index;
+    perlin_str name;
+    uint8_t java;
+};
+struct PerlinResourceLayerSnapshot {
+    uint64_t generation;
+    PerlinList_ResourceLayerInfo layers;
+};
+struct PerlinGfxLayerGetRequest {
+    perlin_str name;
+};
+struct PerlinGfxLayerListResponse {
+    PerlinList_GfxLayerInfo layers;
+};
+struct PerlinGfxLayerPatchVerticesRequest {
+    perlin_str name;
+    uint32_t first;
+    PerlinList_GfxVertex vertices;
+};
+struct PerlinGfxLayerPatchCommandsRequest {
+    perlin_str name;
+    uint32_t first;
+    PerlinList_GfxCmd commands;
+};
+struct PerlinBatchReadRequest {
+    PerlinList_HostBatchCall calls;
+};
+struct PerlinBatchReadResponse {
+    PerlinList_HostBatchResult results;
+};
+struct PerlinBatchApplyRequest {
+    PerlinList_HostBatchCall calls;
+};
+struct PerlinBatchApplyResponse {
+    PerlinList_Status statuses;
+};
+struct PerlinBatchSupportedResponse {
+    PerlinList_U32 reads;
+    PerlinList_U32 writes;
+};
+struct PerlinResourceLayerReadRequest {
+    uint64_t generation;
+    uint32_t index;
+    perlin_str path;
+};
+struct PerlinResourceLayerReadResponse {
+    perlin_bytes data;
+};
+struct PerlinResourceLayerFilesRequest {
+    uint64_t generation;
+    uint32_t index;
+    perlin_str directory;
+    perlin_str suffix;
+};
+struct PerlinResourceLayerFilesResponse {
+    PerlinList_Str files;
+};
+struct PerlinPluginService {
+    perlin_str name;
+    uint32_t version;
+    perlin_str channel;
+    perlin_str description;
+};
+struct PerlinPluginServiceEntry {
+    perlin_str plugin;
+    PerlinPluginService service;
+};
+struct PerlinPluginProfile {
+    uint8_t enabled;
+    uint64_t events;
+    uint64_t eventNanos;
+    uint64_t maxEventNanos;
+    uint64_t hostCalls;
+    uint64_t hostNanos;
+    uint64_t requestBytes;
+    uint64_t responseBytes;
+};
+struct PerlinServiceRemoveRequest {
+    perlin_str name;
+};
+struct PerlinServiceListRequest {
+    perlin_str name;
+};
+struct PerlinServiceListResponse {
+    PerlinList_PluginServiceEntry services;
+};
+struct PerlinPluginProfileEnableRequest {
+    uint8_t enabled;
+};
+struct PerlinRuntimeAsset {
+    perlin_str path;
+    perlin_bytes data;
+};
+struct PerlinRuntimeAssetsReplaceRequest {
+    PerlinList_RuntimeAsset assets;
+};
+struct PerlinRuntimeAssetsListResponse {
+    PerlinList_Str paths;
+};
+struct PerlinAudioVoiceData {
+    perlin_str name;
+    uint32_t sampleRate;
+    uint32_t channels;
+    PerlinAudioCategory category;
+    perlin_bytes pcm;
+    float volume;
+    float pitch;
+    uint8_t loop;
+    uint8_t positional;
+    double x;
+    double y;
+    double z;
+    float range;
+};
+struct PerlinAudioVoiceControl {
+    uint64_t id;
+    float volume;
+    float pitch;
+    uint8_t paused;
+    uint8_t positional;
+    double x;
+    double y;
+    double z;
+    float range;
+};
+struct PerlinAudioVoiceSeekRequest {
+    uint64_t id;
+    float seconds;
+};
+struct PerlinAudioVoiceStopRequest {
+    uint64_t id;
+};
+struct PerlinAudioVoiceListResponse {
+    PerlinList_U64 ids;
+};
+struct PerlinAudioMixerGetResponse {
+    PerlinList_F32 gains;
+    uint32_t activeVoices;
+    uint8_t deviceOpen;
+};
+struct PerlinAudioMixerSetRequest {
+    PerlinList_F32 gains;
+};
+struct PerlinScreenReplacement {
+    PerlinScreenRoute route;
+    uint8_t enabled;
+};
+struct PerlinEventScreenReplace {
+    PerlinScreenRoute route;
+    int32_t guiWidth;
+    int32_t guiHeight;
+    float mouseX;
+    float mouseY;
+};
+struct PerlinScreenReplaceListResponse {
+    PerlinList_ScreenRoute routes;
+};
+struct PerlinVirtualSection {
+    int32_t chunkX;
+    int32_t chunkZ;
+    int32_t sectionY;
+    PerlinList_U32 palette;
+    PerlinList_U16 indices;
+    PerlinList_U16 liquids;
+    perlin_bytes biomes;
+};
+struct PerlinVirtualChunkRemoveRequest {
+    int32_t x;
+    int32_t z;
+};
+struct PerlinLocalActorTransform {
+    uint64_t id;
+    double x;
+    double y;
+    double z;
+    float yaw;
+    float pitch;
+    float headYaw;
+};
+struct PerlinLocalActorVariableSetRequest {
+    uint64_t id;
+    perlin_str name;
+    float value;
+};
+struct PerlinLocalActorVariableRemoveRequest {
+    uint64_t id;
+    perlin_str name;
+};
 
 static inline void perlin_write_Item(perlin_writer* w, const PerlinItem* v);
 static inline void perlin_read_Item(perlin_reader* r, PerlinItem* v, perlin_arena* a);
@@ -4405,6 +4918,124 @@ static inline void perlin_write_ContentListResponse(perlin_writer* w, const Perl
 static inline void perlin_read_ContentListResponse(perlin_reader* r, PerlinContentListResponse* v, perlin_arena* a);
 static inline void perlin_write_EventContentAnnounced(perlin_writer* w, const PerlinEventContentAnnounced* v);
 static inline void perlin_read_EventContentAnnounced(perlin_reader* r, PerlinEventContentAnnounced* v, perlin_arena* a);
+static inline void perlin_write_ReplayCameraKey(perlin_writer* w, const PerlinReplayCameraKey* v);
+static inline void perlin_read_ReplayCameraKey(perlin_reader* r, PerlinReplayCameraKey* v, perlin_arena* a);
+static inline void perlin_write_ReplayValueKey(perlin_writer* w, const PerlinReplayValueKey* v);
+static inline void perlin_read_ReplayValueKey(perlin_reader* r, PerlinReplayValueKey* v, perlin_arena* a);
+static inline void perlin_write_ReplayTimelineData(perlin_writer* w, const PerlinReplayTimelineData* v);
+static inline void perlin_read_ReplayTimelineData(perlin_reader* r, PerlinReplayTimelineData* v, perlin_arena* a);
+static inline void perlin_write_ReplayExportSettings(perlin_writer* w, const PerlinReplayExportSettings* v);
+static inline void perlin_read_ReplayExportSettings(perlin_reader* r, PerlinReplayExportSettings* v, perlin_arena* a);
+static inline void perlin_write_ReplayActionData(perlin_writer* w, const PerlinReplayActionData* v);
+static inline void perlin_read_ReplayActionData(perlin_reader* r, PerlinReplayActionData* v, perlin_arena* a);
+static inline void perlin_write_ReplayCommandInfo(perlin_writer* w, const PerlinReplayCommandInfo* v);
+static inline void perlin_read_ReplayCommandInfo(perlin_reader* r, PerlinReplayCommandInfo* v, perlin_arena* a);
+static inline void perlin_write_ReplayStateInfo(perlin_writer* w, const PerlinReplayStateInfo* v);
+static inline void perlin_read_ReplayStateInfo(perlin_reader* r, PerlinReplayStateInfo* v, perlin_arena* a);
+static inline void perlin_write_LocalActorVariable(perlin_writer* w, const PerlinLocalActorVariable* v);
+static inline void perlin_read_LocalActorVariable(perlin_reader* r, PerlinLocalActorVariable* v, perlin_arena* a);
+static inline void perlin_write_LocalActorState(perlin_writer* w, const PerlinLocalActorState* v);
+static inline void perlin_read_LocalActorState(perlin_reader* r, PerlinLocalActorState* v, perlin_arena* a);
+static inline void perlin_write_LocalActorEntry(perlin_writer* w, const PerlinLocalActorEntry* v);
+static inline void perlin_read_LocalActorEntry(perlin_reader* r, PerlinLocalActorEntry* v, perlin_arena* a);
+static inline void perlin_write_ReplayResultRequest(perlin_writer* w, const PerlinReplayResultRequest* v);
+static inline void perlin_read_ReplayResultRequest(perlin_reader* r, PerlinReplayResultRequest* v, perlin_arena* a);
+static inline void perlin_write_LocalActorGetRequest(perlin_writer* w, const PerlinLocalActorGetRequest* v);
+static inline void perlin_read_LocalActorGetRequest(perlin_reader* r, PerlinLocalActorGetRequest* v, perlin_arena* a);
+static inline void perlin_write_LocalActorRemoveRequest(perlin_writer* w, const PerlinLocalActorRemoveRequest* v);
+static inline void perlin_read_LocalActorRemoveRequest(perlin_reader* r, PerlinLocalActorRemoveRequest* v, perlin_arena* a);
+static inline void perlin_write_LocalActorListResponse(perlin_writer* w, const PerlinLocalActorListResponse* v);
+static inline void perlin_read_LocalActorListResponse(perlin_reader* r, PerlinLocalActorListResponse* v, perlin_arena* a);
+static inline void perlin_write_GfxLayerConfig(perlin_writer* w, const PerlinGfxLayerConfig* v);
+static inline void perlin_read_GfxLayerConfig(perlin_reader* r, PerlinGfxLayerConfig* v, perlin_arena* a);
+static inline void perlin_write_GfxLayerInfo(perlin_writer* w, const PerlinGfxLayerInfo* v);
+static inline void perlin_read_GfxLayerInfo(perlin_reader* r, PerlinGfxLayerInfo* v, perlin_arena* a);
+static inline void perlin_write_GfxUsage(perlin_writer* w, const PerlinGfxUsage* v);
+static inline void perlin_read_GfxUsage(perlin_reader* r, PerlinGfxUsage* v, perlin_arena* a);
+static inline void perlin_write_HostBatchCall(perlin_writer* w, const PerlinHostBatchCall* v);
+static inline void perlin_read_HostBatchCall(perlin_reader* r, PerlinHostBatchCall* v, perlin_arena* a);
+static inline void perlin_write_HostBatchResult(perlin_writer* w, const PerlinHostBatchResult* v);
+static inline void perlin_read_HostBatchResult(perlin_reader* r, PerlinHostBatchResult* v, perlin_arena* a);
+static inline void perlin_write_ResourceLayerInfo(perlin_writer* w, const PerlinResourceLayerInfo* v);
+static inline void perlin_read_ResourceLayerInfo(perlin_reader* r, PerlinResourceLayerInfo* v, perlin_arena* a);
+static inline void perlin_write_ResourceLayerSnapshot(perlin_writer* w, const PerlinResourceLayerSnapshot* v);
+static inline void perlin_read_ResourceLayerSnapshot(perlin_reader* r, PerlinResourceLayerSnapshot* v, perlin_arena* a);
+static inline void perlin_write_GfxLayerGetRequest(perlin_writer* w, const PerlinGfxLayerGetRequest* v);
+static inline void perlin_read_GfxLayerGetRequest(perlin_reader* r, PerlinGfxLayerGetRequest* v, perlin_arena* a);
+static inline void perlin_write_GfxLayerListResponse(perlin_writer* w, const PerlinGfxLayerListResponse* v);
+static inline void perlin_read_GfxLayerListResponse(perlin_reader* r, PerlinGfxLayerListResponse* v, perlin_arena* a);
+static inline void perlin_write_GfxLayerPatchVerticesRequest(perlin_writer* w, const PerlinGfxLayerPatchVerticesRequest* v);
+static inline void perlin_read_GfxLayerPatchVerticesRequest(perlin_reader* r, PerlinGfxLayerPatchVerticesRequest* v, perlin_arena* a);
+static inline void perlin_write_GfxLayerPatchCommandsRequest(perlin_writer* w, const PerlinGfxLayerPatchCommandsRequest* v);
+static inline void perlin_read_GfxLayerPatchCommandsRequest(perlin_reader* r, PerlinGfxLayerPatchCommandsRequest* v, perlin_arena* a);
+static inline void perlin_write_BatchReadRequest(perlin_writer* w, const PerlinBatchReadRequest* v);
+static inline void perlin_read_BatchReadRequest(perlin_reader* r, PerlinBatchReadRequest* v, perlin_arena* a);
+static inline void perlin_write_BatchReadResponse(perlin_writer* w, const PerlinBatchReadResponse* v);
+static inline void perlin_read_BatchReadResponse(perlin_reader* r, PerlinBatchReadResponse* v, perlin_arena* a);
+static inline void perlin_write_BatchApplyRequest(perlin_writer* w, const PerlinBatchApplyRequest* v);
+static inline void perlin_read_BatchApplyRequest(perlin_reader* r, PerlinBatchApplyRequest* v, perlin_arena* a);
+static inline void perlin_write_BatchApplyResponse(perlin_writer* w, const PerlinBatchApplyResponse* v);
+static inline void perlin_read_BatchApplyResponse(perlin_reader* r, PerlinBatchApplyResponse* v, perlin_arena* a);
+static inline void perlin_write_BatchSupportedResponse(perlin_writer* w, const PerlinBatchSupportedResponse* v);
+static inline void perlin_read_BatchSupportedResponse(perlin_reader* r, PerlinBatchSupportedResponse* v, perlin_arena* a);
+static inline void perlin_write_ResourceLayerReadRequest(perlin_writer* w, const PerlinResourceLayerReadRequest* v);
+static inline void perlin_read_ResourceLayerReadRequest(perlin_reader* r, PerlinResourceLayerReadRequest* v, perlin_arena* a);
+static inline void perlin_write_ResourceLayerReadResponse(perlin_writer* w, const PerlinResourceLayerReadResponse* v);
+static inline void perlin_read_ResourceLayerReadResponse(perlin_reader* r, PerlinResourceLayerReadResponse* v, perlin_arena* a);
+static inline void perlin_write_ResourceLayerFilesRequest(perlin_writer* w, const PerlinResourceLayerFilesRequest* v);
+static inline void perlin_read_ResourceLayerFilesRequest(perlin_reader* r, PerlinResourceLayerFilesRequest* v, perlin_arena* a);
+static inline void perlin_write_ResourceLayerFilesResponse(perlin_writer* w, const PerlinResourceLayerFilesResponse* v);
+static inline void perlin_read_ResourceLayerFilesResponse(perlin_reader* r, PerlinResourceLayerFilesResponse* v, perlin_arena* a);
+static inline void perlin_write_PluginService(perlin_writer* w, const PerlinPluginService* v);
+static inline void perlin_read_PluginService(perlin_reader* r, PerlinPluginService* v, perlin_arena* a);
+static inline void perlin_write_PluginServiceEntry(perlin_writer* w, const PerlinPluginServiceEntry* v);
+static inline void perlin_read_PluginServiceEntry(perlin_reader* r, PerlinPluginServiceEntry* v, perlin_arena* a);
+static inline void perlin_write_PluginProfile(perlin_writer* w, const PerlinPluginProfile* v);
+static inline void perlin_read_PluginProfile(perlin_reader* r, PerlinPluginProfile* v, perlin_arena* a);
+static inline void perlin_write_ServiceRemoveRequest(perlin_writer* w, const PerlinServiceRemoveRequest* v);
+static inline void perlin_read_ServiceRemoveRequest(perlin_reader* r, PerlinServiceRemoveRequest* v, perlin_arena* a);
+static inline void perlin_write_ServiceListRequest(perlin_writer* w, const PerlinServiceListRequest* v);
+static inline void perlin_read_ServiceListRequest(perlin_reader* r, PerlinServiceListRequest* v, perlin_arena* a);
+static inline void perlin_write_ServiceListResponse(perlin_writer* w, const PerlinServiceListResponse* v);
+static inline void perlin_read_ServiceListResponse(perlin_reader* r, PerlinServiceListResponse* v, perlin_arena* a);
+static inline void perlin_write_PluginProfileEnableRequest(perlin_writer* w, const PerlinPluginProfileEnableRequest* v);
+static inline void perlin_read_PluginProfileEnableRequest(perlin_reader* r, PerlinPluginProfileEnableRequest* v, perlin_arena* a);
+static inline void perlin_write_RuntimeAsset(perlin_writer* w, const PerlinRuntimeAsset* v);
+static inline void perlin_read_RuntimeAsset(perlin_reader* r, PerlinRuntimeAsset* v, perlin_arena* a);
+static inline void perlin_write_RuntimeAssetsReplaceRequest(perlin_writer* w, const PerlinRuntimeAssetsReplaceRequest* v);
+static inline void perlin_read_RuntimeAssetsReplaceRequest(perlin_reader* r, PerlinRuntimeAssetsReplaceRequest* v, perlin_arena* a);
+static inline void perlin_write_RuntimeAssetsListResponse(perlin_writer* w, const PerlinRuntimeAssetsListResponse* v);
+static inline void perlin_read_RuntimeAssetsListResponse(perlin_reader* r, PerlinRuntimeAssetsListResponse* v, perlin_arena* a);
+static inline void perlin_write_AudioVoiceData(perlin_writer* w, const PerlinAudioVoiceData* v);
+static inline void perlin_read_AudioVoiceData(perlin_reader* r, PerlinAudioVoiceData* v, perlin_arena* a);
+static inline void perlin_write_AudioVoiceControl(perlin_writer* w, const PerlinAudioVoiceControl* v);
+static inline void perlin_read_AudioVoiceControl(perlin_reader* r, PerlinAudioVoiceControl* v, perlin_arena* a);
+static inline void perlin_write_AudioVoiceSeekRequest(perlin_writer* w, const PerlinAudioVoiceSeekRequest* v);
+static inline void perlin_read_AudioVoiceSeekRequest(perlin_reader* r, PerlinAudioVoiceSeekRequest* v, perlin_arena* a);
+static inline void perlin_write_AudioVoiceStopRequest(perlin_writer* w, const PerlinAudioVoiceStopRequest* v);
+static inline void perlin_read_AudioVoiceStopRequest(perlin_reader* r, PerlinAudioVoiceStopRequest* v, perlin_arena* a);
+static inline void perlin_write_AudioVoiceListResponse(perlin_writer* w, const PerlinAudioVoiceListResponse* v);
+static inline void perlin_read_AudioVoiceListResponse(perlin_reader* r, PerlinAudioVoiceListResponse* v, perlin_arena* a);
+static inline void perlin_write_AudioMixerGetResponse(perlin_writer* w, const PerlinAudioMixerGetResponse* v);
+static inline void perlin_read_AudioMixerGetResponse(perlin_reader* r, PerlinAudioMixerGetResponse* v, perlin_arena* a);
+static inline void perlin_write_AudioMixerSetRequest(perlin_writer* w, const PerlinAudioMixerSetRequest* v);
+static inline void perlin_read_AudioMixerSetRequest(perlin_reader* r, PerlinAudioMixerSetRequest* v, perlin_arena* a);
+static inline void perlin_write_ScreenReplacement(perlin_writer* w, const PerlinScreenReplacement* v);
+static inline void perlin_read_ScreenReplacement(perlin_reader* r, PerlinScreenReplacement* v, perlin_arena* a);
+static inline void perlin_write_EventScreenReplace(perlin_writer* w, const PerlinEventScreenReplace* v);
+static inline void perlin_read_EventScreenReplace(perlin_reader* r, PerlinEventScreenReplace* v, perlin_arena* a);
+static inline void perlin_write_ScreenReplaceListResponse(perlin_writer* w, const PerlinScreenReplaceListResponse* v);
+static inline void perlin_read_ScreenReplaceListResponse(perlin_reader* r, PerlinScreenReplaceListResponse* v, perlin_arena* a);
+static inline void perlin_write_VirtualSection(perlin_writer* w, const PerlinVirtualSection* v);
+static inline void perlin_read_VirtualSection(perlin_reader* r, PerlinVirtualSection* v, perlin_arena* a);
+static inline void perlin_write_VirtualChunkRemoveRequest(perlin_writer* w, const PerlinVirtualChunkRemoveRequest* v);
+static inline void perlin_read_VirtualChunkRemoveRequest(perlin_reader* r, PerlinVirtualChunkRemoveRequest* v, perlin_arena* a);
+static inline void perlin_write_LocalActorTransform(perlin_writer* w, const PerlinLocalActorTransform* v);
+static inline void perlin_read_LocalActorTransform(perlin_reader* r, PerlinLocalActorTransform* v, perlin_arena* a);
+static inline void perlin_write_LocalActorVariableSetRequest(perlin_writer* w, const PerlinLocalActorVariableSetRequest* v);
+static inline void perlin_read_LocalActorVariableSetRequest(perlin_reader* r, PerlinLocalActorVariableSetRequest* v, perlin_arena* a);
+static inline void perlin_write_LocalActorVariableRemoveRequest(perlin_writer* w, const PerlinLocalActorVariableRemoveRequest* v);
+static inline void perlin_read_LocalActorVariableRemoveRequest(perlin_reader* r, PerlinLocalActorVariableRemoveRequest* v, perlin_arena* a);
 static inline void perlin_write_Pair_I32_I32(perlin_writer* w, const PerlinPair_I32_I32* v);
 static inline void perlin_read_Pair_I32_I32(perlin_reader* r, PerlinPair_I32_I32* v, perlin_arena* a);
 static inline void perlin_write_List_Pair_I32_I32(perlin_writer* w, const PerlinList_Pair_I32_I32* v);
@@ -4495,6 +5126,38 @@ static inline void perlin_write_List_ContentSpawn(perlin_writer* w, const Perlin
 static inline void perlin_read_List_ContentSpawn(perlin_reader* r, PerlinList_ContentSpawn* v, perlin_arena* a);
 static inline void perlin_write_List_ContentEntry(perlin_writer* w, const PerlinList_ContentEntry* v);
 static inline void perlin_read_List_ContentEntry(perlin_reader* r, PerlinList_ContentEntry* v, perlin_arena* a);
+static inline void perlin_write_List_ReplayCameraKey(perlin_writer* w, const PerlinList_ReplayCameraKey* v);
+static inline void perlin_read_List_ReplayCameraKey(perlin_reader* r, PerlinList_ReplayCameraKey* v, perlin_arena* a);
+static inline void perlin_write_List_ReplayValueKey(perlin_writer* w, const PerlinList_ReplayValueKey* v);
+static inline void perlin_read_List_ReplayValueKey(perlin_reader* r, PerlinList_ReplayValueKey* v, perlin_arena* a);
+static inline void perlin_write_List_LocalActorVariable(perlin_writer* w, const PerlinList_LocalActorVariable* v);
+static inline void perlin_read_List_LocalActorVariable(perlin_reader* r, PerlinList_LocalActorVariable* v, perlin_arena* a);
+static inline void perlin_write_List_LocalActorEntry(perlin_writer* w, const PerlinList_LocalActorEntry* v);
+static inline void perlin_read_List_LocalActorEntry(perlin_reader* r, PerlinList_LocalActorEntry* v, perlin_arena* a);
+static inline void perlin_write_List_ResourceLayerInfo(perlin_writer* w, const PerlinList_ResourceLayerInfo* v);
+static inline void perlin_read_List_ResourceLayerInfo(perlin_reader* r, PerlinList_ResourceLayerInfo* v, perlin_arena* a);
+static inline void perlin_write_List_GfxLayerInfo(perlin_writer* w, const PerlinList_GfxLayerInfo* v);
+static inline void perlin_read_List_GfxLayerInfo(perlin_reader* r, PerlinList_GfxLayerInfo* v, perlin_arena* a);
+static inline void perlin_write_List_GfxVertex(perlin_writer* w, const PerlinList_GfxVertex* v);
+static inline void perlin_read_List_GfxVertex(perlin_reader* r, PerlinList_GfxVertex* v, perlin_arena* a);
+static inline void perlin_write_List_GfxCmd(perlin_writer* w, const PerlinList_GfxCmd* v);
+static inline void perlin_read_List_GfxCmd(perlin_reader* r, PerlinList_GfxCmd* v, perlin_arena* a);
+static inline void perlin_write_List_HostBatchCall(perlin_writer* w, const PerlinList_HostBatchCall* v);
+static inline void perlin_read_List_HostBatchCall(perlin_reader* r, PerlinList_HostBatchCall* v, perlin_arena* a);
+static inline void perlin_write_List_HostBatchResult(perlin_writer* w, const PerlinList_HostBatchResult* v);
+static inline void perlin_read_List_HostBatchResult(perlin_reader* r, PerlinList_HostBatchResult* v, perlin_arena* a);
+static inline void perlin_write_List_Status(perlin_writer* w, const PerlinList_Status* v);
+static inline void perlin_read_List_Status(perlin_reader* r, PerlinList_Status* v, perlin_arena* a);
+static inline void perlin_write_List_PluginServiceEntry(perlin_writer* w, const PerlinList_PluginServiceEntry* v);
+static inline void perlin_read_List_PluginServiceEntry(perlin_reader* r, PerlinList_PluginServiceEntry* v, perlin_arena* a);
+static inline void perlin_write_List_RuntimeAsset(perlin_writer* w, const PerlinList_RuntimeAsset* v);
+static inline void perlin_read_List_RuntimeAsset(perlin_reader* r, PerlinList_RuntimeAsset* v, perlin_arena* a);
+static inline void perlin_write_List_U64(perlin_writer* w, const PerlinList_U64* v);
+static inline void perlin_read_List_U64(perlin_reader* r, PerlinList_U64* v, perlin_arena* a);
+static inline void perlin_write_List_F32(perlin_writer* w, const PerlinList_F32* v);
+static inline void perlin_read_List_F32(perlin_reader* r, PerlinList_F32* v, perlin_arena* a);
+static inline void perlin_write_List_ScreenRoute(perlin_writer* w, const PerlinList_ScreenRoute* v);
+static inline void perlin_read_List_ScreenRoute(perlin_reader* r, PerlinList_ScreenRoute* v, perlin_arena* a);
 
 static inline void perlin_write_Item(perlin_writer* w, const PerlinItem* v) {
     (void)w;
@@ -10665,6 +11328,973 @@ static inline void perlin_read_EventContentAnnounced(perlin_reader* r, PerlinEve
     __builtin_memset(v, 0, sizeof *v);
     v->count = (uint32_t)perlin_r_u32(r);
 }
+static inline void perlin_write_ReplayCameraKey(perlin_writer* w, const PerlinReplayCameraKey* v) {
+    (void)w;
+    (void)v;
+    perlin_w_f64(w, (double)(v->timeMs));
+    perlin_w_f64(w, (double)(v->x));
+    perlin_w_f64(w, (double)(v->y));
+    perlin_w_f64(w, (double)(v->z));
+    perlin_w_f32(w, (float)(v->yaw));
+    perlin_w_f32(w, (float)(v->pitch));
+    perlin_w_f32(w, (float)(v->roll));
+    perlin_w_f32(w, (float)(v->fov));
+    perlin_w_i32(w, (int32_t)(v->interpolation));
+}
+static inline void perlin_read_ReplayCameraKey(perlin_reader* r, PerlinReplayCameraKey* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->timeMs = (double)perlin_r_f64(r);
+    v->x = (double)perlin_r_f64(r);
+    v->y = (double)perlin_r_f64(r);
+    v->z = (double)perlin_r_f64(r);
+    v->yaw = (float)perlin_r_f32(r);
+    v->pitch = (float)perlin_r_f32(r);
+    v->roll = (float)perlin_r_f32(r);
+    v->fov = (float)perlin_r_f32(r);
+    v->interpolation = (PerlinReplayInterpolation)perlin_r_i32(r);
+}
+static inline void perlin_write_ReplayValueKey(perlin_writer* w, const PerlinReplayValueKey* v) {
+    (void)w;
+    (void)v;
+    perlin_w_f64(w, (double)(v->timeMs));
+    perlin_w_f32(w, (float)(v->value));
+    perlin_w_i32(w, (int32_t)(v->interpolation));
+}
+static inline void perlin_read_ReplayValueKey(perlin_reader* r, PerlinReplayValueKey* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->timeMs = (double)perlin_r_f64(r);
+    v->value = (float)perlin_r_f32(r);
+    v->interpolation = (PerlinReplayInterpolation)perlin_r_i32(r);
+}
+static inline void perlin_write_ReplayTimelineData(perlin_writer* w, const PerlinReplayTimelineData* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_ReplayCameraKey(w, &v->camera);
+    perlin_write_List_ReplayValueKey(w, &v->speed);
+    perlin_write_List_ReplayValueKey(w, &v->timeOfDay);
+    perlin_w_u8(w, (uint8_t)(v->freezeTimeOfDay));
+}
+static inline void perlin_read_ReplayTimelineData(perlin_reader* r, PerlinReplayTimelineData* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    perlin_read_List_ReplayCameraKey(r, &v->camera, a);
+    perlin_read_List_ReplayValueKey(r, &v->speed, a);
+    perlin_read_List_ReplayValueKey(r, &v->timeOfDay, a);
+    v->freezeTimeOfDay = (uint8_t)perlin_r_u8(r);
+}
+static inline void perlin_write_ReplayExportSettings(perlin_writer* w, const PerlinReplayExportSettings* v) {
+    (void)w;
+    (void)v;
+    perlin_w_str(w, v->container);
+    perlin_w_str(w, v->codec);
+    perlin_w_i32(w, (int32_t)(v->width));
+    perlin_w_i32(w, (int32_t)(v->height));
+    perlin_w_f64(w, (double)(v->fps));
+    perlin_w_i32(w, (int32_t)(v->crf));
+    perlin_w_i32(w, (int32_t)(v->bitrateKbps));
+    perlin_w_i32(w, (int32_t)(v->ssaa));
+    perlin_w_u8(w, (uint8_t)(v->hideGui));
+    perlin_w_u8(w, (uint8_t)(v->transparent));
+    perlin_w_f64(w, (double)(v->startMs));
+    perlin_w_f64(w, (double)(v->endMs));
+    perlin_w_str(w, v->outputDir);
+    perlin_w_str(w, v->nameTemplate);
+    perlin_w_str(w, v->preset);
+    perlin_w_str(w, v->pixelFormat);
+    perlin_w_u8(w, (uint8_t)(v->screenshot));
+}
+static inline void perlin_read_ReplayExportSettings(perlin_reader* r, PerlinReplayExportSettings* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->container = perlin_r_str(r);
+    v->codec = perlin_r_str(r);
+    v->width = (int32_t)perlin_r_i32(r);
+    v->height = (int32_t)perlin_r_i32(r);
+    v->fps = (double)perlin_r_f64(r);
+    v->crf = (int32_t)perlin_r_i32(r);
+    v->bitrateKbps = (int32_t)perlin_r_i32(r);
+    v->ssaa = (int32_t)perlin_r_i32(r);
+    v->hideGui = (uint8_t)perlin_r_u8(r);
+    v->transparent = (uint8_t)perlin_r_u8(r);
+    v->startMs = (double)perlin_r_f64(r);
+    v->endMs = (double)perlin_r_f64(r);
+    v->outputDir = perlin_r_str(r);
+    v->nameTemplate = perlin_r_str(r);
+    v->preset = perlin_r_str(r);
+    v->pixelFormat = perlin_r_str(r);
+    v->screenshot = (uint8_t)perlin_r_u8(r);
+}
+static inline void perlin_write_ReplayActionData(perlin_writer* w, const PerlinReplayActionData* v) {
+    (void)w;
+    (void)v;
+    perlin_w_i32(w, (int32_t)(v->action));
+    perlin_w_str(w, v->path);
+    perlin_w_f64(w, (double)(v->timeMs));
+    perlin_w_u8(w, (uint8_t)(v->paused));
+    perlin_w_f64(w, (double)(v->speed));
+    perlin_w_i32(w, (int32_t)(v->cameraMode));
+    perlin_write_ReplayTimelineData(w, &v->timeline);
+    perlin_write_ReplayExportSettings(w, &v->exportSettings);
+    perlin_w_str(w, v->marker);
+}
+static inline void perlin_read_ReplayActionData(perlin_reader* r, PerlinReplayActionData* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->action = (PerlinReplayAction)perlin_r_i32(r);
+    v->path = perlin_r_str(r);
+    v->timeMs = (double)perlin_r_f64(r);
+    v->paused = (uint8_t)perlin_r_u8(r);
+    v->speed = (double)perlin_r_f64(r);
+    v->cameraMode = (PerlinReplayCameraMode)perlin_r_i32(r);
+    perlin_read_ReplayTimelineData(r, &v->timeline, a);
+    perlin_read_ReplayExportSettings(r, &v->exportSettings, a);
+    v->marker = perlin_r_str(r);
+}
+static inline void perlin_write_ReplayCommandInfo(perlin_writer* w, const PerlinReplayCommandInfo* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u64(w, (uint64_t)(v->ticket));
+    perlin_w_u8(w, (uint8_t)(v->done));
+    perlin_w_u8(w, (uint8_t)(v->success));
+    perlin_w_str(w, v->message);
+    perlin_w_str(w, v->outputPath);
+}
+static inline void perlin_read_ReplayCommandInfo(perlin_reader* r, PerlinReplayCommandInfo* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->ticket = (uint64_t)perlin_r_u64(r);
+    v->done = (uint8_t)perlin_r_u8(r);
+    v->success = (uint8_t)perlin_r_u8(r);
+    v->message = perlin_r_str(r);
+    v->outputPath = perlin_r_str(r);
+}
+static inline void perlin_write_ReplayStateInfo(perlin_writer* w, const PerlinReplayStateInfo* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u8(w, (uint8_t)(v->recording));
+    perlin_w_u32(w, (uint32_t)(v->recordingMs));
+    perlin_w_u64(w, (uint64_t)(v->recordingBytes));
+    perlin_w_u8(w, (uint8_t)(v->playing));
+    perlin_w_str(w, v->path);
+    perlin_w_f64(w, (double)(v->timeMs));
+    perlin_w_u32(w, (uint32_t)(v->durationMs));
+    perlin_w_f64(w, (double)(v->speed));
+    perlin_w_u8(w, (uint8_t)(v->paused));
+    perlin_w_u8(w, (uint8_t)(v->seeking));
+    perlin_w_u8(w, (uint8_t)(v->atEnd));
+    perlin_w_i32(w, (int32_t)(v->cameraMode));
+    perlin_w_i32(w, (int32_t)(v->exportState));
+    perlin_w_u64(w, (uint64_t)(v->framesWritten));
+    perlin_w_u64(w, (uint64_t)(v->framesTotal));
+    perlin_w_str(w, v->exportPath);
+    perlin_w_str(w, v->exportError);
+    perlin_w_str(w, v->lastRecordingPath);
+    perlin_w_str(w, v->recordingError);
+}
+static inline void perlin_read_ReplayStateInfo(perlin_reader* r, PerlinReplayStateInfo* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->recording = (uint8_t)perlin_r_u8(r);
+    v->recordingMs = (uint32_t)perlin_r_u32(r);
+    v->recordingBytes = (uint64_t)perlin_r_u64(r);
+    v->playing = (uint8_t)perlin_r_u8(r);
+    v->path = perlin_r_str(r);
+    v->timeMs = (double)perlin_r_f64(r);
+    v->durationMs = (uint32_t)perlin_r_u32(r);
+    v->speed = (double)perlin_r_f64(r);
+    v->paused = (uint8_t)perlin_r_u8(r);
+    v->seeking = (uint8_t)perlin_r_u8(r);
+    v->atEnd = (uint8_t)perlin_r_u8(r);
+    v->cameraMode = (PerlinReplayCameraMode)perlin_r_i32(r);
+    v->exportState = (PerlinReplayExportState)perlin_r_i32(r);
+    v->framesWritten = (uint64_t)perlin_r_u64(r);
+    v->framesTotal = (uint64_t)perlin_r_u64(r);
+    v->exportPath = perlin_r_str(r);
+    v->exportError = perlin_r_str(r);
+    v->lastRecordingPath = perlin_r_str(r);
+    v->recordingError = perlin_r_str(r);
+}
+static inline void perlin_write_LocalActorVariable(perlin_writer* w, const PerlinLocalActorVariable* v) {
+    (void)w;
+    (void)v;
+    perlin_w_str(w, v->name);
+    perlin_w_f32(w, (float)(v->value));
+}
+static inline void perlin_read_LocalActorVariable(perlin_reader* r, PerlinLocalActorVariable* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->name = perlin_r_str(r);
+    v->value = (float)perlin_r_f32(r);
+}
+static inline void perlin_write_LocalActorState(perlin_writer* w, const PerlinLocalActorState* v) {
+    (void)w;
+    (void)v;
+    perlin_w_str(w, v->type);
+    perlin_w_f64(w, (double)(v->x));
+    perlin_w_f64(w, (double)(v->y));
+    perlin_w_f64(w, (double)(v->z));
+    perlin_w_f32(w, (float)(v->yaw));
+    perlin_w_f32(w, (float)(v->pitch));
+    perlin_w_f32(w, (float)(v->headYaw));
+    perlin_w_i32(w, (int32_t)(v->variant));
+    perlin_w_i32(w, (int32_t)(v->markVariant));
+    perlin_w_i32(w, (int32_t)(v->color));
+    perlin_w_f32(w, (float)(v->scale));
+    perlin_w_str(w, v->nameTag);
+    perlin_w_u8(w, (uint8_t)(v->onGround));
+    perlin_write_List_LocalActorVariable(w, &v->variables);
+}
+static inline void perlin_read_LocalActorState(perlin_reader* r, PerlinLocalActorState* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->type = perlin_r_str(r);
+    v->x = (double)perlin_r_f64(r);
+    v->y = (double)perlin_r_f64(r);
+    v->z = (double)perlin_r_f64(r);
+    v->yaw = (float)perlin_r_f32(r);
+    v->pitch = (float)perlin_r_f32(r);
+    v->headYaw = (float)perlin_r_f32(r);
+    v->variant = (int32_t)perlin_r_i32(r);
+    v->markVariant = (int32_t)perlin_r_i32(r);
+    v->color = (int32_t)perlin_r_i32(r);
+    v->scale = (float)perlin_r_f32(r);
+    v->nameTag = perlin_r_str(r);
+    v->onGround = (uint8_t)perlin_r_u8(r);
+    perlin_read_List_LocalActorVariable(r, &v->variables, a);
+}
+static inline void perlin_write_LocalActorEntry(perlin_writer* w, const PerlinLocalActorEntry* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u64(w, (uint64_t)(v->id));
+    perlin_write_LocalActorState(w, &v->state);
+}
+static inline void perlin_read_LocalActorEntry(perlin_reader* r, PerlinLocalActorEntry* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->id = (uint64_t)perlin_r_u64(r);
+    perlin_read_LocalActorState(r, &v->state, a);
+}
+static inline void perlin_write_ReplayResultRequest(perlin_writer* w, const PerlinReplayResultRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u64(w, (uint64_t)(v->ticket));
+}
+static inline void perlin_read_ReplayResultRequest(perlin_reader* r, PerlinReplayResultRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->ticket = (uint64_t)perlin_r_u64(r);
+}
+static inline void perlin_write_LocalActorGetRequest(perlin_writer* w, const PerlinLocalActorGetRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u64(w, (uint64_t)(v->id));
+}
+static inline void perlin_read_LocalActorGetRequest(perlin_reader* r, PerlinLocalActorGetRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->id = (uint64_t)perlin_r_u64(r);
+}
+static inline void perlin_write_LocalActorRemoveRequest(perlin_writer* w, const PerlinLocalActorRemoveRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u64(w, (uint64_t)(v->id));
+}
+static inline void perlin_read_LocalActorRemoveRequest(perlin_reader* r, PerlinLocalActorRemoveRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->id = (uint64_t)perlin_r_u64(r);
+}
+static inline void perlin_write_LocalActorListResponse(perlin_writer* w, const PerlinLocalActorListResponse* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_LocalActorEntry(w, &v->actors);
+}
+static inline void perlin_read_LocalActorListResponse(perlin_reader* r, PerlinLocalActorListResponse* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    perlin_read_List_LocalActorEntry(r, &v->actors, a);
+}
+static inline void perlin_write_GfxLayerConfig(perlin_writer* w, const PerlinGfxLayerConfig* v) {
+    (void)w;
+    (void)v;
+    perlin_w_str(w, v->name);
+    perlin_w_i32(w, (int32_t)(v->z));
+    perlin_w_u8(w, (uint8_t)(v->visible));
+    perlin_w_u8(w, (uint8_t)(v->streaming));
+    perlin_w_f32(w, (float)(v->translateX));
+    perlin_w_f32(w, (float)(v->translateY));
+    perlin_w_f32(w, (float)(v->scaleX));
+    perlin_w_f32(w, (float)(v->scaleY));
+}
+static inline void perlin_read_GfxLayerConfig(perlin_reader* r, PerlinGfxLayerConfig* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->name = perlin_r_str(r);
+    v->z = (int32_t)perlin_r_i32(r);
+    v->visible = (uint8_t)perlin_r_u8(r);
+    v->streaming = (uint8_t)perlin_r_u8(r);
+    v->translateX = (float)perlin_r_f32(r);
+    v->translateY = (float)perlin_r_f32(r);
+    v->scaleX = (float)perlin_r_f32(r);
+    v->scaleY = (float)perlin_r_f32(r);
+}
+static inline void perlin_write_GfxLayerInfo(perlin_writer* w, const PerlinGfxLayerInfo* v) {
+    (void)w;
+    (void)v;
+    perlin_write_GfxLayerConfig(w, &v->config);
+    perlin_w_u64(w, (uint64_t)(v->geometryBytes));
+    perlin_w_u64(w, (uint64_t)(v->geometryVersion));
+}
+static inline void perlin_read_GfxLayerInfo(perlin_reader* r, PerlinGfxLayerInfo* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    perlin_read_GfxLayerConfig(r, &v->config, a);
+    v->geometryBytes = (uint64_t)perlin_r_u64(r);
+    v->geometryVersion = (uint64_t)perlin_r_u64(r);
+}
+static inline void perlin_write_GfxUsage(perlin_writer* w, const PerlinGfxUsage* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u32(w, (uint32_t)(v->layers));
+    perlin_w_u32(w, (uint32_t)(v->textures));
+    perlin_w_u64(w, (uint64_t)(v->geometryBytes));
+    perlin_w_u64(w, (uint64_t)(v->textureBytes));
+    perlin_w_u64(w, (uint64_t)(v->acceptedSubmissions));
+    perlin_w_u64(w, (uint64_t)(v->unchangedSubmissions));
+}
+static inline void perlin_read_GfxUsage(perlin_reader* r, PerlinGfxUsage* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->layers = (uint32_t)perlin_r_u32(r);
+    v->textures = (uint32_t)perlin_r_u32(r);
+    v->geometryBytes = (uint64_t)perlin_r_u64(r);
+    v->textureBytes = (uint64_t)perlin_r_u64(r);
+    v->acceptedSubmissions = (uint64_t)perlin_r_u64(r);
+    v->unchangedSubmissions = (uint64_t)perlin_r_u64(r);
+}
+static inline void perlin_write_HostBatchCall(perlin_writer* w, const PerlinHostBatchCall* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u32(w, (uint32_t)(v->operation));
+    perlin_w_bytes(w, v->request);
+}
+static inline void perlin_read_HostBatchCall(perlin_reader* r, PerlinHostBatchCall* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->operation = (uint32_t)perlin_r_u32(r);
+    v->request = perlin_r_bytes(r);
+}
+static inline void perlin_write_HostBatchResult(perlin_writer* w, const PerlinHostBatchResult* v) {
+    (void)w;
+    (void)v;
+    perlin_w_i32(w, (int32_t)(v->status));
+    perlin_w_bytes(w, v->response);
+}
+static inline void perlin_read_HostBatchResult(perlin_reader* r, PerlinHostBatchResult* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->status = (PerlinStatus)perlin_r_i32(r);
+    v->response = perlin_r_bytes(r);
+}
+static inline void perlin_write_ResourceLayerInfo(perlin_writer* w, const PerlinResourceLayerInfo* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u32(w, (uint32_t)(v->index));
+    perlin_w_str(w, v->name);
+    perlin_w_u8(w, (uint8_t)(v->java));
+}
+static inline void perlin_read_ResourceLayerInfo(perlin_reader* r, PerlinResourceLayerInfo* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->index = (uint32_t)perlin_r_u32(r);
+    v->name = perlin_r_str(r);
+    v->java = (uint8_t)perlin_r_u8(r);
+}
+static inline void perlin_write_ResourceLayerSnapshot(perlin_writer* w, const PerlinResourceLayerSnapshot* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u64(w, (uint64_t)(v->generation));
+    perlin_write_List_ResourceLayerInfo(w, &v->layers);
+}
+static inline void perlin_read_ResourceLayerSnapshot(perlin_reader* r, PerlinResourceLayerSnapshot* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->generation = (uint64_t)perlin_r_u64(r);
+    perlin_read_List_ResourceLayerInfo(r, &v->layers, a);
+}
+static inline void perlin_write_GfxLayerGetRequest(perlin_writer* w, const PerlinGfxLayerGetRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_w_str(w, v->name);
+}
+static inline void perlin_read_GfxLayerGetRequest(perlin_reader* r, PerlinGfxLayerGetRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->name = perlin_r_str(r);
+}
+static inline void perlin_write_GfxLayerListResponse(perlin_writer* w, const PerlinGfxLayerListResponse* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_GfxLayerInfo(w, &v->layers);
+}
+static inline void perlin_read_GfxLayerListResponse(perlin_reader* r, PerlinGfxLayerListResponse* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    perlin_read_List_GfxLayerInfo(r, &v->layers, a);
+}
+static inline void perlin_write_GfxLayerPatchVerticesRequest(perlin_writer* w, const PerlinGfxLayerPatchVerticesRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_w_str(w, v->name);
+    perlin_w_u32(w, (uint32_t)(v->first));
+    perlin_write_List_GfxVertex(w, &v->vertices);
+}
+static inline void perlin_read_GfxLayerPatchVerticesRequest(perlin_reader* r, PerlinGfxLayerPatchVerticesRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->name = perlin_r_str(r);
+    v->first = (uint32_t)perlin_r_u32(r);
+    perlin_read_List_GfxVertex(r, &v->vertices, a);
+}
+static inline void perlin_write_GfxLayerPatchCommandsRequest(perlin_writer* w, const PerlinGfxLayerPatchCommandsRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_w_str(w, v->name);
+    perlin_w_u32(w, (uint32_t)(v->first));
+    perlin_write_List_GfxCmd(w, &v->commands);
+}
+static inline void perlin_read_GfxLayerPatchCommandsRequest(perlin_reader* r, PerlinGfxLayerPatchCommandsRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->name = perlin_r_str(r);
+    v->first = (uint32_t)perlin_r_u32(r);
+    perlin_read_List_GfxCmd(r, &v->commands, a);
+}
+static inline void perlin_write_BatchReadRequest(perlin_writer* w, const PerlinBatchReadRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_HostBatchCall(w, &v->calls);
+}
+static inline void perlin_read_BatchReadRequest(perlin_reader* r, PerlinBatchReadRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    perlin_read_List_HostBatchCall(r, &v->calls, a);
+}
+static inline void perlin_write_BatchReadResponse(perlin_writer* w, const PerlinBatchReadResponse* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_HostBatchResult(w, &v->results);
+}
+static inline void perlin_read_BatchReadResponse(perlin_reader* r, PerlinBatchReadResponse* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    perlin_read_List_HostBatchResult(r, &v->results, a);
+}
+static inline void perlin_write_BatchApplyRequest(perlin_writer* w, const PerlinBatchApplyRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_HostBatchCall(w, &v->calls);
+}
+static inline void perlin_read_BatchApplyRequest(perlin_reader* r, PerlinBatchApplyRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    perlin_read_List_HostBatchCall(r, &v->calls, a);
+}
+static inline void perlin_write_BatchApplyResponse(perlin_writer* w, const PerlinBatchApplyResponse* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_Status(w, &v->statuses);
+}
+static inline void perlin_read_BatchApplyResponse(perlin_reader* r, PerlinBatchApplyResponse* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    perlin_read_List_Status(r, &v->statuses, a);
+}
+static inline void perlin_write_BatchSupportedResponse(perlin_writer* w, const PerlinBatchSupportedResponse* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_U32(w, &v->reads);
+    perlin_write_List_U32(w, &v->writes);
+}
+static inline void perlin_read_BatchSupportedResponse(perlin_reader* r, PerlinBatchSupportedResponse* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    perlin_read_List_U32(r, &v->reads, a);
+    perlin_read_List_U32(r, &v->writes, a);
+}
+static inline void perlin_write_ResourceLayerReadRequest(perlin_writer* w, const PerlinResourceLayerReadRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u64(w, (uint64_t)(v->generation));
+    perlin_w_u32(w, (uint32_t)(v->index));
+    perlin_w_str(w, v->path);
+}
+static inline void perlin_read_ResourceLayerReadRequest(perlin_reader* r, PerlinResourceLayerReadRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->generation = (uint64_t)perlin_r_u64(r);
+    v->index = (uint32_t)perlin_r_u32(r);
+    v->path = perlin_r_str(r);
+}
+static inline void perlin_write_ResourceLayerReadResponse(perlin_writer* w, const PerlinResourceLayerReadResponse* v) {
+    (void)w;
+    (void)v;
+    perlin_w_bytes(w, v->data);
+}
+static inline void perlin_read_ResourceLayerReadResponse(perlin_reader* r, PerlinResourceLayerReadResponse* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->data = perlin_r_bytes(r);
+}
+static inline void perlin_write_ResourceLayerFilesRequest(perlin_writer* w, const PerlinResourceLayerFilesRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u64(w, (uint64_t)(v->generation));
+    perlin_w_u32(w, (uint32_t)(v->index));
+    perlin_w_str(w, v->directory);
+    perlin_w_str(w, v->suffix);
+}
+static inline void perlin_read_ResourceLayerFilesRequest(perlin_reader* r, PerlinResourceLayerFilesRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->generation = (uint64_t)perlin_r_u64(r);
+    v->index = (uint32_t)perlin_r_u32(r);
+    v->directory = perlin_r_str(r);
+    v->suffix = perlin_r_str(r);
+}
+static inline void perlin_write_ResourceLayerFilesResponse(perlin_writer* w, const PerlinResourceLayerFilesResponse* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_Str(w, &v->files);
+}
+static inline void perlin_read_ResourceLayerFilesResponse(perlin_reader* r, PerlinResourceLayerFilesResponse* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    perlin_read_List_Str(r, &v->files, a);
+}
+static inline void perlin_write_PluginService(perlin_writer* w, const PerlinPluginService* v) {
+    (void)w;
+    (void)v;
+    perlin_w_str(w, v->name);
+    perlin_w_u32(w, (uint32_t)(v->version));
+    perlin_w_str(w, v->channel);
+    perlin_w_str(w, v->description);
+}
+static inline void perlin_read_PluginService(perlin_reader* r, PerlinPluginService* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->name = perlin_r_str(r);
+    v->version = (uint32_t)perlin_r_u32(r);
+    v->channel = perlin_r_str(r);
+    v->description = perlin_r_str(r);
+}
+static inline void perlin_write_PluginServiceEntry(perlin_writer* w, const PerlinPluginServiceEntry* v) {
+    (void)w;
+    (void)v;
+    perlin_w_str(w, v->plugin);
+    perlin_write_PluginService(w, &v->service);
+}
+static inline void perlin_read_PluginServiceEntry(perlin_reader* r, PerlinPluginServiceEntry* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->plugin = perlin_r_str(r);
+    perlin_read_PluginService(r, &v->service, a);
+}
+static inline void perlin_write_PluginProfile(perlin_writer* w, const PerlinPluginProfile* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u8(w, (uint8_t)(v->enabled));
+    perlin_w_u64(w, (uint64_t)(v->events));
+    perlin_w_u64(w, (uint64_t)(v->eventNanos));
+    perlin_w_u64(w, (uint64_t)(v->maxEventNanos));
+    perlin_w_u64(w, (uint64_t)(v->hostCalls));
+    perlin_w_u64(w, (uint64_t)(v->hostNanos));
+    perlin_w_u64(w, (uint64_t)(v->requestBytes));
+    perlin_w_u64(w, (uint64_t)(v->responseBytes));
+}
+static inline void perlin_read_PluginProfile(perlin_reader* r, PerlinPluginProfile* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->enabled = (uint8_t)perlin_r_u8(r);
+    v->events = (uint64_t)perlin_r_u64(r);
+    v->eventNanos = (uint64_t)perlin_r_u64(r);
+    v->maxEventNanos = (uint64_t)perlin_r_u64(r);
+    v->hostCalls = (uint64_t)perlin_r_u64(r);
+    v->hostNanos = (uint64_t)perlin_r_u64(r);
+    v->requestBytes = (uint64_t)perlin_r_u64(r);
+    v->responseBytes = (uint64_t)perlin_r_u64(r);
+}
+static inline void perlin_write_ServiceRemoveRequest(perlin_writer* w, const PerlinServiceRemoveRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_w_str(w, v->name);
+}
+static inline void perlin_read_ServiceRemoveRequest(perlin_reader* r, PerlinServiceRemoveRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->name = perlin_r_str(r);
+}
+static inline void perlin_write_ServiceListRequest(perlin_writer* w, const PerlinServiceListRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_w_str(w, v->name);
+}
+static inline void perlin_read_ServiceListRequest(perlin_reader* r, PerlinServiceListRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->name = perlin_r_str(r);
+}
+static inline void perlin_write_ServiceListResponse(perlin_writer* w, const PerlinServiceListResponse* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_PluginServiceEntry(w, &v->services);
+}
+static inline void perlin_read_ServiceListResponse(perlin_reader* r, PerlinServiceListResponse* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    perlin_read_List_PluginServiceEntry(r, &v->services, a);
+}
+static inline void perlin_write_PluginProfileEnableRequest(perlin_writer* w, const PerlinPluginProfileEnableRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u8(w, (uint8_t)(v->enabled));
+}
+static inline void perlin_read_PluginProfileEnableRequest(perlin_reader* r, PerlinPluginProfileEnableRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->enabled = (uint8_t)perlin_r_u8(r);
+}
+static inline void perlin_write_RuntimeAsset(perlin_writer* w, const PerlinRuntimeAsset* v) {
+    (void)w;
+    (void)v;
+    perlin_w_str(w, v->path);
+    perlin_w_bytes(w, v->data);
+}
+static inline void perlin_read_RuntimeAsset(perlin_reader* r, PerlinRuntimeAsset* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->path = perlin_r_str(r);
+    v->data = perlin_r_bytes(r);
+}
+static inline void perlin_write_RuntimeAssetsReplaceRequest(perlin_writer* w, const PerlinRuntimeAssetsReplaceRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_RuntimeAsset(w, &v->assets);
+}
+static inline void perlin_read_RuntimeAssetsReplaceRequest(perlin_reader* r, PerlinRuntimeAssetsReplaceRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    perlin_read_List_RuntimeAsset(r, &v->assets, a);
+}
+static inline void perlin_write_RuntimeAssetsListResponse(perlin_writer* w, const PerlinRuntimeAssetsListResponse* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_Str(w, &v->paths);
+}
+static inline void perlin_read_RuntimeAssetsListResponse(perlin_reader* r, PerlinRuntimeAssetsListResponse* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    perlin_read_List_Str(r, &v->paths, a);
+}
+static inline void perlin_write_AudioVoiceData(perlin_writer* w, const PerlinAudioVoiceData* v) {
+    (void)w;
+    (void)v;
+    perlin_w_str(w, v->name);
+    perlin_w_u32(w, (uint32_t)(v->sampleRate));
+    perlin_w_u32(w, (uint32_t)(v->channels));
+    perlin_w_i32(w, (int32_t)(v->category));
+    perlin_w_bytes(w, v->pcm);
+    perlin_w_f32(w, (float)(v->volume));
+    perlin_w_f32(w, (float)(v->pitch));
+    perlin_w_u8(w, (uint8_t)(v->loop));
+    perlin_w_u8(w, (uint8_t)(v->positional));
+    perlin_w_f64(w, (double)(v->x));
+    perlin_w_f64(w, (double)(v->y));
+    perlin_w_f64(w, (double)(v->z));
+    perlin_w_f32(w, (float)(v->range));
+}
+static inline void perlin_read_AudioVoiceData(perlin_reader* r, PerlinAudioVoiceData* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->name = perlin_r_str(r);
+    v->sampleRate = (uint32_t)perlin_r_u32(r);
+    v->channels = (uint32_t)perlin_r_u32(r);
+    v->category = (PerlinAudioCategory)perlin_r_i32(r);
+    v->pcm = perlin_r_bytes(r);
+    v->volume = (float)perlin_r_f32(r);
+    v->pitch = (float)perlin_r_f32(r);
+    v->loop = (uint8_t)perlin_r_u8(r);
+    v->positional = (uint8_t)perlin_r_u8(r);
+    v->x = (double)perlin_r_f64(r);
+    v->y = (double)perlin_r_f64(r);
+    v->z = (double)perlin_r_f64(r);
+    v->range = (float)perlin_r_f32(r);
+}
+static inline void perlin_write_AudioVoiceControl(perlin_writer* w, const PerlinAudioVoiceControl* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u64(w, (uint64_t)(v->id));
+    perlin_w_f32(w, (float)(v->volume));
+    perlin_w_f32(w, (float)(v->pitch));
+    perlin_w_u8(w, (uint8_t)(v->paused));
+    perlin_w_u8(w, (uint8_t)(v->positional));
+    perlin_w_f64(w, (double)(v->x));
+    perlin_w_f64(w, (double)(v->y));
+    perlin_w_f64(w, (double)(v->z));
+    perlin_w_f32(w, (float)(v->range));
+}
+static inline void perlin_read_AudioVoiceControl(perlin_reader* r, PerlinAudioVoiceControl* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->id = (uint64_t)perlin_r_u64(r);
+    v->volume = (float)perlin_r_f32(r);
+    v->pitch = (float)perlin_r_f32(r);
+    v->paused = (uint8_t)perlin_r_u8(r);
+    v->positional = (uint8_t)perlin_r_u8(r);
+    v->x = (double)perlin_r_f64(r);
+    v->y = (double)perlin_r_f64(r);
+    v->z = (double)perlin_r_f64(r);
+    v->range = (float)perlin_r_f32(r);
+}
+static inline void perlin_write_AudioVoiceSeekRequest(perlin_writer* w, const PerlinAudioVoiceSeekRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u64(w, (uint64_t)(v->id));
+    perlin_w_f32(w, (float)(v->seconds));
+}
+static inline void perlin_read_AudioVoiceSeekRequest(perlin_reader* r, PerlinAudioVoiceSeekRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->id = (uint64_t)perlin_r_u64(r);
+    v->seconds = (float)perlin_r_f32(r);
+}
+static inline void perlin_write_AudioVoiceStopRequest(perlin_writer* w, const PerlinAudioVoiceStopRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u64(w, (uint64_t)(v->id));
+}
+static inline void perlin_read_AudioVoiceStopRequest(perlin_reader* r, PerlinAudioVoiceStopRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->id = (uint64_t)perlin_r_u64(r);
+}
+static inline void perlin_write_AudioVoiceListResponse(perlin_writer* w, const PerlinAudioVoiceListResponse* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_U64(w, &v->ids);
+}
+static inline void perlin_read_AudioVoiceListResponse(perlin_reader* r, PerlinAudioVoiceListResponse* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    perlin_read_List_U64(r, &v->ids, a);
+}
+static inline void perlin_write_AudioMixerGetResponse(perlin_writer* w, const PerlinAudioMixerGetResponse* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_F32(w, &v->gains);
+    perlin_w_u32(w, (uint32_t)(v->activeVoices));
+    perlin_w_u8(w, (uint8_t)(v->deviceOpen));
+}
+static inline void perlin_read_AudioMixerGetResponse(perlin_reader* r, PerlinAudioMixerGetResponse* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    perlin_read_List_F32(r, &v->gains, a);
+    v->activeVoices = (uint32_t)perlin_r_u32(r);
+    v->deviceOpen = (uint8_t)perlin_r_u8(r);
+}
+static inline void perlin_write_AudioMixerSetRequest(perlin_writer* w, const PerlinAudioMixerSetRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_F32(w, &v->gains);
+}
+static inline void perlin_read_AudioMixerSetRequest(perlin_reader* r, PerlinAudioMixerSetRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    perlin_read_List_F32(r, &v->gains, a);
+}
+static inline void perlin_write_ScreenReplacement(perlin_writer* w, const PerlinScreenReplacement* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u8(w, (uint8_t)(v->route));
+    perlin_w_u8(w, (uint8_t)(v->enabled));
+}
+static inline void perlin_read_ScreenReplacement(perlin_reader* r, PerlinScreenReplacement* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->route = (PerlinScreenRoute)perlin_r_u8(r);
+    v->enabled = (uint8_t)perlin_r_u8(r);
+}
+static inline void perlin_write_EventScreenReplace(perlin_writer* w, const PerlinEventScreenReplace* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u8(w, (uint8_t)(v->route));
+    perlin_w_i32(w, (int32_t)(v->guiWidth));
+    perlin_w_i32(w, (int32_t)(v->guiHeight));
+    perlin_w_f32(w, (float)(v->mouseX));
+    perlin_w_f32(w, (float)(v->mouseY));
+}
+static inline void perlin_read_EventScreenReplace(perlin_reader* r, PerlinEventScreenReplace* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->route = (PerlinScreenRoute)perlin_r_u8(r);
+    v->guiWidth = (int32_t)perlin_r_i32(r);
+    v->guiHeight = (int32_t)perlin_r_i32(r);
+    v->mouseX = (float)perlin_r_f32(r);
+    v->mouseY = (float)perlin_r_f32(r);
+}
+static inline void perlin_write_ScreenReplaceListResponse(perlin_writer* w, const PerlinScreenReplaceListResponse* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_ScreenRoute(w, &v->routes);
+}
+static inline void perlin_read_ScreenReplaceListResponse(perlin_reader* r, PerlinScreenReplaceListResponse* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    perlin_read_List_ScreenRoute(r, &v->routes, a);
+}
+static inline void perlin_write_VirtualSection(perlin_writer* w, const PerlinVirtualSection* v) {
+    (void)w;
+    (void)v;
+    perlin_w_i32(w, (int32_t)(v->chunkX));
+    perlin_w_i32(w, (int32_t)(v->chunkZ));
+    perlin_w_i32(w, (int32_t)(v->sectionY));
+    perlin_write_List_U32(w, &v->palette);
+    perlin_write_List_U16(w, &v->indices);
+    perlin_write_List_U16(w, &v->liquids);
+    perlin_w_bytes(w, v->biomes);
+}
+static inline void perlin_read_VirtualSection(perlin_reader* r, PerlinVirtualSection* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->chunkX = (int32_t)perlin_r_i32(r);
+    v->chunkZ = (int32_t)perlin_r_i32(r);
+    v->sectionY = (int32_t)perlin_r_i32(r);
+    perlin_read_List_U32(r, &v->palette, a);
+    perlin_read_List_U16(r, &v->indices, a);
+    perlin_read_List_U16(r, &v->liquids, a);
+    v->biomes = perlin_r_bytes(r);
+}
+static inline void perlin_write_VirtualChunkRemoveRequest(perlin_writer* w, const PerlinVirtualChunkRemoveRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_w_i32(w, (int32_t)(v->x));
+    perlin_w_i32(w, (int32_t)(v->z));
+}
+static inline void perlin_read_VirtualChunkRemoveRequest(perlin_reader* r, PerlinVirtualChunkRemoveRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->x = (int32_t)perlin_r_i32(r);
+    v->z = (int32_t)perlin_r_i32(r);
+}
+static inline void perlin_write_LocalActorTransform(perlin_writer* w, const PerlinLocalActorTransform* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u64(w, (uint64_t)(v->id));
+    perlin_w_f64(w, (double)(v->x));
+    perlin_w_f64(w, (double)(v->y));
+    perlin_w_f64(w, (double)(v->z));
+    perlin_w_f32(w, (float)(v->yaw));
+    perlin_w_f32(w, (float)(v->pitch));
+    perlin_w_f32(w, (float)(v->headYaw));
+}
+static inline void perlin_read_LocalActorTransform(perlin_reader* r, PerlinLocalActorTransform* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->id = (uint64_t)perlin_r_u64(r);
+    v->x = (double)perlin_r_f64(r);
+    v->y = (double)perlin_r_f64(r);
+    v->z = (double)perlin_r_f64(r);
+    v->yaw = (float)perlin_r_f32(r);
+    v->pitch = (float)perlin_r_f32(r);
+    v->headYaw = (float)perlin_r_f32(r);
+}
+static inline void perlin_write_LocalActorVariableSetRequest(perlin_writer* w, const PerlinLocalActorVariableSetRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u64(w, (uint64_t)(v->id));
+    perlin_w_str(w, v->name);
+    perlin_w_f32(w, (float)(v->value));
+}
+static inline void perlin_read_LocalActorVariableSetRequest(perlin_reader* r, PerlinLocalActorVariableSetRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->id = (uint64_t)perlin_r_u64(r);
+    v->name = perlin_r_str(r);
+    v->value = (float)perlin_r_f32(r);
+}
+static inline void perlin_write_LocalActorVariableRemoveRequest(perlin_writer* w, const PerlinLocalActorVariableRemoveRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u64(w, (uint64_t)(v->id));
+    perlin_w_str(w, v->name);
+}
+static inline void perlin_read_LocalActorVariableRemoveRequest(perlin_reader* r, PerlinLocalActorVariableRemoveRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    __builtin_memset(v, 0, sizeof *v);
+    v->id = (uint64_t)perlin_r_u64(r);
+    v->name = perlin_r_str(r);
+}
 static inline void perlin_write_Pair_I32_I32(perlin_writer* w, const PerlinPair_I32_I32* v) {
     perlin_w_i32(w, (int32_t)(v->first));
     perlin_w_i32(w, (int32_t)(v->second));
@@ -11396,6 +13026,278 @@ static inline void perlin_read_List_ContentEntry(perlin_reader* r, PerlinList_Co
     if (!v->data) { r->failed = 1; v->len = 0; return; }
     for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
         perlin_read_ContentEntry(r, &v->data[k_], a);
+    }
+}
+static inline void perlin_write_List_ReplayCameraKey(perlin_writer* w, const PerlinList_ReplayCameraKey* v) {
+    perlin_w_u32(w, v->len);
+    for (uint32_t k_ = 0; k_ < v->len; k_++) {
+        perlin_write_ReplayCameraKey(w, &v->data[k_]);
+    }
+}
+static inline void perlin_read_List_ReplayCameraKey(perlin_reader* r, PerlinList_ReplayCameraKey* v, perlin_arena* a) {
+    v->len = perlin_r_u32(r);
+    v->data = NULL;
+    if (r->failed || v->len == 0) { v->len = 0; return; }
+    if ((size_t)v->len > (size_t)(r->end - r->p)) { r->failed = 1; v->len = 0; return; }
+    v->data = (PerlinReplayCameraKey*)perlin_arena_alloc(a, sizeof(*v->data) * v->len);
+    if (!v->data) { r->failed = 1; v->len = 0; return; }
+    for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
+        perlin_read_ReplayCameraKey(r, &v->data[k_], a);
+    }
+}
+static inline void perlin_write_List_ReplayValueKey(perlin_writer* w, const PerlinList_ReplayValueKey* v) {
+    perlin_w_u32(w, v->len);
+    for (uint32_t k_ = 0; k_ < v->len; k_++) {
+        perlin_write_ReplayValueKey(w, &v->data[k_]);
+    }
+}
+static inline void perlin_read_List_ReplayValueKey(perlin_reader* r, PerlinList_ReplayValueKey* v, perlin_arena* a) {
+    v->len = perlin_r_u32(r);
+    v->data = NULL;
+    if (r->failed || v->len == 0) { v->len = 0; return; }
+    if ((size_t)v->len > (size_t)(r->end - r->p)) { r->failed = 1; v->len = 0; return; }
+    v->data = (PerlinReplayValueKey*)perlin_arena_alloc(a, sizeof(*v->data) * v->len);
+    if (!v->data) { r->failed = 1; v->len = 0; return; }
+    for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
+        perlin_read_ReplayValueKey(r, &v->data[k_], a);
+    }
+}
+static inline void perlin_write_List_LocalActorVariable(perlin_writer* w, const PerlinList_LocalActorVariable* v) {
+    perlin_w_u32(w, v->len);
+    for (uint32_t k_ = 0; k_ < v->len; k_++) {
+        perlin_write_LocalActorVariable(w, &v->data[k_]);
+    }
+}
+static inline void perlin_read_List_LocalActorVariable(perlin_reader* r, PerlinList_LocalActorVariable* v, perlin_arena* a) {
+    v->len = perlin_r_u32(r);
+    v->data = NULL;
+    if (r->failed || v->len == 0) { v->len = 0; return; }
+    if ((size_t)v->len > (size_t)(r->end - r->p)) { r->failed = 1; v->len = 0; return; }
+    v->data = (PerlinLocalActorVariable*)perlin_arena_alloc(a, sizeof(*v->data) * v->len);
+    if (!v->data) { r->failed = 1; v->len = 0; return; }
+    for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
+        perlin_read_LocalActorVariable(r, &v->data[k_], a);
+    }
+}
+static inline void perlin_write_List_LocalActorEntry(perlin_writer* w, const PerlinList_LocalActorEntry* v) {
+    perlin_w_u32(w, v->len);
+    for (uint32_t k_ = 0; k_ < v->len; k_++) {
+        perlin_write_LocalActorEntry(w, &v->data[k_]);
+    }
+}
+static inline void perlin_read_List_LocalActorEntry(perlin_reader* r, PerlinList_LocalActorEntry* v, perlin_arena* a) {
+    v->len = perlin_r_u32(r);
+    v->data = NULL;
+    if (r->failed || v->len == 0) { v->len = 0; return; }
+    if ((size_t)v->len > (size_t)(r->end - r->p)) { r->failed = 1; v->len = 0; return; }
+    v->data = (PerlinLocalActorEntry*)perlin_arena_alloc(a, sizeof(*v->data) * v->len);
+    if (!v->data) { r->failed = 1; v->len = 0; return; }
+    for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
+        perlin_read_LocalActorEntry(r, &v->data[k_], a);
+    }
+}
+static inline void perlin_write_List_ResourceLayerInfo(perlin_writer* w, const PerlinList_ResourceLayerInfo* v) {
+    perlin_w_u32(w, v->len);
+    for (uint32_t k_ = 0; k_ < v->len; k_++) {
+        perlin_write_ResourceLayerInfo(w, &v->data[k_]);
+    }
+}
+static inline void perlin_read_List_ResourceLayerInfo(perlin_reader* r, PerlinList_ResourceLayerInfo* v, perlin_arena* a) {
+    v->len = perlin_r_u32(r);
+    v->data = NULL;
+    if (r->failed || v->len == 0) { v->len = 0; return; }
+    if ((size_t)v->len > (size_t)(r->end - r->p)) { r->failed = 1; v->len = 0; return; }
+    v->data = (PerlinResourceLayerInfo*)perlin_arena_alloc(a, sizeof(*v->data) * v->len);
+    if (!v->data) { r->failed = 1; v->len = 0; return; }
+    for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
+        perlin_read_ResourceLayerInfo(r, &v->data[k_], a);
+    }
+}
+static inline void perlin_write_List_GfxLayerInfo(perlin_writer* w, const PerlinList_GfxLayerInfo* v) {
+    perlin_w_u32(w, v->len);
+    for (uint32_t k_ = 0; k_ < v->len; k_++) {
+        perlin_write_GfxLayerInfo(w, &v->data[k_]);
+    }
+}
+static inline void perlin_read_List_GfxLayerInfo(perlin_reader* r, PerlinList_GfxLayerInfo* v, perlin_arena* a) {
+    v->len = perlin_r_u32(r);
+    v->data = NULL;
+    if (r->failed || v->len == 0) { v->len = 0; return; }
+    if ((size_t)v->len > (size_t)(r->end - r->p)) { r->failed = 1; v->len = 0; return; }
+    v->data = (PerlinGfxLayerInfo*)perlin_arena_alloc(a, sizeof(*v->data) * v->len);
+    if (!v->data) { r->failed = 1; v->len = 0; return; }
+    for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
+        perlin_read_GfxLayerInfo(r, &v->data[k_], a);
+    }
+}
+static inline void perlin_write_List_GfxVertex(perlin_writer* w, const PerlinList_GfxVertex* v) {
+    perlin_w_u32(w, v->len);
+    for (uint32_t k_ = 0; k_ < v->len; k_++) {
+        perlin_write_GfxVertex(w, &v->data[k_]);
+    }
+}
+static inline void perlin_read_List_GfxVertex(perlin_reader* r, PerlinList_GfxVertex* v, perlin_arena* a) {
+    v->len = perlin_r_u32(r);
+    v->data = NULL;
+    if (r->failed || v->len == 0) { v->len = 0; return; }
+    if ((size_t)v->len > (size_t)(r->end - r->p)) { r->failed = 1; v->len = 0; return; }
+    v->data = (PerlinGfxVertex*)perlin_arena_alloc(a, sizeof(*v->data) * v->len);
+    if (!v->data) { r->failed = 1; v->len = 0; return; }
+    for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
+        perlin_read_GfxVertex(r, &v->data[k_], a);
+    }
+}
+static inline void perlin_write_List_GfxCmd(perlin_writer* w, const PerlinList_GfxCmd* v) {
+    perlin_w_u32(w, v->len);
+    for (uint32_t k_ = 0; k_ < v->len; k_++) {
+        perlin_write_GfxCmd(w, &v->data[k_]);
+    }
+}
+static inline void perlin_read_List_GfxCmd(perlin_reader* r, PerlinList_GfxCmd* v, perlin_arena* a) {
+    v->len = perlin_r_u32(r);
+    v->data = NULL;
+    if (r->failed || v->len == 0) { v->len = 0; return; }
+    if ((size_t)v->len > (size_t)(r->end - r->p)) { r->failed = 1; v->len = 0; return; }
+    v->data = (PerlinGfxCmd*)perlin_arena_alloc(a, sizeof(*v->data) * v->len);
+    if (!v->data) { r->failed = 1; v->len = 0; return; }
+    for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
+        perlin_read_GfxCmd(r, &v->data[k_], a);
+    }
+}
+static inline void perlin_write_List_HostBatchCall(perlin_writer* w, const PerlinList_HostBatchCall* v) {
+    perlin_w_u32(w, v->len);
+    for (uint32_t k_ = 0; k_ < v->len; k_++) {
+        perlin_write_HostBatchCall(w, &v->data[k_]);
+    }
+}
+static inline void perlin_read_List_HostBatchCall(perlin_reader* r, PerlinList_HostBatchCall* v, perlin_arena* a) {
+    v->len = perlin_r_u32(r);
+    v->data = NULL;
+    if (r->failed || v->len == 0) { v->len = 0; return; }
+    if ((size_t)v->len > (size_t)(r->end - r->p)) { r->failed = 1; v->len = 0; return; }
+    v->data = (PerlinHostBatchCall*)perlin_arena_alloc(a, sizeof(*v->data) * v->len);
+    if (!v->data) { r->failed = 1; v->len = 0; return; }
+    for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
+        perlin_read_HostBatchCall(r, &v->data[k_], a);
+    }
+}
+static inline void perlin_write_List_HostBatchResult(perlin_writer* w, const PerlinList_HostBatchResult* v) {
+    perlin_w_u32(w, v->len);
+    for (uint32_t k_ = 0; k_ < v->len; k_++) {
+        perlin_write_HostBatchResult(w, &v->data[k_]);
+    }
+}
+static inline void perlin_read_List_HostBatchResult(perlin_reader* r, PerlinList_HostBatchResult* v, perlin_arena* a) {
+    v->len = perlin_r_u32(r);
+    v->data = NULL;
+    if (r->failed || v->len == 0) { v->len = 0; return; }
+    if ((size_t)v->len > (size_t)(r->end - r->p)) { r->failed = 1; v->len = 0; return; }
+    v->data = (PerlinHostBatchResult*)perlin_arena_alloc(a, sizeof(*v->data) * v->len);
+    if (!v->data) { r->failed = 1; v->len = 0; return; }
+    for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
+        perlin_read_HostBatchResult(r, &v->data[k_], a);
+    }
+}
+static inline void perlin_write_List_Status(perlin_writer* w, const PerlinList_Status* v) {
+    perlin_w_u32(w, v->len);
+    for (uint32_t k_ = 0; k_ < v->len; k_++) {
+        perlin_w_i32(w, (int32_t)(v->data[k_]));
+    }
+}
+static inline void perlin_read_List_Status(perlin_reader* r, PerlinList_Status* v, perlin_arena* a) {
+    v->len = perlin_r_u32(r);
+    v->data = NULL;
+    if (r->failed || v->len == 0) { v->len = 0; return; }
+    if ((size_t)v->len > (size_t)(r->end - r->p)) { r->failed = 1; v->len = 0; return; }
+    v->data = (PerlinStatus*)perlin_arena_alloc(a, sizeof(*v->data) * v->len);
+    if (!v->data) { r->failed = 1; v->len = 0; return; }
+    for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
+        v->data[k_] = (PerlinStatus)perlin_r_i32(r);
+    }
+}
+static inline void perlin_write_List_PluginServiceEntry(perlin_writer* w, const PerlinList_PluginServiceEntry* v) {
+    perlin_w_u32(w, v->len);
+    for (uint32_t k_ = 0; k_ < v->len; k_++) {
+        perlin_write_PluginServiceEntry(w, &v->data[k_]);
+    }
+}
+static inline void perlin_read_List_PluginServiceEntry(perlin_reader* r, PerlinList_PluginServiceEntry* v, perlin_arena* a) {
+    v->len = perlin_r_u32(r);
+    v->data = NULL;
+    if (r->failed || v->len == 0) { v->len = 0; return; }
+    if ((size_t)v->len > (size_t)(r->end - r->p)) { r->failed = 1; v->len = 0; return; }
+    v->data = (PerlinPluginServiceEntry*)perlin_arena_alloc(a, sizeof(*v->data) * v->len);
+    if (!v->data) { r->failed = 1; v->len = 0; return; }
+    for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
+        perlin_read_PluginServiceEntry(r, &v->data[k_], a);
+    }
+}
+static inline void perlin_write_List_RuntimeAsset(perlin_writer* w, const PerlinList_RuntimeAsset* v) {
+    perlin_w_u32(w, v->len);
+    for (uint32_t k_ = 0; k_ < v->len; k_++) {
+        perlin_write_RuntimeAsset(w, &v->data[k_]);
+    }
+}
+static inline void perlin_read_List_RuntimeAsset(perlin_reader* r, PerlinList_RuntimeAsset* v, perlin_arena* a) {
+    v->len = perlin_r_u32(r);
+    v->data = NULL;
+    if (r->failed || v->len == 0) { v->len = 0; return; }
+    if ((size_t)v->len > (size_t)(r->end - r->p)) { r->failed = 1; v->len = 0; return; }
+    v->data = (PerlinRuntimeAsset*)perlin_arena_alloc(a, sizeof(*v->data) * v->len);
+    if (!v->data) { r->failed = 1; v->len = 0; return; }
+    for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
+        perlin_read_RuntimeAsset(r, &v->data[k_], a);
+    }
+}
+static inline void perlin_write_List_U64(perlin_writer* w, const PerlinList_U64* v) {
+    perlin_w_u32(w, v->len);
+    for (uint32_t k_ = 0; k_ < v->len; k_++) {
+        perlin_w_u64(w, (uint64_t)(v->data[k_]));
+    }
+}
+static inline void perlin_read_List_U64(perlin_reader* r, PerlinList_U64* v, perlin_arena* a) {
+    v->len = perlin_r_u32(r);
+    v->data = NULL;
+    if (r->failed || v->len == 0) { v->len = 0; return; }
+    if ((size_t)v->len > (size_t)(r->end - r->p)) { r->failed = 1; v->len = 0; return; }
+    v->data = (uint64_t*)perlin_arena_alloc(a, sizeof(*v->data) * v->len);
+    if (!v->data) { r->failed = 1; v->len = 0; return; }
+    for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
+        v->data[k_] = (uint64_t)perlin_r_u64(r);
+    }
+}
+static inline void perlin_write_List_F32(perlin_writer* w, const PerlinList_F32* v) {
+    perlin_w_u32(w, v->len);
+    for (uint32_t k_ = 0; k_ < v->len; k_++) {
+        perlin_w_f32(w, (float)(v->data[k_]));
+    }
+}
+static inline void perlin_read_List_F32(perlin_reader* r, PerlinList_F32* v, perlin_arena* a) {
+    v->len = perlin_r_u32(r);
+    v->data = NULL;
+    if (r->failed || v->len == 0) { v->len = 0; return; }
+    if ((size_t)v->len > (size_t)(r->end - r->p)) { r->failed = 1; v->len = 0; return; }
+    v->data = (float*)perlin_arena_alloc(a, sizeof(*v->data) * v->len);
+    if (!v->data) { r->failed = 1; v->len = 0; return; }
+    for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
+        v->data[k_] = (float)perlin_r_f32(r);
+    }
+}
+static inline void perlin_write_List_ScreenRoute(perlin_writer* w, const PerlinList_ScreenRoute* v) {
+    perlin_w_u32(w, v->len);
+    for (uint32_t k_ = 0; k_ < v->len; k_++) {
+        perlin_w_u8(w, (uint8_t)(v->data[k_]));
+    }
+}
+static inline void perlin_read_List_ScreenRoute(perlin_reader* r, PerlinList_ScreenRoute* v, perlin_arena* a) {
+    v->len = perlin_r_u32(r);
+    v->data = NULL;
+    if (r->failed || v->len == 0) { v->len = 0; return; }
+    if ((size_t)v->len > (size_t)(r->end - r->p)) { r->failed = 1; v->len = 0; return; }
+    v->data = (PerlinScreenRoute*)perlin_arena_alloc(a, sizeof(*v->data) * v->len);
+    if (!v->data) { r->failed = 1; v->len = 0; return; }
+    for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
+        v->data[k_] = (PerlinScreenRoute)perlin_r_u8(r);
     }
 }
 
@@ -14535,6 +16437,562 @@ static inline int32_t perlin_mod_channel_send(const PerlinModChannelMessage* in,
     if (rc_ < 0) return rc_;
     return 0;
 }
+static inline int32_t perlin_replay_submit(const PerlinReplayActionData* in, uint64_t* out, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_ReplayActionData(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_REPLAY_SUBMIT, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    (*out) = (uint64_t)perlin_r_u64(r);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_replay_result(const PerlinReplayResultRequest* in, PerlinReplayCommandInfo* out, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_ReplayResultRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_REPLAY_RESULT, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_ReplayCommandInfo(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_replay_status(PerlinReplayStateInfo* out, perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_REPLAY_STATUS, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_ReplayStateInfo(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_replay_timeline_get(PerlinReplayTimelineData* out, perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_REPLAY_TIMELINE_GET, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_ReplayTimelineData(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_local_actor_spawn(const PerlinLocalActorState* in, uint64_t* out, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_LocalActorState(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_LOCAL_ACTOR_SPAWN, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    (*out) = (uint64_t)perlin_r_u64(r);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_local_actor_update(const PerlinLocalActorEntry* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_LocalActorEntry(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_LOCAL_ACTOR_UPDATE, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_local_actor_get(const PerlinLocalActorGetRequest* in, PerlinLocalActorState* out, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_LocalActorGetRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_LOCAL_ACTOR_GET, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_LocalActorState(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_local_actor_remove(const PerlinLocalActorRemoveRequest* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_LocalActorRemoveRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_LOCAL_ACTOR_REMOVE, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_local_actor_list(PerlinLocalActorListResponse* out, perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_LOCAL_ACTOR_LIST, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_LocalActorListResponse(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_client_headless(uint8_t* out, perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_CLIENT_HEADLESS, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    (*out) = (uint8_t)perlin_r_u8(r);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_gfx_layer_configure(const PerlinGfxLayerConfig* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_GfxLayerConfig(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_GFX_LAYER_CONFIGURE, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_gfx_layer_get(const PerlinGfxLayerGetRequest* in, PerlinGfxLayerInfo* out, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_GfxLayerGetRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_GFX_LAYER_GET, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_GfxLayerInfo(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_gfx_layer_list(PerlinGfxLayerListResponse* out, perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_GFX_LAYER_LIST, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_GfxLayerListResponse(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_gfx_usage_get(PerlinGfxUsage* out, perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_GFX_USAGE_GET, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_GfxUsage(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_gfx_layer_patch_vertices(const PerlinGfxLayerPatchVerticesRequest* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_GfxLayerPatchVerticesRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_GFX_LAYER_PATCH_VERTICES, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_gfx_layer_patch_commands(const PerlinGfxLayerPatchCommandsRequest* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_GfxLayerPatchCommandsRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_GFX_LAYER_PATCH_COMMANDS, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_batch_read(const PerlinBatchReadRequest* in, PerlinBatchReadResponse* out, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_BatchReadRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_BATCH_READ, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_BatchReadResponse(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_batch_apply(const PerlinBatchApplyRequest* in, PerlinBatchApplyResponse* out, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_BatchApplyRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_BATCH_APPLY, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_BatchApplyResponse(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_batch_supported(PerlinBatchSupportedResponse* out, perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_BATCH_SUPPORTED, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_BatchSupportedResponse(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_resource_layer_list(PerlinResourceLayerSnapshot* out, perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_RESOURCE_LAYER_LIST, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_ResourceLayerSnapshot(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_resource_layer_read(const PerlinResourceLayerReadRequest* in, PerlinResourceLayerReadResponse* out, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_ResourceLayerReadRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_RESOURCE_LAYER_READ, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_ResourceLayerReadResponse(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_resource_layer_files(const PerlinResourceLayerFilesRequest* in, PerlinResourceLayerFilesResponse* out, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_ResourceLayerFilesRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_RESOURCE_LAYER_FILES, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_ResourceLayerFilesResponse(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_client_exit(perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_CLIENT_EXIT, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_service_publish(const PerlinPluginService* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_PluginService(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_SERVICE_PUBLISH, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_service_remove(const PerlinServiceRemoveRequest* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_ServiceRemoveRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_SERVICE_REMOVE, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_service_list(const PerlinServiceListRequest* in, PerlinServiceListResponse* out, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_ServiceListRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_SERVICE_LIST, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_ServiceListResponse(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_plugin_profile_get(PerlinPluginProfile* out, perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_PLUGIN_PROFILE_GET, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_PluginProfile(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_plugin_profile_reset(perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_PLUGIN_PROFILE_RESET, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_plugin_reload_self(perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_PLUGIN_RELOAD_SELF, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_plugin_profile_enable(const PerlinPluginProfileEnableRequest* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_PluginProfileEnableRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_PLUGIN_PROFILE_ENABLE, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_runtime_assets_replace(const PerlinRuntimeAssetsReplaceRequest* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_RuntimeAssetsReplaceRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_RUNTIME_ASSETS_REPLACE, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_runtime_assets_list(PerlinRuntimeAssetsListResponse* out, perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_RUNTIME_ASSETS_LIST, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_RuntimeAssetsListResponse(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_audio_voice_start(const PerlinAudioVoiceData* in, uint64_t* out, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_AudioVoiceData(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_AUDIO_VOICE_START, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    (*out) = (uint64_t)perlin_r_u64(r);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_audio_voice_update(const PerlinAudioVoiceControl* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_AudioVoiceControl(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_AUDIO_VOICE_UPDATE, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_audio_voice_seek(const PerlinAudioVoiceSeekRequest* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_AudioVoiceSeekRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_AUDIO_VOICE_SEEK, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_audio_voice_stop(const PerlinAudioVoiceStopRequest* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_AudioVoiceStopRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_AUDIO_VOICE_STOP, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_audio_voice_list(PerlinAudioVoiceListResponse* out, perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_AUDIO_VOICE_LIST, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_AudioVoiceListResponse(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_audio_mixer_get(PerlinAudioMixerGetResponse* out, perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_AUDIO_MIXER_GET, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_AudioMixerGetResponse(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_audio_mixer_set(const PerlinAudioMixerSetRequest* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_AudioMixerSetRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_AUDIO_MIXER_SET, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_screen_replace(const PerlinScreenReplacement* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_ScreenReplacement(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_SCREEN_REPLACE, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_screen_replace_list(PerlinScreenReplaceListResponse* out, perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_SCREEN_REPLACE_LIST, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_ScreenReplaceListResponse(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_screen_close_custom(perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_SCREEN_CLOSE_CUSTOM, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_virtual_section_set(const PerlinVirtualSection* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_VirtualSection(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_VIRTUAL_SECTION_SET, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_virtual_chunk_remove(const PerlinVirtualChunkRemoveRequest* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_VirtualChunkRemoveRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_VIRTUAL_CHUNK_REMOVE, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_local_actor_move(const PerlinLocalActorTransform* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_LocalActorTransform(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_LOCAL_ACTOR_MOVE, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_local_actor_variable_set(const PerlinLocalActorVariableSetRequest* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_LocalActorVariableSetRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_LOCAL_ACTOR_VARIABLE_SET, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_local_actor_variable_remove(const PerlinLocalActorVariableRemoveRequest* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_LocalActorVariableRemoveRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_LOCAL_ACTOR_VARIABLE_REMOVE, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_post_effect_get(PerlinPostEffectData* out, perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_POST_EFFECT_GET, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_PostEffectData(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_post_effect_available(uint8_t* out, perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_POST_EFFECT_AVAILABLE, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    (*out) = (uint8_t)perlin_r_u8(r);
+    return rb_.failed ? -6 : 0;
+}
 
 static inline int perlin_decode_event_tick(const void* data, uint32_t len, PerlinEventTick* out, perlin_arena* a) {
     perlin_reader rb_ = perlin_reader_make(data, len);
@@ -14894,6 +17352,11 @@ static inline int perlin_decode_event_mod_channel(const void* data, uint32_t len
 static inline int perlin_decode_event_content_announced(const void* data, uint32_t len, PerlinEventContentAnnounced* out, perlin_arena* a) {
     perlin_reader rb_ = perlin_reader_make(data, len);
     perlin_read_EventContentAnnounced(&rb_, out, a);
+    return rb_.failed ? -3 : 0;
+}
+static inline int perlin_decode_event_screen_replace_frame(const void* data, uint32_t len, PerlinEventScreenReplace* out, perlin_arena* a) {
+    perlin_reader rb_ = perlin_reader_make(data, len);
+    perlin_read_EventScreenReplace(&rb_, out, a);
     return rb_.failed ? -3 : 0;
 }
 

@@ -24,9 +24,9 @@ namespace perlin::abi::host {
             [[maybe_unused]] Req request{};
             if constexpr (!std::is_same_v<Req, Nothing>) {
                 request = in.read<Req>();
-                if (!in.Ok())
-                    return Status::BadArguments;
             }
+            if (!in.Ok() || in.Remaining())
+                return Status::BadArguments;
             const auto invoke = [&]() -> decltype(auto) {
                 if constexpr (std::is_same_v<Req, Nothing>)
                     return fn(ctx);

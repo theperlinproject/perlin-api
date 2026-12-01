@@ -9,9 +9,9 @@
 #include "perlin/meta.hpp"
 
 namespace perlin::abi {
-    inline constexpr uint32_t kSchemaVersion = 3;
+    inline constexpr uint32_t kSchemaVersion = 4;
     inline constexpr uint32_t kApiVersion = 1;
-    inline constexpr uint32_t kApiRevision = 3;
+    inline constexpr uint32_t kApiRevision = 4;
     inline constexpr uint32_t kApiOldestRevision = 1;
     inline constexpr int32_t kNeedMoreBase = 16;
     inline constexpr uint32_t kEventCancel = 1;
@@ -600,6 +600,58 @@ namespace perlin::abi {
     enum class BoneBlend : int32_t {
         Add = 0,
         Replace = 1,
+    };
+
+    enum class ReplayAction : int32_t {
+        RecordStart = 0,
+        RecordStop = 1,
+        Open = 2,
+        Close = 3,
+        Seek = 4,
+        Transport = 5,
+        SetTimeline = 6,
+        SaveTimeline = 7,
+        ExportStart = 8,
+        ExportCancel = 9,
+        MarkerAdd = 10,
+    };
+
+    enum class ReplayCameraMode : int32_t {
+        Free = 0,
+        Follow = 1,
+        Keyframes = 2,
+    };
+
+    enum class ReplayInterpolation : int32_t {
+        Smooth = 0,
+        Linear = 1,
+        Hold = 2,
+        EaseIn = 3,
+        EaseOut = 4,
+        EaseInOut = 5,
+    };
+
+    enum class ReplayExportState : int32_t {
+        Idle = 0,
+        Running = 1,
+        Succeeded = 2,
+        Failed = 3,
+        Cancelled = 4,
+    };
+
+    enum class ScreenRoute : uint8_t {
+        Title = 0,
+        Disconnect = 1,
+        Loading = 2,
+        Replay = 3,
+        Credits = 4,
+        Death = 5,
+        Form = 6,
+        Inventory = 7,
+        Pause = 8,
+        Bed = 9,
+        Chat = 10,
+        Asset = 11,
     };
 
 }
@@ -3189,6 +3241,401 @@ namespace perlin::abi {
 
     struct EventContentAnnounced {
         uint32_t count = 0;
+    };
+
+    struct ReplayCameraKey {
+        double timeMs{};
+        double x{};
+        double y{};
+        double z{};
+        float yaw{};
+        float pitch{};
+        float roll{};
+        float fov = 70.0f;
+        ReplayInterpolation interpolation = ReplayInterpolation::Smooth;
+    };
+
+    struct ReplayValueKey {
+        double timeMs{};
+        float value{};
+        ReplayInterpolation interpolation = ReplayInterpolation::Linear;
+    };
+
+    struct ReplayTimelineData {
+        std::vector<ReplayCameraKey> camera;
+        std::vector<ReplayValueKey> speed;
+        std::vector<ReplayValueKey> timeOfDay;
+        bool freezeTimeOfDay = false;
+    };
+
+    struct ReplayExportSettings {
+        std::string container;
+        std::string codec;
+        int32_t width = 1920;
+        int32_t height = 1080;
+        double fps = 60;
+        int32_t crf = 20;
+        int32_t bitrateKbps = 0;
+        int32_t ssaa = 1;
+        bool hideGui = true;
+        bool transparent = false;
+        double startMs = -1;
+        double endMs = -1;
+        std::string outputDir;
+        std::string nameTemplate;
+        std::string preset;
+        std::string pixelFormat;
+        bool screenshot = false;
+    };
+
+    struct ReplayActionData {
+        ReplayAction action = ReplayAction::RecordStart;
+        std::string path;
+        double timeMs{};
+        bool paused = true;
+        double speed = 1;
+        ReplayCameraMode cameraMode = ReplayCameraMode::Free;
+        ReplayTimelineData timeline;
+        ReplayExportSettings exportSettings;
+        std::string marker;
+    };
+
+    struct ReplayCommandInfo {
+        uint64_t ticket{};
+        bool done{};
+        bool success{};
+        std::string message;
+        std::string outputPath;
+    };
+
+    struct ReplayStateInfo {
+        bool recording{};
+        uint32_t recordingMs{};
+        uint64_t recordingBytes{};
+        bool playing{};
+        std::string path;
+        double timeMs{};
+        uint32_t durationMs{};
+        double speed{};
+        bool paused{};
+        bool seeking{};
+        bool atEnd{};
+        ReplayCameraMode cameraMode = ReplayCameraMode::Free;
+        ReplayExportState exportState = ReplayExportState::Idle;
+        uint64_t framesWritten{};
+        uint64_t framesTotal{};
+        std::string exportPath;
+        std::string exportError;
+        std::string lastRecordingPath;
+        std::string recordingError;
+    };
+
+    struct LocalActorVariable {
+        std::string name;
+        float value{};
+    };
+
+    struct LocalActorState {
+        std::string type;
+        double x{};
+        double y{};
+        double z{};
+        float yaw{};
+        float pitch{};
+        float headYaw{};
+        int32_t variant = 0;
+        int32_t markVariant = 0;
+        int32_t color = 0;
+        float scale = 1.0f;
+        std::string nameTag;
+        bool onGround = true;
+        std::vector<LocalActorVariable> variables;
+    };
+
+    struct LocalActorEntry {
+        uint64_t id{};
+        LocalActorState state;
+    };
+
+    struct ReplayResultRequest {
+        uint64_t ticket{};
+    };
+
+    struct LocalActorGetRequest {
+        uint64_t id{};
+    };
+
+    struct LocalActorRemoveRequest {
+        uint64_t id{};
+    };
+
+    struct LocalActorListResponse {
+        std::vector<LocalActorEntry> actors;
+    };
+
+    struct GfxLayerConfig {
+        std::string name;
+        int32_t z{};
+        bool visible = true;
+        bool streaming = false;
+        float translateX = 0.0f;
+        float translateY = 0.0f;
+        float scaleX = 1.0f;
+        float scaleY = 1.0f;
+    };
+
+    struct GfxLayerInfo {
+        GfxLayerConfig config;
+        uint64_t geometryBytes{};
+        uint64_t geometryVersion{};
+    };
+
+    struct GfxUsage {
+        uint32_t layers{};
+        uint32_t textures{};
+        uint64_t geometryBytes{};
+        uint64_t textureBytes{};
+        uint64_t acceptedSubmissions{};
+        uint64_t unchangedSubmissions{};
+    };
+
+    struct HostBatchCall {
+        uint32_t operation{};
+        std::vector<uint8_t> request;
+    };
+
+    struct HostBatchResult {
+        Status status{};
+        std::vector<uint8_t> response;
+    };
+
+    struct ResourceLayerInfo {
+        uint32_t index{};
+        std::string name;
+        bool java{};
+    };
+
+    struct ResourceLayerSnapshot {
+        uint64_t generation{};
+        std::vector<ResourceLayerInfo> layers;
+    };
+
+    struct GfxLayerGetRequest {
+        std::string name;
+    };
+
+    struct GfxLayerListResponse {
+        std::vector<GfxLayerInfo> layers;
+    };
+
+    struct GfxLayerPatchVerticesRequest {
+        std::string name;
+        uint32_t first{};
+        std::vector<GfxVertex> vertices;
+    };
+
+    struct GfxLayerPatchCommandsRequest {
+        std::string name;
+        uint32_t first{};
+        std::vector<GfxCmd> commands;
+    };
+
+    struct BatchReadRequest {
+        std::vector<HostBatchCall> calls;
+    };
+
+    struct BatchReadResponse {
+        std::vector<HostBatchResult> results;
+    };
+
+    struct BatchApplyRequest {
+        std::vector<HostBatchCall> calls;
+    };
+
+    struct BatchApplyResponse {
+        std::vector<Status> statuses;
+    };
+
+    struct BatchSupportedResponse {
+        std::vector<uint32_t> reads;
+        std::vector<uint32_t> writes;
+    };
+
+    struct ResourceLayerReadRequest {
+        uint64_t generation{};
+        uint32_t index{};
+        std::string path;
+    };
+
+    struct ResourceLayerReadResponse {
+        std::vector<uint8_t> data;
+    };
+
+    struct ResourceLayerFilesRequest {
+        uint64_t generation{};
+        uint32_t index{};
+        std::string directory;
+        std::string suffix;
+    };
+
+    struct ResourceLayerFilesResponse {
+        std::vector<std::string> files;
+    };
+
+    struct PluginService {
+        std::string name;
+        uint32_t version = 1;
+        std::string channel;
+        std::string description;
+    };
+
+    struct PluginServiceEntry {
+        std::string plugin;
+        PluginService service;
+    };
+
+    struct PluginProfile {
+        bool enabled{};
+        uint64_t events{};
+        uint64_t eventNanos{};
+        uint64_t maxEventNanos{};
+        uint64_t hostCalls{};
+        uint64_t hostNanos{};
+        uint64_t requestBytes{};
+        uint64_t responseBytes{};
+    };
+
+    struct ServiceRemoveRequest {
+        std::string name;
+    };
+
+    struct ServiceListRequest {
+        std::string name;
+    };
+
+    struct ServiceListResponse {
+        std::vector<PluginServiceEntry> services;
+    };
+
+    struct PluginProfileEnableRequest {
+        bool enabled{};
+    };
+
+    struct RuntimeAsset {
+        std::string path;
+        std::vector<uint8_t> data;
+    };
+
+    struct RuntimeAssetsReplaceRequest {
+        std::vector<RuntimeAsset> assets;
+    };
+
+    struct RuntimeAssetsListResponse {
+        std::vector<std::string> paths;
+    };
+
+    struct AudioVoiceData {
+        std::string name;
+        uint32_t sampleRate = 48000;
+        uint32_t channels = 1;
+        AudioCategory category = AudioCategory::Voice;
+        std::vector<uint8_t> pcm;
+        float volume = 1.0f;
+        float pitch = 1.0f;
+        bool loop = false;
+        bool positional = false;
+        double x = 0;
+        double y = 0;
+        double z = 0;
+        float range = 16.0f;
+    };
+
+    struct AudioVoiceControl {
+        uint64_t id{};
+        float volume = 1.0f;
+        float pitch = 1.0f;
+        bool paused = false;
+        bool positional = false;
+        double x = 0;
+        double y = 0;
+        double z = 0;
+        float range = 16.0f;
+    };
+
+    struct AudioVoiceSeekRequest {
+        uint64_t id{};
+        float seconds{};
+    };
+
+    struct AudioVoiceStopRequest {
+        uint64_t id{};
+    };
+
+    struct AudioVoiceListResponse {
+        std::vector<uint64_t> ids;
+    };
+
+    struct AudioMixerGetResponse {
+        std::vector<float> gains;
+        uint32_t activeVoices{};
+        bool deviceOpen{};
+    };
+
+    struct AudioMixerSetRequest {
+        std::vector<float> gains;
+    };
+
+    struct ScreenReplacement {
+        ScreenRoute route{};
+        bool enabled = true;
+    };
+
+    struct EventScreenReplace {
+        ScreenRoute route{};
+        int32_t guiWidth{};
+        int32_t guiHeight{};
+        float mouseX{};
+        float mouseY{};
+    };
+
+    struct ScreenReplaceListResponse {
+        std::vector<ScreenRoute> routes;
+    };
+
+    struct VirtualSection {
+        int32_t chunkX{};
+        int32_t chunkZ{};
+        int32_t sectionY{};
+        std::vector<uint32_t> palette;
+        std::vector<uint16_t> indices;
+        std::vector<uint16_t> liquids;
+        std::vector<uint8_t> biomes;
+    };
+
+    struct VirtualChunkRemoveRequest {
+        int32_t x{};
+        int32_t z{};
+    };
+
+    struct LocalActorTransform {
+        uint64_t id{};
+        double x{};
+        double y{};
+        double z{};
+        float yaw{};
+        float pitch{};
+        float headYaw{};
+    };
+
+    struct LocalActorVariableSetRequest {
+        uint64_t id{};
+        std::string name;
+        float value{};
+    };
+
+    struct LocalActorVariableRemoveRequest {
+        uint64_t id{};
+        std::string name;
     };
 
 }
