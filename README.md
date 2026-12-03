@@ -29,3 +29,5 @@ PERLIN_REGISTER(Hello)
 For revision 4 replay and local-actor examples, see [Client automation](docs/AUTOMATION.md).
 
 For revision 5, see [Retained graphics and expanded host access](docs/REVISION5.md).
+
+The complete revision 5 SDK also includes [subsystem extensions](docs/EXTENSIONS.md) from the expanded revision 4 client.

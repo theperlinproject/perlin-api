@@ -26,9 +26,9 @@ jobs:
       - name: Configure SDK tests
         run: cmake -S . -B build -DPERLIN_API_BUILD_TESTS=ON
       - name: Compile the typed host adapter with MSVC
-        run: cmake --build build --config Release --target perlin_api_host_dispatch_test
+        run: cmake --build build --config Release --target perlin_api_host_dispatch_test perlin_api_extensions_test
       - name: Check host success, failure and permission semantics
-        run: ctest --test-dir build -C Release -R "^perlin_api_host_dispatch_test$" --output-on-failure
+        run: ctest --test-dir build -C Release -R "^perlin_api_(host_dispatch|extensions)_test$" --output-on-failure
 
   host:
     runs-on: ubuntu-24.04

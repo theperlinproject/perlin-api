@@ -842,4 +842,82 @@ namespace perlin::api {
     inline ::perlin::Result<void> client_exit() {
         return ::perlin::call<::perlin::abi::Op::ClientExit>();
     }
+    inline ::perlin::Result<void> service_publish(const ::perlin::abi::PluginService& request) {
+        return ::perlin::call<::perlin::abi::Op::ServicePublish>(request);
+    }
+    inline ::perlin::Result<void> service_remove(std::string name) {
+        return ::perlin::call<::perlin::abi::Op::ServiceRemove>(::perlin::abi::ServiceRemoveRequest{std::move(name)});
+    }
+    inline ::perlin::Result<::perlin::abi::ServiceListResponse> service_list(std::string name) {
+        return ::perlin::call<::perlin::abi::Op::ServiceList>(::perlin::abi::ServiceListRequest{std::move(name)});
+    }
+    inline ::perlin::Result<::perlin::abi::PluginProfile> plugin_profile_get() {
+        return ::perlin::call<::perlin::abi::Op::PluginProfileGet>();
+    }
+    inline ::perlin::Result<void> plugin_profile_reset() {
+        return ::perlin::call<::perlin::abi::Op::PluginProfileReset>();
+    }
+    inline ::perlin::Result<void> plugin_reload_self() {
+        return ::perlin::call<::perlin::abi::Op::PluginReloadSelf>();
+    }
+    inline ::perlin::Result<void> plugin_profile_enable(bool enabled) {
+        return ::perlin::call<::perlin::abi::Op::PluginProfileEnable>(::perlin::abi::PluginProfileEnableRequest{enabled});
+    }
+    inline ::perlin::Result<void> runtime_assets_replace(std::vector<::perlin::abi::RuntimeAsset> assets) {
+        return ::perlin::call<::perlin::abi::Op::RuntimeAssetsReplace>(::perlin::abi::RuntimeAssetsReplaceRequest{std::move(assets)});
+    }
+    inline ::perlin::Result<::perlin::abi::RuntimeAssetsListResponse> runtime_assets_list() {
+        return ::perlin::call<::perlin::abi::Op::RuntimeAssetsList>();
+    }
+    inline ::perlin::Result<uint64_t> audio_voice_start(const ::perlin::abi::AudioVoiceData& request) {
+        return ::perlin::call<::perlin::abi::Op::AudioVoiceStart>(request);
+    }
+    inline ::perlin::Result<void> audio_voice_update(const ::perlin::abi::AudioVoiceControl& request) {
+        return ::perlin::call<::perlin::abi::Op::AudioVoiceUpdate>(request);
+    }
+    inline ::perlin::Result<void> audio_voice_seek(uint64_t id, float seconds) {
+        return ::perlin::call<::perlin::abi::Op::AudioVoiceSeek>(::perlin::abi::AudioVoiceSeekRequest{id, seconds});
+    }
+    inline ::perlin::Result<void> audio_voice_stop(uint64_t id) {
+        return ::perlin::call<::perlin::abi::Op::AudioVoiceStop>(::perlin::abi::AudioVoiceStopRequest{id});
+    }
+    inline ::perlin::Result<::perlin::abi::AudioVoiceListResponse> audio_voice_list() {
+        return ::perlin::call<::perlin::abi::Op::AudioVoiceList>();
+    }
+    inline ::perlin::Result<::perlin::abi::AudioMixerGetResponse> audio_mixer_get() {
+        return ::perlin::call<::perlin::abi::Op::AudioMixerGet>();
+    }
+    inline ::perlin::Result<void> audio_mixer_set(std::vector<float> gains) {
+        return ::perlin::call<::perlin::abi::Op::AudioMixerSet>(::perlin::abi::AudioMixerSetRequest{std::move(gains)});
+    }
+    inline ::perlin::Result<void> screen_replace(const ::perlin::abi::ScreenReplacement& request) {
+        return ::perlin::call<::perlin::abi::Op::ScreenReplace>(request);
+    }
+    inline ::perlin::Result<::perlin::abi::ScreenReplaceListResponse> screen_replace_list() {
+        return ::perlin::call<::perlin::abi::Op::ScreenReplaceList>();
+    }
+    inline ::perlin::Result<void> screen_close_custom() {
+        return ::perlin::call<::perlin::abi::Op::ScreenCloseCustom>();
+    }
+    inline ::perlin::Result<void> virtual_section_set(const ::perlin::abi::VirtualSection& request) {
+        return ::perlin::call<::perlin::abi::Op::VirtualSectionSet>(request);
+    }
+    inline ::perlin::Result<void> virtual_chunk_remove(int32_t x, int32_t z) {
+        return ::perlin::call<::perlin::abi::Op::VirtualChunkRemove>(::perlin::abi::VirtualChunkRemoveRequest{x, z});
+    }
+    inline ::perlin::Result<void> local_actor_move(const ::perlin::abi::LocalActorTransform& request) {
+        return ::perlin::call<::perlin::abi::Op::LocalActorMove>(request);
+    }
+    inline ::perlin::Result<void> local_actor_variable_set(uint64_t id, std::string name, float value) {
+        return ::perlin::call<::perlin::abi::Op::LocalActorVariableSet>(::perlin::abi::LocalActorVariableSetRequest{id, std::move(name), value});
+    }
+    inline ::perlin::Result<void> local_actor_variable_remove(uint64_t id, std::string name) {
+        return ::perlin::call<::perlin::abi::Op::LocalActorVariableRemove>(::perlin::abi::LocalActorVariableRemoveRequest{id, std::move(name)});
+    }
+    inline ::perlin::Result<::perlin::abi::PostEffectData> post_effect_get() {
+        return ::perlin::call<::perlin::abi::Op::PostEffectGet>();
+    }
+    inline ::perlin::Result<bool> post_effect_available() {
+        return ::perlin::call<::perlin::abi::Op::PostEffectAvailable>();
+    }
 }

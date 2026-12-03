@@ -283,7 +283,33 @@
     X(ResourceLayerList, 0x8120, Nothing, ResourceLayerSnapshot, Files, Client) \
     X(ResourceLayerRead, 0x8121, ResourceLayerReadRequest, ResourceLayerReadResponse, Files, Client) \
     X(ResourceLayerFiles, 0x8122, ResourceLayerFilesRequest, ResourceLayerFilesResponse, Files, Client) \
-    X(ClientExit, 0x8130, Nothing, Nothing, Control, Client)
+    X(ClientExit, 0x8130, Nothing, Nothing, Control, Client) \
+    X(ServicePublish, 0x8200, PluginService, Nothing, None, Client) \
+    X(ServiceRemove, 0x8201, ServiceRemoveRequest, Nothing, None, Client) \
+    X(ServiceList, 0x8202, ServiceListRequest, ServiceListResponse, None, Client) \
+    X(PluginProfileGet, 0x8203, Nothing, PluginProfile, None, Client) \
+    X(PluginProfileReset, 0x8204, Nothing, Nothing, None, Client) \
+    X(PluginReloadSelf, 0x8205, Nothing, Nothing, Control, Client) \
+    X(PluginProfileEnable, 0x8206, PluginProfileEnableRequest, Nothing, None, Client) \
+    X(RuntimeAssetsReplace, 0x8210, RuntimeAssetsReplaceRequest, Nothing, Files, Client) \
+    X(RuntimeAssetsList, 0x8211, Nothing, RuntimeAssetsListResponse, Files, Client) \
+    X(AudioVoiceStart, 0x8220, AudioVoiceData, uint64_t, None, Client) \
+    X(AudioVoiceUpdate, 0x8221, AudioVoiceControl, Nothing, None, Client) \
+    X(AudioVoiceSeek, 0x8222, AudioVoiceSeekRequest, Nothing, None, Client) \
+    X(AudioVoiceStop, 0x8223, AudioVoiceStopRequest, Nothing, None, Client) \
+    X(AudioVoiceList, 0x8224, Nothing, AudioVoiceListResponse, None, Client) \
+    X(AudioMixerGet, 0x8225, Nothing, AudioMixerGetResponse, None, Client) \
+    X(AudioMixerSet, 0x8226, AudioMixerSetRequest, Nothing, Control, Client) \
+    X(ScreenReplace, 0x8230, ScreenReplacement, Nothing, Control, Client) \
+    X(ScreenReplaceList, 0x8231, Nothing, ScreenReplaceListResponse, None, Client) \
+    X(ScreenCloseCustom, 0x8232, Nothing, Nothing, None, Client) \
+    X(VirtualSectionSet, 0x8240, VirtualSection, Nothing, Control, Client) \
+    X(VirtualChunkRemove, 0x8241, VirtualChunkRemoveRequest, Nothing, Control, Client) \
+    X(LocalActorMove, 0x8250, LocalActorTransform, Nothing, Control, Client) \
+    X(LocalActorVariableSet, 0x8251, LocalActorVariableSetRequest, Nothing, Control, Client) \
+    X(LocalActorVariableRemove, 0x8252, LocalActorVariableRemoveRequest, Nothing, Control, Client) \
+    X(PostEffectGet, 0x8260, Nothing, PostEffectData, None, Client) \
+    X(PostEffectAvailable, 0x8261, Nothing, bool, None, Client)
 
 #define PERLIN_ABI_EVENTS(X) \
     X(Load, 1, EventNothing, Both, Internal) \
@@ -364,6 +390,7 @@
     X(GpuReset, 76, EventGpuReset, Client, Method) \
     X(ChunkGenerated, 77, EventChunkGenerated, Server, Method) \
     X(ModChannel, 78, EventModChannel, Both, Method) \
-    X(ContentAnnounced, 79, EventContentAnnounced, Client, Method)
+    X(ContentAnnounced, 79, EventContentAnnounced, Client, Method) \
+    X(ScreenReplaceFrame, 80, EventScreenReplace, Client, Method)
 
 #endif

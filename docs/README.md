@@ -21,3 +21,5 @@
 | [Reference](API.md) | Every operation, event, type and enum (generated) |
 
 [Revision 5: retained graphics, batch calls and mounted pack assets](REVISION5.md)
+
+[Subsystem extensions](EXTENSIONS.md) — restored screen replacement, audio voices, runtime assets, services, and local-world controls.
