@@ -221,32 +221,6 @@ namespace perlin::abi::host {
         virtual Result<ResourceLayerReadResponse> OpResourceLayerRead(Ctx&, const ResourceLayerReadRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<ResourceLayerFilesResponse> OpResourceLayerFiles(Ctx&, const ResourceLayerFilesRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpClientExit(Ctx&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<void> OpServicePublish(Ctx&, const PluginService&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<void> OpServiceRemove(Ctx&, const ServiceRemoveRequest&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<ServiceListResponse> OpServiceList(Ctx&, const ServiceListRequest&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<PluginProfile> OpPluginProfileGet(Ctx&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<void> OpPluginProfileReset(Ctx&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<void> OpPluginReloadSelf(Ctx&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<void> OpPluginProfileEnable(Ctx&, const PluginProfileEnableRequest&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<void> OpRuntimeAssetsReplace(Ctx&, const RuntimeAssetsReplaceRequest&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<RuntimeAssetsListResponse> OpRuntimeAssetsList(Ctx&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<uint64_t> OpAudioVoiceStart(Ctx&, const AudioVoiceData&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<void> OpAudioVoiceUpdate(Ctx&, const AudioVoiceControl&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<void> OpAudioVoiceSeek(Ctx&, const AudioVoiceSeekRequest&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<void> OpAudioVoiceStop(Ctx&, const AudioVoiceStopRequest&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<AudioVoiceListResponse> OpAudioVoiceList(Ctx&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<AudioMixerGetResponse> OpAudioMixerGet(Ctx&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<void> OpAudioMixerSet(Ctx&, const AudioMixerSetRequest&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<void> OpScreenReplace(Ctx&, const ScreenReplacement&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<ScreenReplaceListResponse> OpScreenReplaceList(Ctx&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<void> OpScreenCloseCustom(Ctx&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<void> OpVirtualSectionSet(Ctx&, const VirtualSection&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<void> OpVirtualChunkRemove(Ctx&, const VirtualChunkRemoveRequest&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<void> OpLocalActorMove(Ctx&, const LocalActorTransform&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<void> OpLocalActorVariableSet(Ctx&, const LocalActorVariableSetRequest&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<void> OpLocalActorVariableRemove(Ctx&, const LocalActorVariableRemoveRequest&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<PostEffectData> OpPostEffectGet(Ctx&) { return std::unexpected(Status::Unavailable); }
-        virtual Result<bool> OpPostEffectAvailable(Ctx&) { return std::unexpected(Status::Unavailable); }
 
         void Bind(OpTable<Ctx>& table) {
             table.template Handle<Op::Log>([this](Ctx& c, const LogRequest& r) { return OpLog(c, r); });
@@ -464,32 +438,6 @@ namespace perlin::abi::host {
             table.template Handle<Op::ResourceLayerRead>([this](Ctx& c, const ResourceLayerReadRequest& r) { return OpResourceLayerRead(c, r); });
             table.template Handle<Op::ResourceLayerFiles>([this](Ctx& c, const ResourceLayerFilesRequest& r) { return OpResourceLayerFiles(c, r); });
             table.template Handle<Op::ClientExit>([this](Ctx& c) { return OpClientExit(c); });
-            table.template Handle<Op::ServicePublish>([this](Ctx& c, const PluginService& r) { return OpServicePublish(c, r); });
-            table.template Handle<Op::ServiceRemove>([this](Ctx& c, const ServiceRemoveRequest& r) { return OpServiceRemove(c, r); });
-            table.template Handle<Op::ServiceList>([this](Ctx& c, const ServiceListRequest& r) { return OpServiceList(c, r); });
-            table.template Handle<Op::PluginProfileGet>([this](Ctx& c) { return OpPluginProfileGet(c); });
-            table.template Handle<Op::PluginProfileReset>([this](Ctx& c) { return OpPluginProfileReset(c); });
-            table.template Handle<Op::PluginReloadSelf>([this](Ctx& c) { return OpPluginReloadSelf(c); });
-            table.template Handle<Op::PluginProfileEnable>([this](Ctx& c, const PluginProfileEnableRequest& r) { return OpPluginProfileEnable(c, r); });
-            table.template Handle<Op::RuntimeAssetsReplace>([this](Ctx& c, const RuntimeAssetsReplaceRequest& r) { return OpRuntimeAssetsReplace(c, r); });
-            table.template Handle<Op::RuntimeAssetsList>([this](Ctx& c) { return OpRuntimeAssetsList(c); });
-            table.template Handle<Op::AudioVoiceStart>([this](Ctx& c, const AudioVoiceData& r) { return OpAudioVoiceStart(c, r); });
-            table.template Handle<Op::AudioVoiceUpdate>([this](Ctx& c, const AudioVoiceControl& r) { return OpAudioVoiceUpdate(c, r); });
-            table.template Handle<Op::AudioVoiceSeek>([this](Ctx& c, const AudioVoiceSeekRequest& r) { return OpAudioVoiceSeek(c, r); });
-            table.template Handle<Op::AudioVoiceStop>([this](Ctx& c, const AudioVoiceStopRequest& r) { return OpAudioVoiceStop(c, r); });
-            table.template Handle<Op::AudioVoiceList>([this](Ctx& c) { return OpAudioVoiceList(c); });
-            table.template Handle<Op::AudioMixerGet>([this](Ctx& c) { return OpAudioMixerGet(c); });
-            table.template Handle<Op::AudioMixerSet>([this](Ctx& c, const AudioMixerSetRequest& r) { return OpAudioMixerSet(c, r); });
-            table.template Handle<Op::ScreenReplace>([this](Ctx& c, const ScreenReplacement& r) { return OpScreenReplace(c, r); });
-            table.template Handle<Op::ScreenReplaceList>([this](Ctx& c) { return OpScreenReplaceList(c); });
-            table.template Handle<Op::ScreenCloseCustom>([this](Ctx& c) { return OpScreenCloseCustom(c); });
-            table.template Handle<Op::VirtualSectionSet>([this](Ctx& c, const VirtualSection& r) { return OpVirtualSectionSet(c, r); });
-            table.template Handle<Op::VirtualChunkRemove>([this](Ctx& c, const VirtualChunkRemoveRequest& r) { return OpVirtualChunkRemove(c, r); });
-            table.template Handle<Op::LocalActorMove>([this](Ctx& c, const LocalActorTransform& r) { return OpLocalActorMove(c, r); });
-            table.template Handle<Op::LocalActorVariableSet>([this](Ctx& c, const LocalActorVariableSetRequest& r) { return OpLocalActorVariableSet(c, r); });
-            table.template Handle<Op::LocalActorVariableRemove>([this](Ctx& c, const LocalActorVariableRemoveRequest& r) { return OpLocalActorVariableRemove(c, r); });
-            table.template Handle<Op::PostEffectGet>([this](Ctx& c) { return OpPostEffectGet(c); });
-            table.template Handle<Op::PostEffectAvailable>([this](Ctx& c) { return OpPostEffectAvailable(c); });
         }
     };
 }

@@ -38,6 +38,18 @@ if(PERLIN_API_BUILD_HOST)
     endif()
 endif()
 
+# Exercise the typed host adapter on every compiler, including MSVC.
+# The older SDK/meta tests below have their own platform restrictions.
+if(PERLIN_API_BUILD_TESTS)
+    enable_testing()
+    add_executable(perlin_api_host_dispatch_test tests/host_dispatch_test.cpp)
+    target_link_libraries(perlin_api_host_dispatch_test PRIVATE perlin::api)
+    if(APPLE)
+        target_compile_definitions(perlin_api_host_dispatch_test PRIVATE _LIBCPP_DISABLE_AVAILABILITY)
+    endif()
+    add_test(NAME perlin_api_host_dispatch_test COMMAND perlin_api_host_dispatch_test)
+endif()
+
 if(PERLIN_API_BUILD_TESTS AND NOT MSVC)
     enable_testing()
     perlin_api_add_checks()

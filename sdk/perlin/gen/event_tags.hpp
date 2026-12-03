@@ -80,5 +80,4 @@ namespace perlin::event {
     using ChunkGenerated = EventTag<abi::Event::ChunkGenerated>;
     using ModChannel = EventTag<abi::Event::ModChannel>;
     using ContentAnnounced = EventTag<abi::Event::ContentAnnounced>;
-    using ScreenReplaceFrame = EventTag<abi::Event::ScreenReplaceFrame>;
 }

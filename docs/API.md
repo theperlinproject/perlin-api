@@ -1,4 +1,4 @@
-# Perlin mod API reference (schema v4)
+# Perlin mod API reference (schema v5)
 
 Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this file.
 
@@ -293,45 +293,19 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x8013 | LocalActorRemove | `perlin_local_actor_remove` | [LocalActorRemoveRequest](#localactorremoverequest) | - | client | Control | `@since(4)` `@category(actors)` |
 | 0x8014 | LocalActorList | `perlin_local_actor_list` | - | [LocalActorListResponse](#localactorlistresponse) | client | Control | `@since(4)` `@category(actors)` |
 | 0x8020 | ClientHeadless | `perlin_client_headless` | - | `bool` | client | - | `@since(4)` `@category(core)` |
-| 0x8100 | GfxLayerConfigure | `perlin_gfx_layer_configure` | [GfxLayerConfig](#gfxlayerconfig) | - | client | - | Change existing layer visibility, order, positive scale and translation without resending geometry; streaming opts into frame-ring meshes `@since(4)` `@category(gfx)` |
-| 0x8101 | GfxLayerGet | `perlin_gfx_layer_get` | [GfxLayerGetRequest](#gfxlayergetrequest) | [GfxLayerInfo](#gfxlayerinfo) | client | - | `@since(4)` `@category(gfx)` |
-| 0x8102 | GfxLayerList | `perlin_gfx_layer_list` | - | [GfxLayerListResponse](#gfxlayerlistresponse) | client | - | `@since(4)` `@category(gfx)` |
-| 0x8103 | GfxUsageGet | `perlin_gfx_usage_get` | - | [GfxUsage](#gfxusage) | client | - | `@since(4)` `@category(gfx)` |
-| 0x8104 | GfxLayerPatchVertices | `perlin_gfx_layer_patch_vertices` | [GfxLayerPatchVerticesRequest](#gfxlayerpatchverticesrequest) | - | client | - | `@since(4)` `@category(gfx)` `@hot` |
-| 0x8105 | GfxLayerPatchCommands | `perlin_gfx_layer_patch_commands` | [GfxLayerPatchCommandsRequest](#gfxlayerpatchcommandsrequest) | - | client | - | `@since(4)` `@category(gfx)` `@hot` |
-| 0x8110 | BatchRead | `perlin_batch_read` | [BatchReadRequest](#batchreadrequest) | [BatchReadResponse](#batchreadresponse) | client | - | At most 64 allowlisted read-only calls, 1 MiB request, 4 MiB response; each retains its own permission and status `@since(4)` `@category(core)` |
-| 0x8111 | BatchApply | `perlin_batch_apply` | [BatchApplyRequest](#batchapplyrequest) | [BatchApplyResponse](#batchapplyresponse) | client | - | At most 64 allowlisted void operations, 8 MiB request. Ordered, non-transactional, each retains its permission and status. No side effects if output buffer is too small `@since(4)` `@category(core)` |
-| 0x8112 | BatchSupported | `perlin_batch_supported` | - | [BatchSupportedResponse](#batchsupportedresponse) | client | - | `@since(4)` `@category(core)` |
-| 0x8120 | ResourceLayerList | `perlin_resource_layer_list` | - | [ResourceLayerSnapshot](#resourcelayersnapshot) | client | Files | Mounted local texture pack stack, in mount order; generation guards against stale layer indexes `@since(4)` `@category(resources)` |
-| 0x8121 | ResourceLayerRead | `perlin_resource_layer_read` | [ResourceLayerReadRequest](#resourcelayerreadrequest) | [ResourceLayerReadResponse](#resourcelayerreadresponse) | client | Files | Read up to 1 MiB from a mounted local texture pack, not arbitrary disk paths `@since(4)` `@category(resources)` |
-| 0x8122 | ResourceLayerFiles | `perlin_resource_layer_files` | [ResourceLayerFilesRequest](#resourcelayerfilesrequest) | [ResourceLayerFilesResponse](#resourcelayerfilesresponse) | client | Files | List direct children of a directory in a mounted local texture pack, up to 4096 results `@since(4)` `@category(resources)` |
-| 0x8130 | ClientExit | `perlin_client_exit` | - | - | client | Control | Request orderly process shutdown on the main thread, including headless sessions `@since(4)` `@category(core)` |
-| 0x8200 | ServicePublish | `perlin_service_publish` | [PluginService](#pluginservice) | - | client | - | Advertise a versioned local service; use directed ModSend on its channel. Registration is scoped to this loaded plugin instance `@since(4)` `@category(mods)` |
-| 0x8201 | ServiceRemove | `perlin_service_remove` | [ServiceRemoveRequest](#serviceremoverequest) | - | client | - | `@since(4)` `@category(mods)` |
-| 0x8202 | ServiceList | `perlin_service_list` | [ServiceListRequest](#servicelistrequest) | [ServiceListResponse](#servicelistresponse) | client | - | `@since(4)` `@category(mods)` |
-| 0x8203 | PluginProfileGet | `perlin_plugin_profile_get` | - | [PluginProfile](#pluginprofile) | client | - | This instance's completed event wall time and guest-to-host call counters, in nanoseconds `@since(4)` `@category(mods)` |
-| 0x8204 | PluginProfileReset | `perlin_plugin_profile_reset` | - | - | client | - | `@since(4)` `@category(mods)` |
-| 0x8205 | PluginReloadSelf | `perlin_plugin_reload_self` | - | - | client | Control | Queue own reload for the next manager scan; never unload inside a guest callback `@since(4)` `@category(mods)` |
-| 0x8206 | PluginProfileEnable | `perlin_plugin_profile_enable` | [PluginProfileEnableRequest](#pluginprofileenablerequest) | - | client | - | Enable opt-in profiling; disabled by default to minimize hot-path overhead `@since(4)` `@category(mods)` |
-| 0x8210 | RuntimeAssetsReplace | `perlin_runtime_assets_replace` | [RuntimeAssetsReplaceRequest](#runtimeassetsreplacerequest) | - | client | Files | Atomically replace the caller's highest-priority in-memory Bedrock asset layer; up to 8 MiB and 256 files. Empty removes the layer. Resource caches refresh on the main thread `@since(4)` `@category(resources)` |
-| 0x8211 | RuntimeAssetsList | `perlin_runtime_assets_list` | - | [RuntimeAssetsListResponse](#runtimeassetslistresponse) | client | Files | `@since(4)` `@category(resources)` |
-| 0x8220 | AudioVoiceStart | `perlin_audio_voice_start` | [AudioVoiceData](#audiovoicedata) | `u64` | client | - | Start owned, finite PCM16LE sample, up to 2 MiB. Supports looping, spatialization and category mixer routing `@since(4)` `@category(audio)` |
-| 0x8221 | AudioVoiceUpdate | `perlin_audio_voice_update` | [AudioVoiceControl](#audiovoicecontrol) | - | client | - | `@since(4)` `@category(audio)` |
-| 0x8222 | AudioVoiceSeek | `perlin_audio_voice_seek` | [AudioVoiceSeekRequest](#audiovoiceseekrequest) | - | client | - | `@since(4)` `@category(audio)` |
-| 0x8223 | AudioVoiceStop | `perlin_audio_voice_stop` | [AudioVoiceStopRequest](#audiovoicestoprequest) | - | client | - | `@since(4)` `@category(audio)` |
-| 0x8224 | AudioVoiceList | `perlin_audio_voice_list` | - | [AudioVoiceListResponse](#audiovoicelistresponse) | client | - | `@since(4)` `@category(audio)` |
-| 0x8225 | AudioMixerGet | `perlin_audio_mixer_get` | - | [AudioMixerGetResponse](#audiomixergetresponse) | client | - | Effective gains in AudioCategory order; includes plugin mixer multipliers `@since(4)` `@category(audio)` |
-| 0x8226 | AudioMixerSet | `perlin_audio_mixer_set` | [AudioMixerSetRequest](#audiomixersetrequest) | - | client | Control | Ten per-category gain multipliers from 0 to 1, multiplied with user settings and other plugins; empty clears own contribution `@since(4)` `@category(audio)` |
-| 0x8230 | ScreenReplace | `perlin_screen_replace` | [ScreenReplacement](#screenreplacement) | - | client | Control | Register replacement for an open native screen. Owner must cancel ScreenReplaceFrame each frame to suppress native update/render; Escape always falls back to native UI `@since(4)` `@category(ui)` |
-| 0x8231 | ScreenReplaceList | `perlin_screen_replace_list` | - | [ScreenReplaceListResponse](#screenreplacelistresponse) | client | - | `@since(4)` `@category(ui)` |
-| 0x8232 | ScreenCloseCustom | `perlin_screen_close_custom` | - | - | client | - | Close only your own custom screen `@since(4)` `@category(ui)` |
-| 0x8240 | VirtualSectionSet | `perlin_virtual_section_set` | [VirtualSection](#virtualsection) | - | client | Control | Populate a client-only offline chunk section. 4096 indices in YZX order, optional 4096 liquid indices and biome bytes; runtime IDs use the active local palette. Never modifies a remote server `@since(4)` `@category(world)` |
-| 0x8241 | VirtualChunkRemove | `perlin_virtual_chunk_remove` | [VirtualChunkRemoveRequest](#virtualchunkremoverequest) | - | client | Control | Remove a plugin-owned offline chunk only `@since(4)` `@category(world)` |
-| 0x8250 | LocalActorMove | `perlin_local_actor_move` | [LocalActorTransform](#localactortransform) | - | client | Control | `@since(4)` `@category(actors)` `@hot` |
-| 0x8251 | LocalActorVariableSet | `perlin_local_actor_variable_set` | [LocalActorVariableSetRequest](#localactorvariablesetrequest) | - | client | Control | `@since(4)` `@category(actors)` |
-| 0x8252 | LocalActorVariableRemove | `perlin_local_actor_variable_remove` | [LocalActorVariableRemoveRequest](#localactorvariableremoverequest) | - | client | Control | `@since(4)` `@category(actors)` |
-| 0x8260 | PostEffectGet | `perlin_post_effect_get` | - | [PostEffectData](#posteffectdata) | client | - | Read the calling plugin's active world post effect or disabled defaults `@since(4)` `@category(render)` |
-| 0x8261 | PostEffectAvailable | `perlin_post_effect_available` | - | `bool` | client | - | True if the active renderer and shader chain support the built-in effect `@since(4)` `@category(render)` |
+| 0x8100 | GfxLayerConfigure | `perlin_gfx_layer_configure` | [GfxLayerConfig](#gfxlayerconfig) | - | client | - | Change existing layer visibility, order, positive scale and translation without resending geometry; streaming opts into frame-ring meshes `@since(5)` `@category(gfx)` |
+| 0x8101 | GfxLayerGet | `perlin_gfx_layer_get` | [GfxLayerGetRequest](#gfxlayergetrequest) | [GfxLayerInfo](#gfxlayerinfo) | client | - | `@since(5)` `@category(gfx)` |
+| 0x8102 | GfxLayerList | `perlin_gfx_layer_list` | - | [GfxLayerListResponse](#gfxlayerlistresponse) | client | - | `@since(5)` `@category(gfx)` |
+| 0x8103 | GfxUsageGet | `perlin_gfx_usage_get` | - | [GfxUsage](#gfxusage) | client | - | `@since(5)` `@category(gfx)` |
+| 0x8104 | GfxLayerPatchVertices | `perlin_gfx_layer_patch_vertices` | [GfxLayerPatchVerticesRequest](#gfxlayerpatchverticesrequest) | - | client | - | `@since(5)` `@category(gfx)` `@hot` |
+| 0x8105 | GfxLayerPatchCommands | `perlin_gfx_layer_patch_commands` | [GfxLayerPatchCommandsRequest](#gfxlayerpatchcommandsrequest) | - | client | - | `@since(5)` `@category(gfx)` `@hot` |
+| 0x8110 | BatchRead | `perlin_batch_read` | [BatchReadRequest](#batchreadrequest) | [BatchReadResponse](#batchreadresponse) | client | - | At most 64 allowlisted read-only calls, 1 MiB request, 4 MiB response; each retains its own permission and status `@since(5)` `@category(core)` |
+| 0x8111 | BatchApply | `perlin_batch_apply` | [BatchApplyRequest](#batchapplyrequest) | [BatchApplyResponse](#batchapplyresponse) | client | - | At most 64 allowlisted void operations, 8 MiB request. Ordered, non-transactional, each retains its permission and status. No side effects if output buffer is too small `@since(5)` `@category(core)` |
+| 0x8112 | BatchSupported | `perlin_batch_supported` | - | [BatchSupportedResponse](#batchsupportedresponse) | client | - | `@since(5)` `@category(core)` |
+| 0x8120 | ResourceLayerList | `perlin_resource_layer_list` | - | [ResourceLayerSnapshot](#resourcelayersnapshot) | client | Files | Mounted local texture pack stack, in mount order; generation guards against stale layer indexes `@since(5)` `@category(resources)` |
+| 0x8121 | ResourceLayerRead | `perlin_resource_layer_read` | [ResourceLayerReadRequest](#resourcelayerreadrequest) | [ResourceLayerReadResponse](#resourcelayerreadresponse) | client | Files | Read up to 1 MiB from a mounted local texture pack, not arbitrary disk paths `@since(5)` `@category(resources)` |
+| 0x8122 | ResourceLayerFiles | `perlin_resource_layer_files` | [ResourceLayerFilesRequest](#resourcelayerfilesrequest) | [ResourceLayerFilesResponse](#resourcelayerfilesresponse) | client | Files | List direct children of a directory in a mounted local texture pack, up to 4096 results `@since(5)` `@category(resources)` |
+| 0x8130 | ClientExit | `perlin_client_exit` | - | - | client | Control | Request orderly process shutdown on the main thread, including headless sessions `@since(5)` `@category(core)` |
 
 ## Events
 
@@ -416,7 +390,6 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 77 | ChunkGenerated | [EventChunkGenerated](#eventchunkgenerated) | server | a new chunk is ready; blocks set now become part of it `@since(3)` `@category(world)` |
 | 78 | ModChannel | [EventModChannel](#eventmodchannel) | client, server | `@since(3)` `@category(mods)` |
 | 79 | ContentAnnounced | [EventContentAnnounced](#eventcontentannounced) | client | the server sent its content list; ContentList has it `@since(3)` `@category(content)` |
-| 80 | ScreenReplaceFrame | [EventScreenReplace](#eventscreenreplace) | client | `@since(4)` `@cancellable` `@hot` `@category(ui)` |
 
 ## Enums
 
@@ -755,12 +728,6 @@ Which set of built-in animations the client plays (enum over `i32`)
 (enum over `i32`)
 
 `Idle`=0, `Running`=1, `Succeeded`=2, `Failed`=3, `Cancelled`=4
-
-### ScreenRoute
-
-(enum over `u8`)
-
-`Title`=0, `Disconnect`=1, `Loading`=2, `Replay`=3, `Credits`=4, `Death`=5, `Form`=6, `Inventory`=7, `Pause`=8, `Bed`=9, `Chat`=10, `Asset`=11
 
 ## Aliases
 
@@ -4371,210 +4338,4 @@ A render-only entity in the current client session, not a server entity. Update 
 | Field | Type | Default | Notes |
 |---|---|---|---|
 | files | list&lt;`string`&gt; |  |  |
-
-### PluginService
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| name | `string` |  |  |
-| version | `u32` | 1 |  |
-| channel | `string` |  |  |
-| description | `string` |  |  |
-
-### PluginServiceEntry
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| plugin | `string` |  |  |
-| service | [PluginService](#pluginservice) |  |  |
-
-### PluginProfile
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| enabled | `bool` |  |  |
-| events | `u64` |  |  |
-| eventNanos | `u64` |  |  |
-| maxEventNanos | `u64` |  |  |
-| hostCalls | `u64` |  |  |
-| hostNanos | `u64` |  |  |
-| requestBytes | `u64` |  |  |
-| responseBytes | `u64` |  |  |
-
-### ServiceRemoveRequest
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| name | `string` |  |  |
-
-### ServiceListRequest
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| name | `string` |  |  |
-
-### ServiceListResponse
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| services | list&lt;[PluginServiceEntry](#pluginserviceentry)&gt; |  |  |
-
-### PluginProfileEnableRequest
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| enabled | `bool` |  |  |
-
-### RuntimeAsset
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| path | `string` |  |  |
-| data | `bytes` |  |  |
-
-### RuntimeAssetsReplaceRequest
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| assets | list&lt;[RuntimeAsset](#runtimeasset)&gt; |  |  |
-
-### RuntimeAssetsListResponse
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| paths | list&lt;`string`&gt; |  |  |
-
-### AudioVoiceData
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| name | `string` |  |  |
-| sampleRate | `u32` | 48000 |  |
-| channels | `u32` | 1 |  |
-| category | [AudioCategory](#audiocategory) | Voice |  |
-| pcm | `bytes` |  |  |
-| volume | `f32` | 1 |  |
-| pitch | `f32` | 1 |  |
-| loop | `bool` | false |  |
-| positional | `bool` | false |  |
-| x | `f64` | 0 |  |
-| y | `f64` | 0 |  |
-| z | `f64` | 0 |  |
-| range | `f32` | 16 |  |
-
-### AudioVoiceControl
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| id | `u64` |  |  |
-| volume | `f32` | 1 |  |
-| pitch | `f32` | 1 |  |
-| paused | `bool` | false |  |
-| positional | `bool` | false |  |
-| x | `f64` | 0 |  |
-| y | `f64` | 0 |  |
-| z | `f64` | 0 |  |
-| range | `f32` | 16 |  |
-
-### AudioVoiceSeekRequest
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| id | `u64` |  |  |
-| seconds | `f32` |  |  |
-
-### AudioVoiceStopRequest
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| id | `u64` |  |  |
-
-### AudioVoiceListResponse
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| ids | list&lt;`u64`&gt; |  |  |
-
-### AudioMixerGetResponse
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| gains | list&lt;`f32`&gt; |  |  |
-| activeVoices | `u32` |  |  |
-| deviceOpen | `bool` |  |  |
-
-### AudioMixerSetRequest
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| gains | list&lt;`f32`&gt; |  |  |
-
-### ScreenReplacement
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| route | [ScreenRoute](#screenroute) |  |  |
-| enabled | `bool` | true |  |
-
-### EventScreenReplace
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| route | [ScreenRoute](#screenroute) |  |  |
-| guiWidth | `i32` |  |  |
-| guiHeight | `i32` |  |  |
-| mouseX | `f32` |  |  |
-| mouseY | `f32` |  |  |
-
-### ScreenReplaceListResponse
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| routes | list&lt;[ScreenRoute](#screenroute)&gt; |  |  |
-
-### VirtualSection
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| chunkX | `i32` |  |  |
-| chunkZ | `i32` |  |  |
-| sectionY | `i32` |  |  |
-| palette | list&lt;`u32`&gt; |  |  |
-| indices | list&lt;`u16`&gt; |  |  |
-| liquids | list&lt;`u16`&gt; |  |  |
-| biomes | `bytes` |  |  |
-
-### VirtualChunkRemoveRequest
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| x | `i32` |  |  |
-| z | `i32` |  |  |
-
-### LocalActorTransform
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| id | `u64` |  |  |
-| x | `f64` |  |  |
-| y | `f64` |  |  |
-| z | `f64` |  |  |
-| yaw | `f32` |  |  |
-| pitch | `f32` |  |  |
-| headYaw | `f32` |  |  |
-
-### LocalActorVariableSetRequest
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| id | `u64` |  |  |
-| name | `string` |  |  |
-| value | `f32` |  |  |
-
-### LocalActorVariableRemoveRequest
-
-| Field | Type | Default | Notes |
-|---|---|---|---|
-| id | `u64` |  |  |
-| name | `string` |  |  |
 

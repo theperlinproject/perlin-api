@@ -301,8 +301,4 @@ template <class T> void wire_events(T& self, Context& ctx) {
         ctx.on<event::ContentAnnounced>([&self](const typename event::ContentAnnounced::Payload& p) { return self.onContentAnnounced(p); });
     else if constexpr (requires(T& t) { t.onContentAnnounced(); })
         ctx.on<event::ContentAnnounced>([&self]() { return self.onContentAnnounced(); });
-    if constexpr (requires(T& t, const typename event::ScreenReplaceFrame::Payload& p) { t.onScreenReplaceFrame(p); })
-        ctx.on<event::ScreenReplaceFrame>([&self](const typename event::ScreenReplaceFrame::Payload& p) { return self.onScreenReplaceFrame(p); });
-    else if constexpr (requires(T& t) { t.onScreenReplaceFrame(); })
-        ctx.on<event::ScreenReplaceFrame>([&self]() { return self.onScreenReplaceFrame(); });
 }

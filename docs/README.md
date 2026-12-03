@@ -20,6 +20,4 @@
 | [Contributing](contributing.md) | Repository layout, changing the API, tests |
 | [Reference](API.md) | Every operation, event, type and enum (generated) |
 
-[Revision 4: retained graphics, batch calls and mounted pack assets](RETAINED_GRAPHICS.md)
-
-See [Subsystem extensions](EXTENSIONS.md) for runtime resources, screens, audio, actors, virtual chunks, post effects, plugin services and profiling.
+[Revision 5: retained graphics, batch calls and mounted pack assets](REVISION5.md)

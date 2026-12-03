@@ -28,6 +28,4 @@ PERLIN_REGISTER(Hello)
 
 For revision 4 replay and local-actor examples, see [Client automation](docs/AUTOMATION.md).
 
-For revision 4, see [Retained graphics and expanded host access](docs/RETAINED_GRAPHICS.md).
-
-See [Subsystem extensions](docs/EXTENSIONS.md) for the consolidated revision 4 expansion.
+For revision 5, see [Retained graphics and expanded host access](docs/REVISION5.md).

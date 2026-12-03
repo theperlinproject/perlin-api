@@ -1,6 +1,6 @@
-# Revision 4: retained graphics and expanded host access
+# Revision 5: retained graphics and expanded host access
 
-This retained-graphics expansion adds 13 client operations on top of the initial replay and headless work. Existing operation numbers and wire formats remain compatible. Check `ApiInfo` and `Capabilities` before calling revision-4 operations on older clients. Replay, local actors and headless automation from revision 4 remain available; see [Client automation](AUTOMATION.md).
+Revision 5 adds 13 client operations, bringing the schema to 280 operations and 79 events across the client and server hosts. Existing operation numbers and wire formats remain compatible. Check `ApiInfo` and `Capabilities` before calling revision-5 operations on older clients. Replay, local actors and headless automation from revision 4 remain available; see [Client automation](AUTOMATION.md).
 
 ## Retained graphics
 

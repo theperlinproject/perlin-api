@@ -9,9 +9,9 @@
 #include "perlin/meta.hpp"
 
 namespace perlin::abi {
-    inline constexpr uint32_t kSchemaVersion = 4;
+    inline constexpr uint32_t kSchemaVersion = 5;
     inline constexpr uint32_t kApiVersion = 1;
-    inline constexpr uint32_t kApiRevision = 4;
+    inline constexpr uint32_t kApiRevision = 5;
     inline constexpr uint32_t kApiOldestRevision = 1;
     inline constexpr int32_t kNeedMoreBase = 16;
     inline constexpr uint32_t kEventCancel = 1;
@@ -637,21 +637,6 @@ namespace perlin::abi {
         Succeeded = 2,
         Failed = 3,
         Cancelled = 4,
-    };
-
-    enum class ScreenRoute : uint8_t {
-        Title = 0,
-        Disconnect = 1,
-        Loading = 2,
-        Replay = 3,
-        Credits = 4,
-        Death = 5,
-        Form = 6,
-        Inventory = 7,
-        Pause = 8,
-        Bed = 9,
-        Chat = 10,
-        Asset = 11,
     };
 
 }
@@ -3480,162 +3465,6 @@ namespace perlin::abi {
 
     struct ResourceLayerFilesResponse {
         std::vector<std::string> files;
-    };
-
-    struct PluginService {
-        std::string name;
-        uint32_t version = 1;
-        std::string channel;
-        std::string description;
-    };
-
-    struct PluginServiceEntry {
-        std::string plugin;
-        PluginService service;
-    };
-
-    struct PluginProfile {
-        bool enabled{};
-        uint64_t events{};
-        uint64_t eventNanos{};
-        uint64_t maxEventNanos{};
-        uint64_t hostCalls{};
-        uint64_t hostNanos{};
-        uint64_t requestBytes{};
-        uint64_t responseBytes{};
-    };
-
-    struct ServiceRemoveRequest {
-        std::string name;
-    };
-
-    struct ServiceListRequest {
-        std::string name;
-    };
-
-    struct ServiceListResponse {
-        std::vector<PluginServiceEntry> services;
-    };
-
-    struct PluginProfileEnableRequest {
-        bool enabled{};
-    };
-
-    struct RuntimeAsset {
-        std::string path;
-        std::vector<uint8_t> data;
-    };
-
-    struct RuntimeAssetsReplaceRequest {
-        std::vector<RuntimeAsset> assets;
-    };
-
-    struct RuntimeAssetsListResponse {
-        std::vector<std::string> paths;
-    };
-
-    struct AudioVoiceData {
-        std::string name;
-        uint32_t sampleRate = 48000;
-        uint32_t channels = 1;
-        AudioCategory category = AudioCategory::Voice;
-        std::vector<uint8_t> pcm;
-        float volume = 1.0f;
-        float pitch = 1.0f;
-        bool loop = false;
-        bool positional = false;
-        double x = 0;
-        double y = 0;
-        double z = 0;
-        float range = 16.0f;
-    };
-
-    struct AudioVoiceControl {
-        uint64_t id{};
-        float volume = 1.0f;
-        float pitch = 1.0f;
-        bool paused = false;
-        bool positional = false;
-        double x = 0;
-        double y = 0;
-        double z = 0;
-        float range = 16.0f;
-    };
-
-    struct AudioVoiceSeekRequest {
-        uint64_t id{};
-        float seconds{};
-    };
-
-    struct AudioVoiceStopRequest {
-        uint64_t id{};
-    };
-
-    struct AudioVoiceListResponse {
-        std::vector<uint64_t> ids;
-    };
-
-    struct AudioMixerGetResponse {
-        std::vector<float> gains;
-        uint32_t activeVoices{};
-        bool deviceOpen{};
-    };
-
-    struct AudioMixerSetRequest {
-        std::vector<float> gains;
-    };
-
-    struct ScreenReplacement {
-        ScreenRoute route{};
-        bool enabled = true;
-    };
-
-    struct EventScreenReplace {
-        ScreenRoute route{};
-        int32_t guiWidth{};
-        int32_t guiHeight{};
-        float mouseX{};
-        float mouseY{};
-    };
-
-    struct ScreenReplaceListResponse {
-        std::vector<ScreenRoute> routes;
-    };
-
-    struct VirtualSection {
-        int32_t chunkX{};
-        int32_t chunkZ{};
-        int32_t sectionY{};
-        std::vector<uint32_t> palette;
-        std::vector<uint16_t> indices;
-        std::vector<uint16_t> liquids;
-        std::vector<uint8_t> biomes;
-    };
-
-    struct VirtualChunkRemoveRequest {
-        int32_t x{};
-        int32_t z{};
-    };
-
-    struct LocalActorTransform {
-        uint64_t id{};
-        double x{};
-        double y{};
-        double z{};
-        float yaw{};
-        float pitch{};
-        float headYaw{};
-    };
-
-    struct LocalActorVariableSetRequest {
-        uint64_t id{};
-        std::string name;
-        float value{};
-    };
-
-    struct LocalActorVariableRemoveRequest {
-        uint64_t id{};
-        std::string name;
     };
 
 }

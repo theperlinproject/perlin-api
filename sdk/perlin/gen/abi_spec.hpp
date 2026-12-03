@@ -287,32 +287,6 @@ namespace perlin::abi {
         ResourceLayerRead = 0x8121,
         ResourceLayerFiles = 0x8122,
         ClientExit = 0x8130,
-        ServicePublish = 0x8200,
-        ServiceRemove = 0x8201,
-        ServiceList = 0x8202,
-        PluginProfileGet = 0x8203,
-        PluginProfileReset = 0x8204,
-        PluginReloadSelf = 0x8205,
-        PluginProfileEnable = 0x8206,
-        RuntimeAssetsReplace = 0x8210,
-        RuntimeAssetsList = 0x8211,
-        AudioVoiceStart = 0x8220,
-        AudioVoiceUpdate = 0x8221,
-        AudioVoiceSeek = 0x8222,
-        AudioVoiceStop = 0x8223,
-        AudioVoiceList = 0x8224,
-        AudioMixerGet = 0x8225,
-        AudioMixerSet = 0x8226,
-        ScreenReplace = 0x8230,
-        ScreenReplaceList = 0x8231,
-        ScreenCloseCustom = 0x8232,
-        VirtualSectionSet = 0x8240,
-        VirtualChunkRemove = 0x8241,
-        LocalActorMove = 0x8250,
-        LocalActorVariableSet = 0x8251,
-        LocalActorVariableRemove = 0x8252,
-        PostEffectGet = 0x8260,
-        PostEffectAvailable = 0x8261,
     };
 
     enum class Event : uint32_t {
@@ -395,14 +369,13 @@ namespace perlin::abi {
         ChunkGenerated = 77,
         ModChannel = 78,
         ContentAnnounced = 79,
-        ScreenReplaceFrame = 80,
     };
 
     enum class Hosts : uint8_t { Client = 1, Server = 2, Both = 3 };
     struct Raw {};
     using Nothing = EventNothing;
 
-    inline constexpr uint32_t kEventCount = 81;
+    inline constexpr uint32_t kEventCount = 80;
     inline constexpr uint32_t kSubscriptionWords = (kEventCount + 31) / 32;
 
     template <Op O> struct OpSpec;
@@ -3081,7 +3054,7 @@ namespace perlin::abi {
         using Response = Nothing;
         static constexpr uint32_t kPermission = 0u;
         static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
+        static constexpr uint32_t kSince = 5;
         static constexpr bool kHot = false;
         static constexpr std::string_view kName = "GfxLayerConfigure";
         static constexpr std::string_view kCategory = "gfx";
@@ -3091,7 +3064,7 @@ namespace perlin::abi {
         using Response = GfxLayerInfo;
         static constexpr uint32_t kPermission = 0u;
         static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
+        static constexpr uint32_t kSince = 5;
         static constexpr bool kHot = false;
         static constexpr std::string_view kName = "GfxLayerGet";
         static constexpr std::string_view kCategory = "gfx";
@@ -3101,7 +3074,7 @@ namespace perlin::abi {
         using Response = GfxLayerListResponse;
         static constexpr uint32_t kPermission = 0u;
         static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
+        static constexpr uint32_t kSince = 5;
         static constexpr bool kHot = false;
         static constexpr std::string_view kName = "GfxLayerList";
         static constexpr std::string_view kCategory = "gfx";
@@ -3111,7 +3084,7 @@ namespace perlin::abi {
         using Response = GfxUsage;
         static constexpr uint32_t kPermission = 0u;
         static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
+        static constexpr uint32_t kSince = 5;
         static constexpr bool kHot = false;
         static constexpr std::string_view kName = "GfxUsageGet";
         static constexpr std::string_view kCategory = "gfx";
@@ -3121,7 +3094,7 @@ namespace perlin::abi {
         using Response = Nothing;
         static constexpr uint32_t kPermission = 0u;
         static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
+        static constexpr uint32_t kSince = 5;
         static constexpr bool kHot = true;
         static constexpr std::string_view kName = "GfxLayerPatchVertices";
         static constexpr std::string_view kCategory = "gfx";
@@ -3131,7 +3104,7 @@ namespace perlin::abi {
         using Response = Nothing;
         static constexpr uint32_t kPermission = 0u;
         static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
+        static constexpr uint32_t kSince = 5;
         static constexpr bool kHot = true;
         static constexpr std::string_view kName = "GfxLayerPatchCommands";
         static constexpr std::string_view kCategory = "gfx";
@@ -3141,7 +3114,7 @@ namespace perlin::abi {
         using Response = BatchReadResponse;
         static constexpr uint32_t kPermission = 0u;
         static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
+        static constexpr uint32_t kSince = 5;
         static constexpr bool kHot = false;
         static constexpr std::string_view kName = "BatchRead";
         static constexpr std::string_view kCategory = "core";
@@ -3151,7 +3124,7 @@ namespace perlin::abi {
         using Response = BatchApplyResponse;
         static constexpr uint32_t kPermission = 0u;
         static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
+        static constexpr uint32_t kSince = 5;
         static constexpr bool kHot = false;
         static constexpr std::string_view kName = "BatchApply";
         static constexpr std::string_view kCategory = "core";
@@ -3161,7 +3134,7 @@ namespace perlin::abi {
         using Response = BatchSupportedResponse;
         static constexpr uint32_t kPermission = 0u;
         static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
+        static constexpr uint32_t kSince = 5;
         static constexpr bool kHot = false;
         static constexpr std::string_view kName = "BatchSupported";
         static constexpr std::string_view kCategory = "core";
@@ -3171,7 +3144,7 @@ namespace perlin::abi {
         using Response = ResourceLayerSnapshot;
         static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Files);
         static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
+        static constexpr uint32_t kSince = 5;
         static constexpr bool kHot = false;
         static constexpr std::string_view kName = "ResourceLayerList";
         static constexpr std::string_view kCategory = "resources";
@@ -3181,7 +3154,7 @@ namespace perlin::abi {
         using Response = ResourceLayerReadResponse;
         static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Files);
         static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
+        static constexpr uint32_t kSince = 5;
         static constexpr bool kHot = false;
         static constexpr std::string_view kName = "ResourceLayerRead";
         static constexpr std::string_view kCategory = "resources";
@@ -3191,7 +3164,7 @@ namespace perlin::abi {
         using Response = ResourceLayerFilesResponse;
         static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Files);
         static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
+        static constexpr uint32_t kSince = 5;
         static constexpr bool kHot = false;
         static constexpr std::string_view kName = "ResourceLayerFiles";
         static constexpr std::string_view kCategory = "resources";
@@ -3201,270 +3174,10 @@ namespace perlin::abi {
         using Response = Nothing;
         static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
         static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
+        static constexpr uint32_t kSince = 5;
         static constexpr bool kHot = false;
         static constexpr std::string_view kName = "ClientExit";
         static constexpr std::string_view kCategory = "core";
-    };
-    template <> struct OpSpec<Op::ServicePublish> {
-        using Request = PluginService;
-        using Response = Nothing;
-        static constexpr uint32_t kPermission = 0u;
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "ServicePublish";
-        static constexpr std::string_view kCategory = "mods";
-    };
-    template <> struct OpSpec<Op::ServiceRemove> {
-        using Request = ServiceRemoveRequest;
-        using Response = Nothing;
-        static constexpr uint32_t kPermission = 0u;
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "ServiceRemove";
-        static constexpr std::string_view kCategory = "mods";
-    };
-    template <> struct OpSpec<Op::ServiceList> {
-        using Request = ServiceListRequest;
-        using Response = ServiceListResponse;
-        static constexpr uint32_t kPermission = 0u;
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "ServiceList";
-        static constexpr std::string_view kCategory = "mods";
-    };
-    template <> struct OpSpec<Op::PluginProfileGet> {
-        using Request = Nothing;
-        using Response = PluginProfile;
-        static constexpr uint32_t kPermission = 0u;
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "PluginProfileGet";
-        static constexpr std::string_view kCategory = "mods";
-    };
-    template <> struct OpSpec<Op::PluginProfileReset> {
-        using Request = Nothing;
-        using Response = Nothing;
-        static constexpr uint32_t kPermission = 0u;
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "PluginProfileReset";
-        static constexpr std::string_view kCategory = "mods";
-    };
-    template <> struct OpSpec<Op::PluginReloadSelf> {
-        using Request = Nothing;
-        using Response = Nothing;
-        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "PluginReloadSelf";
-        static constexpr std::string_view kCategory = "mods";
-    };
-    template <> struct OpSpec<Op::PluginProfileEnable> {
-        using Request = PluginProfileEnableRequest;
-        using Response = Nothing;
-        static constexpr uint32_t kPermission = 0u;
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "PluginProfileEnable";
-        static constexpr std::string_view kCategory = "mods";
-    };
-    template <> struct OpSpec<Op::RuntimeAssetsReplace> {
-        using Request = RuntimeAssetsReplaceRequest;
-        using Response = Nothing;
-        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Files);
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "RuntimeAssetsReplace";
-        static constexpr std::string_view kCategory = "resources";
-    };
-    template <> struct OpSpec<Op::RuntimeAssetsList> {
-        using Request = Nothing;
-        using Response = RuntimeAssetsListResponse;
-        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Files);
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "RuntimeAssetsList";
-        static constexpr std::string_view kCategory = "resources";
-    };
-    template <> struct OpSpec<Op::AudioVoiceStart> {
-        using Request = AudioVoiceData;
-        using Response = uint64_t;
-        static constexpr uint32_t kPermission = 0u;
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "AudioVoiceStart";
-        static constexpr std::string_view kCategory = "audio";
-    };
-    template <> struct OpSpec<Op::AudioVoiceUpdate> {
-        using Request = AudioVoiceControl;
-        using Response = Nothing;
-        static constexpr uint32_t kPermission = 0u;
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "AudioVoiceUpdate";
-        static constexpr std::string_view kCategory = "audio";
-    };
-    template <> struct OpSpec<Op::AudioVoiceSeek> {
-        using Request = AudioVoiceSeekRequest;
-        using Response = Nothing;
-        static constexpr uint32_t kPermission = 0u;
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "AudioVoiceSeek";
-        static constexpr std::string_view kCategory = "audio";
-    };
-    template <> struct OpSpec<Op::AudioVoiceStop> {
-        using Request = AudioVoiceStopRequest;
-        using Response = Nothing;
-        static constexpr uint32_t kPermission = 0u;
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "AudioVoiceStop";
-        static constexpr std::string_view kCategory = "audio";
-    };
-    template <> struct OpSpec<Op::AudioVoiceList> {
-        using Request = Nothing;
-        using Response = AudioVoiceListResponse;
-        static constexpr uint32_t kPermission = 0u;
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "AudioVoiceList";
-        static constexpr std::string_view kCategory = "audio";
-    };
-    template <> struct OpSpec<Op::AudioMixerGet> {
-        using Request = Nothing;
-        using Response = AudioMixerGetResponse;
-        static constexpr uint32_t kPermission = 0u;
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "AudioMixerGet";
-        static constexpr std::string_view kCategory = "audio";
-    };
-    template <> struct OpSpec<Op::AudioMixerSet> {
-        using Request = AudioMixerSetRequest;
-        using Response = Nothing;
-        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "AudioMixerSet";
-        static constexpr std::string_view kCategory = "audio";
-    };
-    template <> struct OpSpec<Op::ScreenReplace> {
-        using Request = ScreenReplacement;
-        using Response = Nothing;
-        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "ScreenReplace";
-        static constexpr std::string_view kCategory = "ui";
-    };
-    template <> struct OpSpec<Op::ScreenReplaceList> {
-        using Request = Nothing;
-        using Response = ScreenReplaceListResponse;
-        static constexpr uint32_t kPermission = 0u;
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "ScreenReplaceList";
-        static constexpr std::string_view kCategory = "ui";
-    };
-    template <> struct OpSpec<Op::ScreenCloseCustom> {
-        using Request = Nothing;
-        using Response = Nothing;
-        static constexpr uint32_t kPermission = 0u;
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "ScreenCloseCustom";
-        static constexpr std::string_view kCategory = "ui";
-    };
-    template <> struct OpSpec<Op::VirtualSectionSet> {
-        using Request = VirtualSection;
-        using Response = Nothing;
-        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "VirtualSectionSet";
-        static constexpr std::string_view kCategory = "world";
-    };
-    template <> struct OpSpec<Op::VirtualChunkRemove> {
-        using Request = VirtualChunkRemoveRequest;
-        using Response = Nothing;
-        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "VirtualChunkRemove";
-        static constexpr std::string_view kCategory = "world";
-    };
-    template <> struct OpSpec<Op::LocalActorMove> {
-        using Request = LocalActorTransform;
-        using Response = Nothing;
-        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = true;
-        static constexpr std::string_view kName = "LocalActorMove";
-        static constexpr std::string_view kCategory = "actors";
-    };
-    template <> struct OpSpec<Op::LocalActorVariableSet> {
-        using Request = LocalActorVariableSetRequest;
-        using Response = Nothing;
-        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "LocalActorVariableSet";
-        static constexpr std::string_view kCategory = "actors";
-    };
-    template <> struct OpSpec<Op::LocalActorVariableRemove> {
-        using Request = LocalActorVariableRemoveRequest;
-        using Response = Nothing;
-        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "LocalActorVariableRemove";
-        static constexpr std::string_view kCategory = "actors";
-    };
-    template <> struct OpSpec<Op::PostEffectGet> {
-        using Request = Nothing;
-        using Response = PostEffectData;
-        static constexpr uint32_t kPermission = 0u;
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "PostEffectGet";
-        static constexpr std::string_view kCategory = "render";
-    };
-    template <> struct OpSpec<Op::PostEffectAvailable> {
-        using Request = Nothing;
-        using Response = bool;
-        static constexpr uint32_t kPermission = 0u;
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr uint32_t kSince = 4;
-        static constexpr bool kHot = false;
-        static constexpr std::string_view kName = "PostEffectAvailable";
-        static constexpr std::string_view kCategory = "render";
     };
 
     template <Event E> struct EventSpec;
@@ -4179,15 +3892,6 @@ namespace perlin::abi {
         static constexpr uint32_t kSince = 3;
         static constexpr std::string_view kName = "ContentAnnounced";
     };
-    template <> struct EventSpec<Event::ScreenReplaceFrame> {
-        using Payload = EventScreenReplace;
-        static constexpr Hosts kHosts = Hosts::Client;
-        static constexpr bool kMethod = true;
-        static constexpr bool kCancellable = true;
-        static constexpr bool kHot = true;
-        static constexpr uint32_t kSince = 4;
-        static constexpr std::string_view kName = "ScreenReplaceFrame";
-    };
 
     template <Event E> using payload_t = typename EventSpec<E>::Payload;
 
@@ -4473,32 +4177,6 @@ namespace perlin::abi {
         case Op::ResourceLayerRead: return OpSpec<Op::ResourceLayerRead>::kPermission;
         case Op::ResourceLayerFiles: return OpSpec<Op::ResourceLayerFiles>::kPermission;
         case Op::ClientExit: return OpSpec<Op::ClientExit>::kPermission;
-        case Op::ServicePublish: return OpSpec<Op::ServicePublish>::kPermission;
-        case Op::ServiceRemove: return OpSpec<Op::ServiceRemove>::kPermission;
-        case Op::ServiceList: return OpSpec<Op::ServiceList>::kPermission;
-        case Op::PluginProfileGet: return OpSpec<Op::PluginProfileGet>::kPermission;
-        case Op::PluginProfileReset: return OpSpec<Op::PluginProfileReset>::kPermission;
-        case Op::PluginReloadSelf: return OpSpec<Op::PluginReloadSelf>::kPermission;
-        case Op::PluginProfileEnable: return OpSpec<Op::PluginProfileEnable>::kPermission;
-        case Op::RuntimeAssetsReplace: return OpSpec<Op::RuntimeAssetsReplace>::kPermission;
-        case Op::RuntimeAssetsList: return OpSpec<Op::RuntimeAssetsList>::kPermission;
-        case Op::AudioVoiceStart: return OpSpec<Op::AudioVoiceStart>::kPermission;
-        case Op::AudioVoiceUpdate: return OpSpec<Op::AudioVoiceUpdate>::kPermission;
-        case Op::AudioVoiceSeek: return OpSpec<Op::AudioVoiceSeek>::kPermission;
-        case Op::AudioVoiceStop: return OpSpec<Op::AudioVoiceStop>::kPermission;
-        case Op::AudioVoiceList: return OpSpec<Op::AudioVoiceList>::kPermission;
-        case Op::AudioMixerGet: return OpSpec<Op::AudioMixerGet>::kPermission;
-        case Op::AudioMixerSet: return OpSpec<Op::AudioMixerSet>::kPermission;
-        case Op::ScreenReplace: return OpSpec<Op::ScreenReplace>::kPermission;
-        case Op::ScreenReplaceList: return OpSpec<Op::ScreenReplaceList>::kPermission;
-        case Op::ScreenCloseCustom: return OpSpec<Op::ScreenCloseCustom>::kPermission;
-        case Op::VirtualSectionSet: return OpSpec<Op::VirtualSectionSet>::kPermission;
-        case Op::VirtualChunkRemove: return OpSpec<Op::VirtualChunkRemove>::kPermission;
-        case Op::LocalActorMove: return OpSpec<Op::LocalActorMove>::kPermission;
-        case Op::LocalActorVariableSet: return OpSpec<Op::LocalActorVariableSet>::kPermission;
-        case Op::LocalActorVariableRemove: return OpSpec<Op::LocalActorVariableRemove>::kPermission;
-        case Op::PostEffectGet: return OpSpec<Op::PostEffectGet>::kPermission;
-        case Op::PostEffectAvailable: return OpSpec<Op::PostEffectAvailable>::kPermission;
         }
         return 0;
     }
@@ -4785,32 +4463,6 @@ namespace perlin::abi {
         case Op::ResourceLayerRead: return Hosts::Client;
         case Op::ResourceLayerFiles: return Hosts::Client;
         case Op::ClientExit: return Hosts::Client;
-        case Op::ServicePublish: return Hosts::Client;
-        case Op::ServiceRemove: return Hosts::Client;
-        case Op::ServiceList: return Hosts::Client;
-        case Op::PluginProfileGet: return Hosts::Client;
-        case Op::PluginProfileReset: return Hosts::Client;
-        case Op::PluginReloadSelf: return Hosts::Client;
-        case Op::PluginProfileEnable: return Hosts::Client;
-        case Op::RuntimeAssetsReplace: return Hosts::Client;
-        case Op::RuntimeAssetsList: return Hosts::Client;
-        case Op::AudioVoiceStart: return Hosts::Client;
-        case Op::AudioVoiceUpdate: return Hosts::Client;
-        case Op::AudioVoiceSeek: return Hosts::Client;
-        case Op::AudioVoiceStop: return Hosts::Client;
-        case Op::AudioVoiceList: return Hosts::Client;
-        case Op::AudioMixerGet: return Hosts::Client;
-        case Op::AudioMixerSet: return Hosts::Client;
-        case Op::ScreenReplace: return Hosts::Client;
-        case Op::ScreenReplaceList: return Hosts::Client;
-        case Op::ScreenCloseCustom: return Hosts::Client;
-        case Op::VirtualSectionSet: return Hosts::Client;
-        case Op::VirtualChunkRemove: return Hosts::Client;
-        case Op::LocalActorMove: return Hosts::Client;
-        case Op::LocalActorVariableSet: return Hosts::Client;
-        case Op::LocalActorVariableRemove: return Hosts::Client;
-        case Op::PostEffectGet: return Hosts::Client;
-        case Op::PostEffectAvailable: return Hosts::Client;
         }
         return Hosts::Both;
     }
@@ -4896,7 +4548,6 @@ namespace perlin::abi {
         case Event::ChunkGenerated: return Hosts::Server;
         case Event::ModChannel: return Hosts::Both;
         case Event::ContentAnnounced: return Hosts::Client;
-        case Event::ScreenReplaceFrame: return Hosts::Client;
         }
         return Hosts::Both;
     }
@@ -5183,32 +4834,6 @@ namespace perlin::abi {
         case Op::ResourceLayerRead: return "ResourceLayerRead";
         case Op::ResourceLayerFiles: return "ResourceLayerFiles";
         case Op::ClientExit: return "ClientExit";
-        case Op::ServicePublish: return "ServicePublish";
-        case Op::ServiceRemove: return "ServiceRemove";
-        case Op::ServiceList: return "ServiceList";
-        case Op::PluginProfileGet: return "PluginProfileGet";
-        case Op::PluginProfileReset: return "PluginProfileReset";
-        case Op::PluginReloadSelf: return "PluginReloadSelf";
-        case Op::PluginProfileEnable: return "PluginProfileEnable";
-        case Op::RuntimeAssetsReplace: return "RuntimeAssetsReplace";
-        case Op::RuntimeAssetsList: return "RuntimeAssetsList";
-        case Op::AudioVoiceStart: return "AudioVoiceStart";
-        case Op::AudioVoiceUpdate: return "AudioVoiceUpdate";
-        case Op::AudioVoiceSeek: return "AudioVoiceSeek";
-        case Op::AudioVoiceStop: return "AudioVoiceStop";
-        case Op::AudioVoiceList: return "AudioVoiceList";
-        case Op::AudioMixerGet: return "AudioMixerGet";
-        case Op::AudioMixerSet: return "AudioMixerSet";
-        case Op::ScreenReplace: return "ScreenReplace";
-        case Op::ScreenReplaceList: return "ScreenReplaceList";
-        case Op::ScreenCloseCustom: return "ScreenCloseCustom";
-        case Op::VirtualSectionSet: return "VirtualSectionSet";
-        case Op::VirtualChunkRemove: return "VirtualChunkRemove";
-        case Op::LocalActorMove: return "LocalActorMove";
-        case Op::LocalActorVariableSet: return "LocalActorVariableSet";
-        case Op::LocalActorVariableRemove: return "LocalActorVariableRemove";
-        case Op::PostEffectGet: return "PostEffectGet";
-        case Op::PostEffectAvailable: return "PostEffectAvailable";
         }
         return "?";
     }
@@ -5294,7 +4919,6 @@ namespace perlin::abi {
         case Event::ChunkGenerated: return "ChunkGenerated";
         case Event::ModChannel: return "ModChannel";
         case Event::ContentAnnounced: return "ContentAnnounced";
-        case Event::ScreenReplaceFrame: return "ScreenReplaceFrame";
         }
         return "?";
     }
@@ -5380,7 +5004,6 @@ namespace perlin::abi {
         case Event::ChunkGenerated: return "chunk_generated";
         case Event::ModChannel: return "mod_channel";
         case Event::ContentAnnounced: return "content_announced";
-        case Event::ScreenReplaceFrame: return "screen_replace_frame";
         }
         return {};
     }
@@ -5667,32 +5290,6 @@ namespace perlin::abi {
         case Op::ResourceLayerRead: return "resource_layer_read";
         case Op::ResourceLayerFiles: return "resource_layer_files";
         case Op::ClientExit: return "client_exit";
-        case Op::ServicePublish: return "service_publish";
-        case Op::ServiceRemove: return "service_remove";
-        case Op::ServiceList: return "service_list";
-        case Op::PluginProfileGet: return "plugin_profile_get";
-        case Op::PluginProfileReset: return "plugin_profile_reset";
-        case Op::PluginReloadSelf: return "plugin_reload_self";
-        case Op::PluginProfileEnable: return "plugin_profile_enable";
-        case Op::RuntimeAssetsReplace: return "runtime_assets_replace";
-        case Op::RuntimeAssetsList: return "runtime_assets_list";
-        case Op::AudioVoiceStart: return "audio_voice_start";
-        case Op::AudioVoiceUpdate: return "audio_voice_update";
-        case Op::AudioVoiceSeek: return "audio_voice_seek";
-        case Op::AudioVoiceStop: return "audio_voice_stop";
-        case Op::AudioVoiceList: return "audio_voice_list";
-        case Op::AudioMixerGet: return "audio_mixer_get";
-        case Op::AudioMixerSet: return "audio_mixer_set";
-        case Op::ScreenReplace: return "screen_replace";
-        case Op::ScreenReplaceList: return "screen_replace_list";
-        case Op::ScreenCloseCustom: return "screen_close_custom";
-        case Op::VirtualSectionSet: return "virtual_section_set";
-        case Op::VirtualChunkRemove: return "virtual_chunk_remove";
-        case Op::LocalActorMove: return "local_actor_move";
-        case Op::LocalActorVariableSet: return "local_actor_variable_set";
-        case Op::LocalActorVariableRemove: return "local_actor_variable_remove";
-        case Op::PostEffectGet: return "post_effect_get";
-        case Op::PostEffectAvailable: return "post_effect_available";
         }
         return {};
     }
@@ -5778,12 +5375,11 @@ namespace perlin::abi {
         case Event::ChunkGenerated: return false;
         case Event::ModChannel: return false;
         case Event::ContentAnnounced: return false;
-        case Event::ScreenReplaceFrame: return true;
         }
         return false;
     }
 
-    inline constexpr std::array<Op, 306> kAllOps = {
+    inline constexpr std::array<Op, 280> kAllOps = {
         Op::Log,
         Op::Meta,
         Op::Clock,
@@ -6064,34 +5660,8 @@ namespace perlin::abi {
         Op::ResourceLayerRead,
         Op::ResourceLayerFiles,
         Op::ClientExit,
-        Op::ServicePublish,
-        Op::ServiceRemove,
-        Op::ServiceList,
-        Op::PluginProfileGet,
-        Op::PluginProfileReset,
-        Op::PluginReloadSelf,
-        Op::PluginProfileEnable,
-        Op::RuntimeAssetsReplace,
-        Op::RuntimeAssetsList,
-        Op::AudioVoiceStart,
-        Op::AudioVoiceUpdate,
-        Op::AudioVoiceSeek,
-        Op::AudioVoiceStop,
-        Op::AudioVoiceList,
-        Op::AudioMixerGet,
-        Op::AudioMixerSet,
-        Op::ScreenReplace,
-        Op::ScreenReplaceList,
-        Op::ScreenCloseCustom,
-        Op::VirtualSectionSet,
-        Op::VirtualChunkRemove,
-        Op::LocalActorMove,
-        Op::LocalActorVariableSet,
-        Op::LocalActorVariableRemove,
-        Op::PostEffectGet,
-        Op::PostEffectAvailable,
     };
-    inline constexpr std::array<Event, 80> kAllEvents = {
+    inline constexpr std::array<Event, 79> kAllEvents = {
         Event::Load,
         Event::Unload,
         Event::Tick,
@@ -6171,6 +5741,5 @@ namespace perlin::abi {
         Event::ChunkGenerated,
         Event::ModChannel,
         Event::ContentAnnounced,
-        Event::ScreenReplaceFrame,
     };
 }

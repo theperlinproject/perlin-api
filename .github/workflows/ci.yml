@@ -19,6 +19,17 @@ jobs:
       - name: test
         run: ctest --test-dir build --output-on-failure
 
+  msvc-host-dispatch:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure SDK tests
+        run: cmake -S . -B build -DPERLIN_API_BUILD_TESTS=ON
+      - name: Compile the typed host adapter with MSVC
+        run: cmake --build build --config Release --target perlin_api_host_dispatch_test
+      - name: Check host success, failure and permission semantics
+        run: ctest --test-dir build -C Release -R "^perlin_api_host_dispatch_test$" --output-on-failure
+
   host:
     runs-on: ubuntu-24.04
     steps:
