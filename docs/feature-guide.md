@@ -7,7 +7,7 @@ What the API gives you for the kind of features a full client has. Each row name
 | Feature | Use |
 | --- | --- |
 | FPS, frame time | `game::screen()` (`fps`, `frameMs`) |
-| CPS counter | count `Event::MouseButton` in `onMouseButton` |
+| CPS counter | count `down` edges of `Event::MouseButton` in `onMouseButton` (no cursor grab needed on updated hosts) |
 | Keystrokes | `game::input_down(Control::...)`, or `Event::KeyRaw` for any key |
 | Coordinates, speed, direction, health, hunger, air | `game::player()` (position, velocity, yaw, pitch, `hunger`, `air`) |
 | Armor and held item display | `game::inventory()` (armor, hotbar, offhand: `Item` has name, count, damage, enchantments) |
