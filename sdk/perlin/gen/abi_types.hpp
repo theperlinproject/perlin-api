@@ -9,9 +9,9 @@
 #include "perlin/meta.hpp"
 
 namespace perlin::abi {
-    inline constexpr uint32_t kSchemaVersion = 12;
+    inline constexpr uint32_t kSchemaVersion = 13;
     inline constexpr uint32_t kApiVersion = 1;
-    inline constexpr uint32_t kApiRevision = 12;
+    inline constexpr uint32_t kApiRevision = 13;
     inline constexpr uint32_t kApiOldestRevision = 1;
     inline constexpr int32_t kNeedMoreBase = 16;
     inline constexpr uint32_t kEventCancel = 1;
@@ -2346,6 +2346,15 @@ namespace perlin::abi {
         float airDrag = 3.0f;
         float wobble = 0.35f;
         float yOffset = 0.0f;
+        int32_t ticks = 2;
+    };
+
+    struct HurtColorData {
+        bool enabled = false;
+        uint32_t color = 0x4DFF0000;
+        bool skin = true;
+        bool armor = true;
+        uint32_t armorColor = 0;
         int32_t ticks = 2;
     };
 
