@@ -190,7 +190,7 @@ Revision 28 has 697 operations and 119 events: 594 operations and 91 events on t
 | Operation | Since | Permission | What it does |
 |---|---|---|---|
 | `FontGlyphsGet` | 26 | - | Glyphs and line height of a font |
-| `FontLoad` | 26 | - | Font file of the plugin for GameTextRun |
+| `FontLoad` | 26 | - | TrueType font of the plugin's folder for GameTextRun; fonts with PostScript outlines (.otf) are refused |
 | `FrameCapture` | 26 | Gpu | Copy a coming frame; the FrameCaptured event brings it. Zero size keeps the framebuffer size |
 | `GameTextDraw` | 26 | - | Text with formatting codes in the font of the game, in GUI pixels. An empty list clears it |
 | `GameTextMeasure` | 26 | - | Size of texts in the font of the game |
@@ -608,7 +608,7 @@ Revision 28 has 697 operations and 119 events: 594 operations and 91 events on t
 | `ClientWaypointRemove` | 23 | Control | Remove an in-world HUD waypoint marker |
 | `ClientWaypointSet` | 23 | Control | Create or update an in-world HUD waypoint marker |
 | `ClipboardRead` | 1 | Clipboard | Read the clipboard |
-| `CopyToClipboard` | 1 | - | Put text on the clipboard |
+| `CopyToClipboard` | 1 | - | Put text on the clipboard, while the game has the focus |
 | `CustomScreenButtonsReplace` | 8 | Control | Atomically replace own Custom-screen native buttons; existing ScreenButton events. Empty clears; other screens unaffected |
 | `CustomScreenGet` | 8 | - | Whether a custom screen is open and who owns it |
 | `DebugLines` | 1 | - | Add lines to the F3 overlay |

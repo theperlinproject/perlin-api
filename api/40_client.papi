@@ -105,7 +105,7 @@ op OpenScreen = 0x0D00 @hosts(client) @category(ui) (screen: Screen) @doc("Open 
 op OpenModSettings = 0x0D01 @hosts(client) @category(ui) (mod: string) @doc("Open the settings page of a mod");
 op TakeScreenshot = 0x0D02 @hosts(client) @category(ui) @doc("Save a screenshot");
 op CyclePerspective = 0x0D03 @hosts(client) @category(camera) @doc("Go to the next perspective");
-op CopyToClipboard = 0x0D04 @hosts(client) @category(ui) (text: string) @doc("Put text on the clipboard");
+op CopyToClipboard = 0x0D04 @hosts(client) @category(ui) (text: string) @doc("Put text on the clipboard, while the game has the focus");
 op OpenUrl = 0x0D05 @hosts(client) @permission(Network) @category(ui) (url: string) @doc("Open a web page in the browser");
 op ToggleHud = 0x0D06 @hosts(client) @category(ui) @doc("Show or hide the HUD");
 

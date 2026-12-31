@@ -67,7 +67,7 @@ The API exposes everything the game knows and can do. Only the dangerous operati
 | `files` | `fs::copy`, `fs::move` and (with `network`) `net::download` between the mod's own folder and the game's screenshot, resource-pack and shader-pack folders; never overwrites a game file |
 | `packets` | sending raw protocol packets (any id), dropping incoming or outgoing packets by id, injecting packets as if the server had sent them |
 | `native` | `gfx::native_handles()`: the window and graphics-device handles |
-| `sockets` | `live::open_tcp` and `live::open_websocket`: raw TCP, TLS and WebSocket connections |
+| `sockets` | `live::open_tcp` and `live::open_websocket`: raw TCP, TLS and WebSocket connections to addresses on the internet |
 | `microphone` | `live::mic_start`: recording from the microphone |
 | `clipboard` | `live::clipboard()`: reading the system clipboard |
 | `window` | `live::window` and `live::window_title`: fullscreen and the window title |
@@ -81,7 +81,7 @@ An operation without its permission returns `Error::denied()` instead of running
 ## Sandbox
 
 * Plugins have no file, socket or process access of their own; of WASI only stdout/stderr (to the log), clocks and random numbers work. Everything goes through the host calls in `perlin/*.hpp`.
-* Storage paths are relative to the plugin's own folder; `..`, absolute paths and backslashes are rejected.
+* Storage paths are relative to the plugin's own folder; `..`, absolute paths, backslashes and colons are rejected.
 * Sockets (`sockets` permission) are TCP, TLS and WebSocket only, at most 8 per plugin, 4 MiB per message and 16 MiB queued; TLS and `wss` verify the server certificate against the system store.
 * HTTP is HTTPS only, never follows redirects, blocks loopback, private and link-local addresses, caps responses at 4 MiB and allows six requests at a time.
 * The account file (`auth.json`) and its tokens are never reachable. `game::options_json()` lists only a fixed set of settings, and `playerName`, `server`, `texturePack` and `shaderPack` are read-only.

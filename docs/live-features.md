@@ -40,7 +40,7 @@ struct Relay : perlin::Plugin {
 | `socket_send(id, bytes, binary)`, `socket_send_text(id, text)` | Sent in order. A single message is at most 4 MiB, at most 16 MiB can be queued |
 | `socket_close(id, code, reason)` | WebSocket close code 1000, 1001, 1008, 1011 or 3000 to 4999 |
 
-A failed connect or handshake arrives as `SocketClose` with `error` set and no `SocketOpen`. Ping frames are answered by the host. At most 8 sockets are open per plugin. `tls` and `wss` verify the certificate and the host name; a certificate that does not verify closes the socket with an error. Plugins on a server (`perlin-server`) use the same calls.
+A failed connect or handshake arrives as `SocketClose` with `error` set and no `SocketOpen`. Ping frames are answered by the host. At most 8 sockets are open per plugin. In the game, sockets reach only public addresses: this computer and the local network are blocked, as they are for HTTP. A dedicated server may connect anywhere. `tls` and `wss` verify the certificate and the host name; a certificate that does not verify closes the socket with an error. Plugins on a server (`perlin-server`) use the same calls.
 
 ## Audio streams
 

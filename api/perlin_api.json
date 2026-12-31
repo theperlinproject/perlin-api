@@ -49810,7 +49810,7 @@
     {
      "name": "doc",
      "args": [
-      "Put text on the clipboard"
+      "Put text on the clipboard, while the game has the focus"
      ]
     }
    ]
@@ -69404,7 +69404,7 @@
     {
      "name": "doc",
      "args": [
-      "Font file of the plugin for GameTextRun"
+      "TrueType font of the plugin's folder for GameTextRun; fonts with PostScript outlines (.otf) are refused"
      ]
     }
    ]

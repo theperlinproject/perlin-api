@@ -128,7 +128,7 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x0D01 | OpenModSettings | `perlin_open_mod_settings` | [OpenModSettingsRequest](#openmodsettingsrequest) | - | client | - | Open the settings page of a mod `@category(ui)` |
 | 0x0D02 | TakeScreenshot | `perlin_take_screenshot` | - | - | client | - | Save a screenshot `@category(ui)` |
 | 0x0D03 | CyclePerspective | `perlin_cycle_perspective` | - | - | client | - | Go to the next perspective `@category(camera)` |
-| 0x0D04 | CopyToClipboard | `perlin_copy_to_clipboard` | [CopyToClipboardRequest](#copytoclipboardrequest) | - | client | - | Put text on the clipboard `@category(ui)` |
+| 0x0D04 | CopyToClipboard | `perlin_copy_to_clipboard` | [CopyToClipboardRequest](#copytoclipboardrequest) | - | client | - | Put text on the clipboard, while the game has the focus `@category(ui)` |
 | 0x0D05 | OpenUrl | `perlin_open_url` | [OpenUrlRequest](#openurlrequest) | - | client | Network | Open a web page in the browser `@category(ui)` |
 | 0x0D06 | ToggleHud | `perlin_toggle_hud` | - | - | client | - | Show or hide the HUD `@category(ui)` |
 | 0x0D10 | ClipboardRead | `perlin_clipboard_read` | - | `rest_text` | client | Clipboard | Read the clipboard `@category(ui)` |
@@ -631,7 +631,7 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x9B93 | LayerBlurSet | `perlin_layer_blur_set` | [LayerBlurSetRequest](#layerblursetrequest) | - | client | - | Blur what lies below the layer inside these rectangles, before the layer is drawn. Regions are framebuffer pixels, also for a ui layer `@since(26)` `@category(gfx)` `@hot` |
 | 0x9B94 | GameTextDraw | `perlin_game_text_draw` | [GameTextDrawRequest](#gametextdrawrequest) | - | client | - | Text with formatting codes in the font of the game, in GUI pixels. An empty list clears it `@since(26)` `@category(gfx)` `@hot` |
 | 0x9B95 | GameTextMeasure | `perlin_game_text_measure` | [GameTextMeasureRequest](#gametextmeasurerequest) | [GameTextMeasureResponse](#gametextmeasureresponse) | client | - | Size of texts in the font of the game `@since(26)` `@category(gfx)` |
-| 0x9B96 | FontLoad | `perlin_font_load` | [FontLoadRequest](#fontloadrequest) | - | client | - | Font file of the plugin for GameTextRun `@since(26)` `@category(gfx)` |
+| 0x9B96 | FontLoad | `perlin_font_load` | [FontLoadRequest](#fontloadrequest) | - | client | - | TrueType font of the plugin's folder for GameTextRun; fonts with PostScript outlines (.otf) are refused `@since(26)` `@category(gfx)` |
 | 0x9B97 | FontGlyphsGet | `perlin_font_glyphs_get` | [FontGlyphsGetRequest](#fontglyphsgetrequest) | [FontGlyphsGetResponse](#fontglyphsgetresponse) | client | - | Glyphs and line height of a font `@since(26)` `@category(gfx)` |
 | 0x9B98 | PackTextureUse | `perlin_pack_texture_use` | [PackTextureUseRequest](#packtextureuserequest) | [PackTextureUseResponse](#packtextureuseresponse) | client | - | Texture of the active packs as a gfx texture. It follows pack changes `@since(26)` `@category(gfx)` |
 | 0x9B99 | ItemIconsDraw | `perlin_item_icons_draw` | [ItemIconsDrawRequest](#itemiconsdrawrequest) | - | client | - | Items as the game draws them, 3D blocks and glint included, in GUI pixels. An empty list clears them `@since(26)` `@category(gfx)` `@hot` |
