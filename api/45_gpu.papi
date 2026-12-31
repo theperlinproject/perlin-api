@@ -166,20 +166,20 @@ struct GpuSubmitRequest {
 struct EventGpuReadback { tag: u32 = 0; id: u32 = 0; ok: bool = false; data: bytes; }
 struct EventGpuReset { generation: u32 = 0; }
 
-op GpuInfo = 0x1500 @hosts(client) @category(gpu) -> GpuInfoData;
-op GpuPackLoad = 0x1501 @hosts(client) @permission(Gpu) @category(gpu) (data: bytes @doc("a conduit shader pack")) -> GpuPackInfo;
-op GpuBufferCreate = 0x1510 @hosts(client) @permission(Gpu) @category(gpu) GpuBufferRequest -> u32;
-op GpuBufferWrite = 0x1511 @hosts(client) @permission(Gpu) @category(gpu) @hot GpuBufferWriteRequest;
+op GpuInfo = 0x1500 @hosts(client) @category(gpu) -> GpuInfoData @doc("Graphics API, adapter, formats and limits");
+op GpuPackLoad = 0x1501 @hosts(client) @permission(Gpu) @category(gpu) (data: bytes @doc("a conduit shader pack")) -> GpuPackInfo @doc("Load a pack of compiled shaders");
+op GpuBufferCreate = 0x1510 @hosts(client) @permission(Gpu) @category(gpu) GpuBufferRequest -> u32 @doc("Create a buffer");
+op GpuBufferWrite = 0x1511 @hosts(client) @permission(Gpu) @category(gpu) @hot GpuBufferWriteRequest @doc("Write to a buffer");
 op GpuBufferRead = 0x1512 @hosts(client) @permission(Gpu) @category(gpu) GpuBufferReadRequest @doc("the contents arrive as a GpuReadback event");
-op GpuTextureCreate = 0x1520 @hosts(client) @permission(Gpu) @category(gpu) GpuTextureRequest -> u32;
-op GpuTextureWrite = 0x1521 @hosts(client) @permission(Gpu) @category(gpu) @hot GpuTextureWriteRequest;
-op GpuSamplerCreate = 0x1530 @hosts(client) @permission(Gpu) @category(gpu) GpuSamplerRequest -> u32;
-op GpuPipelineCreate = 0x1540 @hosts(client) @permission(Gpu) @category(gpu) GpuPipelineRequest -> u32;
-op GpuComputePipelineCreate = 0x1541 @hosts(client) @permission(Gpu) @category(gpu) GpuComputePipelineRequest -> u32;
-op GpuDestroy = 0x1550 @hosts(client) @permission(Gpu) @category(gpu) (kind: GpuResource, id: u32);
-op GpuSubmit = 0x1560 @hosts(client) @permission(Gpu) @category(gpu) @hot GpuSubmitRequest;
-op GpuLayerClear = 0x1561 @hosts(client) @permission(Gpu) @category(gpu) (layer: string);
+op GpuTextureCreate = 0x1520 @hosts(client) @permission(Gpu) @category(gpu) GpuTextureRequest -> u32 @doc("Create a texture or a target that follows the window size");
+op GpuTextureWrite = 0x1521 @hosts(client) @permission(Gpu) @category(gpu) @hot GpuTextureWriteRequest @doc("Write a rectangle of a texture");
+op GpuSamplerCreate = 0x1530 @hosts(client) @permission(Gpu) @category(gpu) GpuSamplerRequest -> u32 @doc("Create a sampler");
+op GpuPipelineCreate = 0x1540 @hosts(client) @permission(Gpu) @category(gpu) GpuPipelineRequest -> u32 @doc("Create a graphics pipeline");
+op GpuComputePipelineCreate = 0x1541 @hosts(client) @permission(Gpu) @category(gpu) GpuComputePipelineRequest -> u32 @doc("Create a compute pipeline");
+op GpuDestroy = 0x1550 @hosts(client) @permission(Gpu) @category(gpu) (kind: GpuResource, id: u32) @doc("Free a resource");
+op GpuSubmit = 0x1560 @hosts(client) @permission(Gpu) @category(gpu) @hot GpuSubmitRequest @doc("Replace a layer with a stream of commands");
+op GpuLayerClear = 0x1561 @hosts(client) @permission(Gpu) @category(gpu) (layer: string) @doc("Remove a layer");
 op GpuErrors = 0x1570 @hosts(client) @permission(Gpu) @category(gpu) -> (messages: list<string>) @doc("problems the renderer found in this plugin's resources and streams, oldest first; reading clears them");
 
-event GpuReadback = 75 @hosts(client) @category(gpu) EventGpuReadback;
+event GpuReadback = 75 @hosts(client) @category(gpu) EventGpuReadback @doc("Bytes of a GpuBufferRead");
 event GpuReset = 76 @hosts(client) @category(gpu) EventGpuReset @doc("the renderer was recreated; every pack, buffer, texture, sampler and pipeline id is void");

@@ -1,14 +1,14 @@
 struct ClientMapInfo @since(21) { id: i64; width: i32; height: i32; revision: u64; locked: bool; }
 struct ClientEventRecord @since(21) { sequence: u64; eventId: u32; bytes: u32; timeUs: u64; }
-op ClientAlternatesGet = 0x9800 @since(21) @hosts(client) @permission(Control) @category(input) (action: string) -> (bindings: list<string>);
-op ClientAlternatesSet = 0x9801 @since(21) @hosts(client) @permission(Control) @category(input) (action: string, bindings: list<string>);
-op ClientMapList = 0x9802 @since(21) @hosts(client) @category(world) -> (maps: list<ClientMapInfo>);
-op ClientMapRegion = 0x9803 @since(21) @hosts(client) @category(world) (id: i64, x: i32, y: i32, width: i32, height: i32) -> (revision: u64, pixels: list<u32>);
-op ActorWatchSet = 0x9804 @since(21) @hosts(client) @permission(Control) @category(actors) (actor: u64, names: list<string>);
-op ActorWatchGet = 0x9805 @since(21) @hosts(client) @permission(Control) @category(actors) -> (actor: u64, sequence: u64, variables: list<MolangNumeric>);
-op MixerMonitorRead = 0x9806 @since(21) @hosts(client) @permission(Control) @category(audio) (frames: u32) -> (rate: i32, sequence: u64, stereo: list<f32>);
-op ClientEventTrace = 0x9807 @since(21) @hosts(client) @permission(Control) @category(core) (after: u64, limit: u32) -> (entries: list<ClientEventRecord>);
-op FormFocus = 0x9808 @since(21) @hosts(client) @permission(Control) @category(ui) (token: u64, field: i32);
-op FormFieldText = 0x9809 @since(21) @hosts(client) @permission(Control) @category(ui) (token: u64, field: u32) -> (text: string);
-op BookDraftReplace = 0x980A @since(21) @hosts(client) @permission(Control) @category(ui) (token: u64, pages: list<string>);
-op ClientPackExport = 0x980B @since(21) @hosts(client) @permission(Files) @category(resources) (name: string) -> (data: bytes);
+op ClientAlternatesGet = 0x9800 @since(21) @hosts(client) @permission(Control) @category(input) (action: string) -> (bindings: list<string>) @doc("Extra bindings of an action");
+op ClientAlternatesSet = 0x9801 @since(21) @hosts(client) @permission(Control) @category(input) (action: string, bindings: list<string>) @doc("Replace the extra bindings of an action");
+op ClientMapList = 0x9802 @since(21) @hosts(client) @category(world) -> (maps: list<ClientMapInfo>) @doc("Maps the client holds");
+op ClientMapRegion = 0x9803 @since(21) @hosts(client) @category(world) (id: i64, x: i32, y: i32, width: i32, height: i32) -> (revision: u64, pixels: list<u32>) @doc("Pixels of a rectangle of a map");
+op ActorWatchSet = 0x9804 @since(21) @hosts(client) @permission(Control) @category(actors) (actor: u64, names: list<string>) @doc("Choose an actor and the animation variables to watch");
+op ActorWatchGet = 0x9805 @since(21) @hosts(client) @permission(Control) @category(actors) -> (actor: u64, sequence: u64, variables: list<MolangNumeric>) @doc("Latest values of the watched variables");
+op MixerMonitorRead = 0x9806 @since(21) @hosts(client) @permission(Control) @category(audio) (frames: u32) -> (rate: i32, sequence: u64, stereo: list<f32>) @doc("Recent mixed stereo output");
+op ClientEventTrace = 0x9807 @since(21) @hosts(client) @permission(Control) @category(core) (after: u64, limit: u32) -> (entries: list<ClientEventRecord>) @doc("Recent events the plugin received");
+op FormFocus = 0x9808 @since(21) @hosts(client) @permission(Control) @category(ui) (token: u64, field: i32) @doc("Focus a field of the open form");
+op FormFieldText = 0x9809 @since(21) @hosts(client) @permission(Control) @category(ui) (token: u64, field: u32) -> (text: string) @doc("Text of a form field");
+op BookDraftReplace = 0x980A @since(21) @hosts(client) @permission(Control) @category(ui) (token: u64, pages: list<string>) @doc("Replace the pages of the book draft");
+op ClientPackExport = 0x980B @since(21) @hosts(client) @permission(Files) @category(resources) (name: string) -> (data: bytes) @doc("Export the plugin's in-memory pack as a zip file");

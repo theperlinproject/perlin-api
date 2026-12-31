@@ -113,4 +113,4 @@ op ClientWaypointSet = 0x9A0E @since(23) @hosts(client) @permission(Control) @ca
 op ClientWaypointRemove = 0x9A0F @since(23) @hosts(client) @permission(Control) @category(ui) @doc("Remove an in-world HUD waypoint marker") (id: string);
 op ClientWaypointClear = 0x9A10 @since(23) @hosts(client) @permission(Control) @category(ui) @doc("Clear all plugin-owned HUD waypoint markers");
 
-event ProjectileHit = 120 @since(23) @hosts(server) @category(world) EventProjectileHit;
+event ProjectileHit = 120 @since(23) @hosts(server) @category(world) EventProjectileHit @doc("A custom projectile hit a block or an entity");

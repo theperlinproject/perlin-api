@@ -25,6 +25,7 @@ Declarations are `api`, `tag`, `const`, `enum`, `flags`, `alias`, `struct`, `op`
 | `sdk/perlin/gen/coverage.hpp`, `sdk/perlin/abi_table.h` | Op and event lists per host, and an X-macro table for C. |
 | `api/perlin_api.json` | The whole schema as JSON, for C#, Rust, Java, Zig, Python and JavaScript generators. |
 | `docs/API.md` | The reference: every op, event, enum and struct with its tags. |
+| `docs/OPERATIONS.md`, `docs/REVISIONS.md` | The operations by area, and what each revision added. |
 
 `generate.py --check` runs in ctest (`perlin_api_codegen_check`), and `tools/check_api.py` fails when the schema has an op or event a host never serves. `abi::host::RequestMatchesSchema` / `ResponseMatchesSchema` check any message against the schema; set `PERLIN_MOD_WIRE_CHECK=1` to make the client log every call that does not match.
 

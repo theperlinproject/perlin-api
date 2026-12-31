@@ -59,16 +59,4 @@ The reserved hello/API channel exchanges advertised revision numbers with a capa
 
 The client repository includes a static mod catalog validator and exact-version dependency resolver (`tools/resolve_mod_catalog.py`). The resolver detects conflicts, cycles and missing/API-incompatible versions and produces ordered install/update/keep plans; it can verify asset size and SHA-256. Publishing uses a static catalog and release assets. This is tooling, not an in-game downloader, trusted publisher registry, automatic updater or social network. Do not treat a checksum from an untrusted catalog as authentication.
 
-## Still needed for full expansion
-
-- Extensible engine render graph and native material registration, not merely fixed stage hooks.
-- General async jobs, cancellation, resource ownership beyond the existing scoped systems; owned running replay exports and depth export.
-- Full native widgets and accessibility semantics for custom UI.
-- Complete world/chunk/block-entity snapshots, custom dimensions/biomes/generators, independent block/item IDs and scripted interactions/AI/animations.
-- Per-position and colored baked lights, complete arbitrary shader-pack support.
-- Integrated mod discovery/install/update experience with trusted catalog sources and dependency handling.
-- Optional presence/parties/synchronization providers, explicit privacy/consent, persistence and service implementation.
-
-## Verification
-
-ABI/codegen/compatibility, SDK typed dispatch, peer codec, GPU hub policy, owned jobs, catalog resolver and architecture checks are local regression coverage. New server tests cover region edits, recipe ownership and actor traits. Full target builds, live multiplayer, real GPU timings and renderer integration require the corresponding dependencies and CI/device tests.
+Later revisions added much of what this one left open. [What plugins cannot do](CLIENT-COVERAGE.md) lists the limits that remain.

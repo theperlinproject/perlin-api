@@ -53,7 +53,7 @@ private:
 PERLIN_REGISTER(Hello)
 ```
 
-Plugins are 64-bit WebAssembly (memory64) by default. Build one with Emscripten (<https://emscripten.org>, activate emsdk first):
+`build.sh` makes 64-bit WebAssembly (memory64) by default. Build one with Emscripten (<https://emscripten.org>, activate emsdk first):
 
 ```
 source /path/to/emsdk/emsdk_env.sh
@@ -64,6 +64,6 @@ source /path/to/emsdk/emsdk_env.sh
 
 32-bit plugins (wasi-sdk) and plain C are covered in [Building plugins](building.md).
 
-Perlin runs plugins on [WasmEdge](https://wasmedge.org) (desktop and Android) and on wasm3 in the browser and iOS builds; both take 32-bit and 64-bit modules, and the Mods screen's log line says which one loaded (`my_plugin: wasm64 on WasmEdge 0.18.0`).
+64-bit modules run on Windows, Linux, macOS and 64-bit Android. iOS, Xbox, BSD, the web, 32-bit Android and the dedicated server take 32-bit modules only, so pass `--wasm32` for a plugin that should run everywhere. [Speed and platforms](performance.md) has the details. The log says what was loaded: `my_plugin: wasm64 on Wasmtime 48.0.12, api revision 28`.
 
 Next: [Building](building.md) for toolchains and build options, [Plugins and the C++ API](cpp-api.md) for how a plugin is structured, [Manifest and permissions](manifest.md) for the JSON next to the `.wasm`.

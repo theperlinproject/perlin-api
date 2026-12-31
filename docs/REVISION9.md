@@ -18,7 +18,3 @@ Revision 9 adds 18 operations (363 total, 80 events). Existing operations and wi
 `ServerActorHeldItemSet/Get`: change and read the registered main-hand item of a simulated mob. Empty clears the item. Equipment is synchronized to clients; built-in combat mechanics remain unchanged.
 
 `ServerActorEffectsGet`, `ServerActorEffectSet`, `ServerActorEffectsClear`: inspect and control the native simulated regeneration, poison and wither status effects. Other effects are deliberately rejected until the server simulation supports them. Setters require World permission. These operations are not full custom AI, custom actor definitions, or arbitrary status-effect registration.
-
-## Verification and boundaries
-
-SDK tests exercise wire dispatch, backwards compatibility, timer phase, owner isolation, cancellation and stale results. Server host source was syntax-checked against generated protocol headers with a local miniz API adapter; full server/client and WebAssembly integration require the actual dependencies. Existing revision 8 limitations remain, including custom material registration, arbitrary render graph insertion, independent block/item registry definitions, and full native accessibility. The mod browser was intentionally not changed.

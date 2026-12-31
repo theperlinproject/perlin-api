@@ -134,4 +134,4 @@ op WorldDecalRemove = 0x9910 @since(22) @hosts(client) @permission(Gpu) @categor
 op PluginBusPublish = 0x9911 @since(22) @hosts(client, server) @category(core) @doc("Broadcast a namespaced message to subscribed plugins") (topic: string, payload: bytes) -> (delivered: u32);
 op PluginBusSubscribe = 0x9912 @since(22) @hosts(client, server) @category(core) @doc("Subscribe or unsubscribe from a namespaced mod-to-mod bus topic") (topic: string, enabled: bool);
 
-event PluginBusMessage = 119 @since(22) @hosts(client, server) @category(core) EventPluginBusMessage;
+event PluginBusMessage = 119 @since(22) @hosts(client, server) @category(core) EventPluginBusMessage @doc("A message on a topic the plugin subscribed to");

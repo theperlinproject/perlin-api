@@ -2,7 +2,7 @@
 
 ## Manifest
 
-`name.json` next to the `.wasm` is optional (it also holds the `settings`, see [Settings](settings.md)):
+The manifest is `manifest.json` in the folder of the mod, or `name.json` next to a loose `name.wasm`. It is optional and also holds the `settings`, see [Settings](settings.md):
 
 ```json
 {
@@ -17,7 +17,7 @@
 }
 ```
 
-`name.png` is the icon in the Mods screen.
+`pack_icon.png` or `icon.png` in the folder, or `name.png` next to a loose `.wasm`, is the icon in the Mods screen. `main` names the `.wasm` when there are several. `dependencies` lists mods that must load first, see [Revision 10](REVISION10.md#load-dependencies).
 
 ### Auto-update (`update_url` / `update`)
 
@@ -85,4 +85,4 @@ An operation without its permission returns `Error::denied()` instead of running
 * Sockets (`sockets` permission) are TCP, TLS and WebSocket only, at most 8 per plugin, 4 MiB per message and 16 MiB queued; TLS and `wss` verify the server certificate against the system store.
 * HTTP is HTTPS only, never follows redirects, blocks loopback, private and link-local addresses, caps responses at 4 MiB and allows six requests at a time.
 * The account file (`auth.json`) and its tokens are never reachable. `game::options_json()` lists only a fixed set of settings, and `playerName`, `server`, `texturePack` and `shaderPack` are read-only.
-* Each plugin runs on its own thread, one event at a time. An event that takes longer than 250 ms (4 s for loading) revokes the plugin: its host calls stop working, its commands, keys and HUD layers are removed, and the Mods screen shows it as unresponsive until you reload it. A plugin stuck in a loop is interrupted on the spot (WasmEdge); in the browser build the interpreter can't be interrupted, so it keeps one thread busy until the page closes.
+* A plugin handles one event at a time. An event that computes for more than 250 ms (less for some events) or has not finished after 2 seconds stops the plugin: its commands, keys and layers are removed, and the Mods screen shows it as unresponsive until you reload it. Time spent waiting for a busy processor does not count. Where plugins are interpreted, one that is stuck in a loop cannot be interrupted and keeps one thread busy until the game closes. See [Speed and platforms](performance.md#time-limits).

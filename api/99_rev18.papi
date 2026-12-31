@@ -11,30 +11,30 @@ struct InstalledPack @since(18) { name: string; active: bool; }
 struct ActorClip @since(18) { animation: string; controller: string; nextState: string; blendOut: f32; }
 struct AudioChannelInfo @since(18) { name: string; volume: f32; }
 struct LocalWorldInfo @since(18) { running: bool; starting: bool; message: string; progress: f32; pauseLease: bool; }
-op TouchLayoutGet = 0x9500 @since(18) @hosts(client) @category(input) -> (entries: list<TouchPlacement>);
+op TouchLayoutGet = 0x9500 @since(18) @hosts(client) @category(input) -> (entries: list<TouchPlacement>) @doc("Position and size of the touch controls");
 op TouchLayoutSet = 0x9501 @since(18) @hosts(client) @permission(Control) @category(input) (entries: list<TouchPlacement>) @doc("Replace layout atomically. Empty restores defaults");
 op InventoryReceipts = 0x9502 @since(18) @hosts(client) @category(inventory) (after: u64) -> (entries: list<InventoryReceipt>) @doc("Up to 128 recent wire acknowledgements in this session");
 op RecipeInspect = 0x9503 @since(18) @hosts(client) @category(inventory) (index: i32) -> RecipeDetail @doc("Native recipe index from ClientRecipes");
-op FormValues = 0x9504 @since(18) @hosts(client) @permission(Control) @category(ui) (token: u64) -> (entries: list<FormValue>);
-op FormEditField = 0x9505 @since(18) @hosts(client) @permission(Control) @category(ui) (token: u64, field: u32, text: string, number: f64, index: i32, enabled: bool);
-op FormSubmit = 0x9506 @since(18) @hosts(client) @permission(Control) @category(ui) (token: u64);
-op FormPress = 0x9507 @since(18) @hosts(client) @permission(Control) @category(ui) (token: u64, field: u32);
-op BookEditState = 0x9508 @since(18) @hosts(client) @permission(Control) @category(ui) -> (token: u64, page: u32, count: u32, limit: u32);
+op FormValues = 0x9504 @since(18) @hosts(client) @permission(Control) @category(ui) (token: u64) -> (entries: list<FormValue>) @doc("Current values of the open form");
+op FormEditField = 0x9505 @since(18) @hosts(client) @permission(Control) @category(ui) (token: u64, field: u32, text: string, number: f64, index: i32, enabled: bool) @doc("Change a field of the open form");
+op FormSubmit = 0x9506 @since(18) @hosts(client) @permission(Control) @category(ui) (token: u64) @doc("Send the open form");
+op FormPress = 0x9507 @since(18) @hosts(client) @permission(Control) @category(ui) (token: u64, field: u32) @doc("Press a button of the open form");
+op BookEditState = 0x9508 @since(18) @hosts(client) @permission(Control) @category(ui) -> (token: u64, page: u32, count: u32, limit: u32) @doc("Open book draft, its page and page limit");
 op BookPageSet = 0x9509 @since(18) @hosts(client) @permission(Control) @category(ui) (token: u64, page: u32, text: string) @doc("Set or append one page in the visible editor. Saving is separate");
-op BookSave = 0x950A @since(18) @hosts(client) @permission(Control) @category(ui) (token: u64);
-op BookStep = 0x950B @since(18) @hosts(client) @permission(Control) @category(ui) (token: u64, direction: i32);
+op BookSave = 0x950A @since(18) @hosts(client) @permission(Control) @category(ui) (token: u64) @doc("Save the book draft");
+op BookStep = 0x950B @since(18) @hosts(client) @permission(Control) @category(ui) (token: u64, direction: i32) @doc("Turn a page of the book draft");
 op FrameTraceRead = 0x950C @since(18) @hosts(client) @category(core) (after: u64, limit: u32) -> ClientTrace @doc("Last 256 completed frames with exclusive stage timings when available");
-op BenchmarkStart = 0x950D @since(18) @hosts(client) @permission(Control) @category(core) (scene: string, seconds: u32, warmup: u32, seed: u64, distance: u32, actors: u32);
-op BenchmarkGet = 0x950E @since(18) @hosts(client) @category(core) -> BenchmarkState;
-op LocalWorldStatus = 0x950F @since(18) @hosts(client) @category(world) -> LocalWorldInfo;
+op BenchmarkStart = 0x950D @since(18) @hosts(client) @permission(Control) @category(core) (scene: string, seconds: u32, warmup: u32, seed: u64, distance: u32, actors: u32) @doc("Start a benchmark scene");
+op BenchmarkGet = 0x950E @since(18) @hosts(client) @category(core) -> BenchmarkState @doc("Progress and frame rates of the benchmark");
+op LocalWorldStatus = 0x950F @since(18) @hosts(client) @category(world) -> LocalWorldInfo @doc("Whether a singleplayer world runs or starts");
 op LocalWorldPause = 0x9510 @since(18) @hosts(client) @permission(Control) @category(world) (ticks: u32) @doc("Lease a pause for up to 200 ticks. Zero releases the lease");
 op LocalWorldCommand = 0x9511 @since(18) @hosts(client) @permission(Control) @category(world) (command: string) @doc("Run through the connected local player with normal server permissions");
-op InstalledPacks = 0x9512 @since(18) @hosts(client) @permission(Files) @category(resources) -> (packs: list<InstalledPack>);
-op PackStackSet = 0x9513 @since(18) @hosts(client) @permission(Files, Control) @category(resources) (names: list<string>);
-op ActorClips = 0x9514 @since(18) @hosts(client) @category(actors) (actor: u64) -> (clips: list<ActorClip>);
-op ActorClipPlay = 0x9515 @since(18) @hosts(client) @permission(Control) @category(actors) (actor: u64, clip: ActorClip, stopExpression: string);
-op AudioDeviceGet = 0x9516 @since(18) @hosts(client) @category(audio) -> (open: bool, sampleRate: i32, active: u64, channels: list<AudioChannelInfo>);
-op AudioPlaying = 0x9517 @since(18) @hosts(client) @category(audio) (name: string) -> (playing: bool);
+op InstalledPacks = 0x9512 @since(18) @hosts(client) @permission(Files) @category(resources) -> (packs: list<InstalledPack>) @doc("Installed resource packs");
+op PackStackSet = 0x9513 @since(18) @hosts(client) @permission(Files, Control) @category(resources) (names: list<string>) @doc("Replace the ordered list of active packs");
+op ActorClips = 0x9514 @since(18) @hosts(client) @category(actors) (actor: u64) -> (clips: list<ActorClip>) @doc("Animations the server plays on an actor");
+op ActorClipPlay = 0x9515 @since(18) @hosts(client) @permission(Control) @category(actors) (actor: u64, clip: ActorClip, stopExpression: string) @doc("Play an animation on an actor, on this client");
+op AudioDeviceGet = 0x9516 @since(18) @hosts(client) @category(audio) -> (open: bool, sampleRate: i32, active: u64, channels: list<AudioChannelInfo>) @doc("State, sample rate and channels of the audio device");
+op AudioPlaying = 0x9517 @since(18) @hosts(client) @category(audio) (name: string) -> (playing: bool) @doc("Whether a sound plays");
 op AudioVoiceFade = 0x9518 @since(18) @hosts(client) @category(audio) (id: u64, seconds: f32, target: f32) @doc("Fade one voice owned by the calling plugin");
 op AudioVoicePause = 0x9519 @since(18) @hosts(client) @category(audio) (id: u64, paused: bool) @doc("Pause or resume one voice owned by the calling plugin");
 struct SceneWidget @since(18) { parent: i32; kind: i32; id: string; group: string; x: f32; y: f32; width: f32; height: f32; }

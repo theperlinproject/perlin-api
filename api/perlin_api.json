@@ -46446,6 +46446,12 @@
      "args": [
       "core"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Write a line to the log of the game or server"
+     ]
     }
    ]
   },
@@ -46469,6 +46475,12 @@
      "name": "category",
      "args": [
       "core"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Game version, platform, the plugin's name and permissions, and the current tick"
      ]
     }
    ]
@@ -46496,6 +46508,12 @@
      "args": [
       "core"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Wall clock in milliseconds since 1970"
+     ]
     }
    ]
   },
@@ -46522,6 +46540,12 @@
      "args": [
       "core"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Major version, revision and oldest revision of the host, and the revision the plugin was built with"
+     ]
     }
    ]
   },
@@ -46547,6 +46571,12 @@
      "name": "category",
      "args": [
       "core"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Ids of every operation this host serves"
      ]
     }
    ]
@@ -46576,6 +46606,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Position, velocity, look, flags, health, hunger, experience and dimension of the local player"
+     ]
     }
    ]
   },
@@ -46599,6 +46635,12 @@
      "name": "category",
      "args": [
       "player"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Active status effects of the local player"
      ]
     }
    ]
@@ -46624,6 +46666,12 @@
      "args": [
       "player"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Yaw and pitch of the local player"
+     ]
     }
    ]
   },
@@ -46647,6 +46695,12 @@
      "name": "category",
      "args": [
       "hud"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Sidebar title, order and rows"
      ]
     }
    ]
@@ -46672,6 +46726,12 @@
      "args": [
       "hud"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Visible boss bars"
+     ]
     }
    ]
   },
@@ -46695,6 +46755,12 @@
      "name": "category",
      "args": [
       "inventory"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Inventory slots, armor, offhand, cursor and the selected hotbar slot"
      ]
     }
    ]
@@ -46728,6 +46794,12 @@
      "args": [
       "inventory"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Select a hotbar slot"
+     ]
     }
    ]
   },
@@ -46759,6 +46831,12 @@
      "name": "category",
      "args": [
       "inventory"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Drop items of the held stack"
      ]
     }
    ]
@@ -46792,6 +46870,12 @@
      "args": [
       "inventory"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Swap two slots"
+     ]
     }
    ]
   },
@@ -46823,6 +46907,12 @@
      "name": "category",
      "args": [
       "inventory"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Click a slot, with the right button or shift if asked"
      ]
     }
    ]
@@ -46856,6 +46946,12 @@
      "args": [
       "inventory"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Open the inventory"
+     ]
     }
    ]
   },
@@ -46888,6 +46984,12 @@
      "args": [
       "inventory"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Close the open inventory or container"
+     ]
     }
    ]
   },
@@ -46911,6 +47013,12 @@
      "name": "category",
      "args": [
       "inventory"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Display name, maximum stack size and durability of an item"
      ]
     }
    ]
@@ -46936,6 +47044,12 @@
      "args": [
       "inventory"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Names of the items the connected server defines"
+     ]
     }
    ]
   },
@@ -46959,6 +47073,12 @@
      "name": "category",
      "args": [
       "hud"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Draw a text, a tint and a bar over a hotbar slot"
      ]
     }
    ]
@@ -46984,6 +47104,12 @@
      "args": [
       "hud"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Remove a slot overlay"
+     ]
     }
    ]
   },
@@ -47007,6 +47133,12 @@
      "name": "category",
      "args": [
       "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Dimension, difficulty, game mode, time, weather and game rules"
      ]
     }
    ]
@@ -47036,6 +47168,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Name, states, biome and liquid of the block at a position"
+     ]
     }
    ]
   },
@@ -47059,6 +47197,12 @@
      "name": "category",
      "args": [
       "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Blocks of a box as a palette and cells"
      ]
     }
    ]
@@ -47084,6 +47228,12 @@
      "args": [
       "world"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "First block on a ray"
+     ]
     }
    ]
   },
@@ -47107,6 +47257,12 @@
      "name": "category",
      "args": [
       "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Block or entity under the crosshair"
      ]
     }
    ]
@@ -47132,6 +47288,12 @@
      "args": [
       "world"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Nearest blocks of a name around a position"
+     ]
     }
    ]
   },
@@ -47155,6 +47317,12 @@
      "name": "category",
      "args": [
       "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Whether a chunk is in memory"
      ]
     }
    ]
@@ -47180,6 +47348,12 @@
      "args": [
       "world"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Every block name"
+     ]
     }
    ]
   },
@@ -47203,6 +47377,12 @@
      "name": "category",
      "args": [
       "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Hardness, tool, harvest level, display name and properties of a block"
      ]
     }
    ]
@@ -47228,6 +47408,12 @@
      "args": [
       "world"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Sign text, banner patterns and the whole tag of a block entity"
+     ]
     }
    ]
   },
@@ -47252,6 +47438,12 @@
      "args": [
       "world"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Translated name of an item, block or entity"
+     ]
     }
    ]
   },
@@ -47275,6 +47467,12 @@
      "name": "category",
      "args": [
       "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Block the player is mining and how far it is"
      ]
     }
    ]
@@ -47330,6 +47528,12 @@
      "args": [
       "entity"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Entities around the player, nearest first"
+     ]
     }
    ]
   },
@@ -47354,6 +47558,12 @@
      "args": [
       "entity"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Everything known about one entity"
+     ]
     }
    ]
   },
@@ -47377,6 +47587,12 @@
      "name": "category",
      "args": [
       "entity"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Players of the tab list"
      ]
     }
    ]
@@ -47432,6 +47648,12 @@
      "args": [
       "options"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Read an option of the game"
+     ]
     }
    ]
   },
@@ -47464,6 +47686,12 @@
      "args": [
       "options"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Change an option of the game"
+     ]
     }
    ]
   },
@@ -47488,6 +47716,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "GUI and framebuffer size, frame rate, the open screen, platform, server and language"
+     ]
     }
    ]
   },
@@ -47511,6 +47745,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Text of a translation key in the language of the game"
      ]
     }
    ]
@@ -47544,6 +47784,12 @@
      "args": [
       "resources"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Load the resource packs again"
+     ]
     }
    ]
   },
@@ -47567,6 +47813,12 @@
      "name": "category",
      "args": [
       "camera"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "First person, third person back or front"
      ]
     }
    ]
@@ -47592,6 +47844,12 @@
      "args": [
       "camera"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Change the perspective"
+     ]
     }
    ]
   },
@@ -47616,6 +47874,12 @@
      "args": [
       "resources"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Active resource packs"
+     ]
     }
    ]
   },
@@ -47639,6 +47903,12 @@
      "name": "category",
      "args": [
       "input"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Whether an action or key is held"
      ]
     }
    ]
@@ -47672,6 +47942,12 @@
      "args": [
       "input"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Hold movement and use inputs for a number of ticks"
+     ]
     }
    ]
   },
@@ -47695,6 +47971,12 @@
      "name": "category",
      "args": [
       "input"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Add a key bind the player can change"
      ]
     }
    ]
@@ -47720,6 +48002,12 @@
      "args": [
       "input"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Names of the actions of the game"
+     ]
     }
    ]
   },
@@ -47743,6 +48031,12 @@
      "name": "category",
      "args": [
       "input"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Cursor in GUI pixels and whether the game holds it"
      ]
     }
    ]
@@ -47776,6 +48070,12 @@
      "args": [
       "chat"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Send a chat message"
+     ]
     }
    ]
   },
@@ -47808,6 +48108,12 @@
      "args": [
       "chat"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Run a command as the player"
+     ]
     }
    ]
   },
@@ -47831,6 +48137,12 @@
      "name": "category",
      "args": [
       "chat"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Show a chat line on this client only"
      ]
     }
    ]
@@ -47858,6 +48170,12 @@
      "args": [
       "chat"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Add a command of the plugin"
+     ]
     }
    ]
   },
@@ -47884,6 +48202,12 @@
      "args": [
       "chat"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Remove a command of the plugin"
+     ]
     }
    ]
   },
@@ -47907,6 +48231,12 @@
      "name": "category",
      "args": [
       "chat"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Names of the commands of the server"
      ]
     }
    ]
@@ -47932,6 +48262,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Show a toast"
+     ]
     }
    ]
   },
@@ -47955,6 +48291,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Show a title and subtitle on this client"
      ]
     }
    ]
@@ -47980,6 +48322,12 @@
      "args": [
       "chat"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Latest chat lines"
+     ]
     }
    ]
   },
@@ -48003,6 +48351,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Title, subtitle and action bar on screen now"
      ]
     }
    ]
@@ -48036,6 +48390,12 @@
      "args": [
       "action"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Swing the main hand"
+     ]
     }
    ]
   },
@@ -48067,6 +48427,12 @@
      "name": "category",
      "args": [
       "action"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Use the held item"
      ]
     }
    ]
@@ -48100,6 +48466,12 @@
      "args": [
       "action"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Use the held item on a block face"
+     ]
     }
    ]
   },
@@ -48131,6 +48503,12 @@
      "name": "category",
      "args": [
       "action"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Attack an entity"
      ]
     }
    ]
@@ -48164,6 +48542,12 @@
      "args": [
       "action"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Interact with an entity"
+     ]
     }
    ]
   },
@@ -48195,6 +48579,12 @@
      "name": "category",
      "args": [
       "action"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Break a block, or start mining it in survival"
      ]
     }
    ]
@@ -48228,6 +48618,12 @@
      "args": [
       "action"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Turn the player to a yaw and pitch"
+     ]
     }
    ]
   },
@@ -48259,6 +48655,12 @@
      "name": "category",
      "args": [
       "action"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Respawn after death"
      ]
     }
    ]
@@ -48292,6 +48694,12 @@
      "args": [
       "action"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Leave the world or server"
+     ]
     }
    ]
   },
@@ -48315,6 +48723,12 @@
      "name": "category",
      "args": [
       "audio"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Play a sound, in the world or without a position"
      ]
     }
    ]
@@ -48348,6 +48762,12 @@
      "args": [
       "action"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Jump once"
+     ]
     }
    ]
   },
@@ -48376,6 +48796,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Replace a HUD layer of simple shapes, text, items and images"
+     ]
     }
    ]
   },
@@ -48399,6 +48825,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Remove a HUD layer"
      ]
     }
    ]
@@ -48424,6 +48856,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Width of a text in the font of the game"
+     ]
     }
    ]
   },
@@ -48447,6 +48885,12 @@
      "name": "category",
      "args": [
       "gfx"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Create a texture from RGBA pixels"
      ]
     }
    ]
@@ -48476,6 +48920,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Replace a rectangle of a texture"
+     ]
     }
    ]
   },
@@ -48499,6 +48949,12 @@
      "name": "category",
      "args": [
       "gfx"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Free a texture"
      ]
     }
    ]
@@ -48528,6 +48984,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Replace a layer of textured triangles"
+     ]
     }
    ]
   },
@@ -48551,6 +49013,12 @@
      "name": "category",
      "args": [
       "gfx"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Remove a layer"
      ]
     }
    ]
@@ -48576,6 +49044,12 @@
      "args": [
       "gfx"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Framebuffer size, GUI scale and mouse"
+     ]
     }
    ]
   },
@@ -48599,6 +49073,12 @@
      "name": "category",
      "args": [
       "gfx"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Pixels of an image of the active resource packs"
      ]
     }
    ]
@@ -48632,6 +49112,12 @@
      "args": [
       "input"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Take the mouse or keyboard from the game"
+     ]
     }
    ]
   },
@@ -48663,6 +49149,12 @@
      "name": "category",
      "args": [
       "gfx"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Graphics API, adapter, window and device handles as numbers"
      ]
     }
    ]
@@ -48698,6 +49190,12 @@
      "args": [
       "storage"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Read a file of the plugin's folder"
+     ]
     }
    ]
   },
@@ -48731,6 +49229,12 @@
      "name": "category",
      "args": [
       "storage"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Write a file of the plugin's folder"
      ]
     }
    ]
@@ -48766,6 +49270,12 @@
      "args": [
       "storage"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "List a directory of the plugin's folder"
+     ]
     }
    ]
   },
@@ -48799,6 +49309,12 @@
      "name": "category",
      "args": [
       "storage"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Delete a file of the plugin's folder"
      ]
     }
    ]
@@ -48834,6 +49350,12 @@
      "args": [
       "storage"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Whether a file of the plugin's folder exists"
+     ]
     }
    ]
   },
@@ -48867,6 +49389,12 @@
      "name": "category",
      "args": [
       "storage"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Create a directory in the plugin's folder"
      ]
     }
    ]
@@ -48940,6 +49468,12 @@
      "args": [
       "network"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Send a raw packet to the server"
+     ]
     }
    ]
   },
@@ -48963,6 +49497,12 @@
      "name": "category",
      "args": [
       "network"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Name of a packet id"
      ]
     }
    ]
@@ -48990,6 +49530,12 @@
      "args": [
       "settings"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Read a setting of the plugin"
+     ]
     }
    ]
   },
@@ -49015,6 +49561,12 @@
      "name": "category",
      "args": [
       "settings"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Change a setting of the plugin"
      ]
     }
    ]
@@ -49042,6 +49594,12 @@
      "args": [
       "settings"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Settings the manifest declares"
+     ]
     }
    ]
   },
@@ -49068,6 +49626,12 @@
      "args": [
       "mods"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Installed mods with version, author, permissions and priority"
+     ]
     }
    ]
   },
@@ -49091,6 +49655,12 @@
      "name": "category",
      "args": [
       "mods"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Use an image as the icon of the plugin in the Mods screen"
      ]
     }
    ]
@@ -49116,6 +49686,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Open a screen of the game"
+     ]
     }
    ]
   },
@@ -49139,6 +49715,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Open the settings page of a mod"
      ]
     }
    ]
@@ -49164,6 +49746,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Save a screenshot"
+     ]
     }
    ]
   },
@@ -49188,6 +49776,12 @@
      "args": [
       "camera"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Go to the next perspective"
+     ]
     }
    ]
   },
@@ -49211,6 +49805,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Put text on the clipboard"
      ]
     }
    ]
@@ -49244,6 +49844,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Open a web page in the browser"
+     ]
     }
    ]
   },
@@ -49267,6 +49873,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Show or hide the HUD"
      ]
     }
    ]
@@ -49300,6 +49912,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Read the clipboard"
+     ]
     }
    ]
   },
@@ -49331,6 +49949,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Change fullscreen or the window title"
      ]
     }
    ]
@@ -49364,6 +49988,12 @@
      "args": [
       "network"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Join a server"
+     ]
     }
    ]
   },
@@ -49396,6 +50026,12 @@
      "args": [
       "storage"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Copy a file between the plugin's folder and the shared folders of the game"
+     ]
     }
    ]
   },
@@ -49427,6 +50063,12 @@
      "name": "category",
      "args": [
       "storage"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Move a file between the plugin's folder and the shared folders of the game"
      ]
     }
    ]
@@ -49462,6 +50104,12 @@
      "args": [
       "storage"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Download a file over HTTPS"
+     ]
     }
    ]
   },
@@ -49494,6 +50142,12 @@
      "args": [
       "camera"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Roll, shift and turn the picture or change the field of view for some ticks"
+     ]
     }
    ]
   },
@@ -49518,6 +50172,12 @@
      "args": [
       "camera"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Eye position, angles, field of view and matrices of the camera"
+     ]
     }
    ]
   },
@@ -49541,6 +50201,12 @@
      "name": "category",
      "args": [
       "camera"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "GUI position of a point in the world"
      ]
     }
    ]
@@ -49574,6 +50240,12 @@
      "args": [
       "player"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Set or add to the velocity of the local player"
+     ]
     }
    ]
   },
@@ -49605,6 +50277,12 @@
      "name": "category",
      "args": [
       "player"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Move the local player"
      ]
     }
    ]
@@ -49638,6 +50316,12 @@
      "args": [
       "player"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Rotate the model of the local player for some ticks"
+     ]
     }
    ]
   },
@@ -49670,6 +50354,12 @@
      "args": [
       "player"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Turn the player toward a direction"
+     ]
     }
    ]
   },
@@ -49694,6 +50384,12 @@
      "args": [
       "render"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Draw lines in the world for some ticks"
+     ]
     }
    ]
   },
@@ -49717,6 +50413,12 @@
      "name": "category",
      "args": [
       "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Draw box outlines in the world for some ticks"
      ]
     }
    ]
@@ -49750,6 +50452,12 @@
      "args": [
       "world"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Change blocks in the client's copy of the world"
+     ]
     }
    ]
   },
@@ -49773,6 +50481,12 @@
      "name": "category",
      "args": [
       "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Look up a block by name and states"
      ]
     }
    ]
@@ -49808,6 +50522,12 @@
      "args": [
       "network"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Drop packets by id for some ticks"
+     ]
     }
    ]
   },
@@ -49831,6 +50551,12 @@
      "name": "category",
      "args": [
       "network"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "How many packets of each id have arrived"
      ]
     }
    ]
@@ -49865,6 +50591,12 @@
      "name": "category",
      "args": [
       "network"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Handle a packet as if the server had sent it"
      ]
     }
    ]
@@ -50028,6 +50760,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Hide or move an element of the HUD"
+     ]
     }
    ]
   },
@@ -50051,6 +50789,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Add lines to the F3 overlay"
      ]
     }
    ]
@@ -50076,6 +50820,12 @@
      "args": [
       "render"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Override the distance and colour of the fog"
+     ]
     }
    ]
   },
@@ -50099,6 +50849,12 @@
      "name": "category",
      "args": [
       "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Tint the world and darken its edges"
      ]
     }
    ]
@@ -50124,6 +50880,12 @@
      "args": [
       "render"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Hide, scale, tint, retexture or rename an entity or a type of entity"
+     ]
     }
    ]
   },
@@ -50147,6 +50909,12 @@
      "name": "category",
      "args": [
       "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Draw textured triangles in the world"
      ]
     }
    ]
@@ -50172,6 +50940,12 @@
      "args": [
       "render"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Remove a world mesh"
+     ]
     }
    ]
   },
@@ -50195,6 +50969,12 @@
      "name": "category",
      "args": [
       "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Limit the frame rate, also while the window is in the background"
      ]
     }
    ]
@@ -50220,6 +51000,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Focus, minimized state and size of the window"
+     ]
     }
    ]
   },
@@ -50243,6 +51029,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Put a button on a screen of the game"
      ]
     }
    ]
@@ -50268,6 +51060,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Remove a button of the plugin"
+     ]
     }
    ]
   },
@@ -50291,6 +51089,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Open an empty screen of the plugin"
      ]
     }
    ]
@@ -50316,6 +51120,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Add lines to the tooltip being built, inside a Tooltip handler"
+     ]
     }
    ]
   },
@@ -50339,6 +51149,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Hide the loading screen"
      ]
     }
    ]
@@ -50364,6 +51180,12 @@
      "args": [
       "render"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Show another skin on a player"
+     ]
     }
    ]
   },
@@ -50387,6 +51209,12 @@
      "name": "category",
      "args": [
       "audio"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Start or stop a looping sound"
      ]
     }
    ]
@@ -50452,6 +51280,12 @@
      "args": [
       "mods"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Send a message to another mod or to all of them"
+     ]
     }
    ]
   },
@@ -50483,6 +51317,12 @@
      "name": "category",
      "args": [
       "resources"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Stack a pack of the plugin's folder under the packs of the player"
      ]
     }
    ]
@@ -50516,6 +51356,12 @@
      "args": [
       "resources"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Switch the shader pack"
+     ]
     }
    ]
   },
@@ -50539,6 +51385,12 @@
      "name": "category",
      "args": [
       "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Spawn particles by name"
      ]
     }
    ]
@@ -50564,6 +51416,12 @@
      "args": [
       "input"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Add a key bind with modifiers and a context"
+     ]
     }
    ]
   },
@@ -50587,6 +51445,12 @@
      "name": "category",
      "args": [
       "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Show another time of day on this client"
      ]
     }
    ]
@@ -50612,6 +51476,12 @@
      "args": [
       "render"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Show other weather on this client"
+     ]
     }
    ]
   },
@@ -50635,6 +51505,12 @@
      "name": "category",
      "args": [
       "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Move, scale and hide the hand and held item, and change swing and bobbing"
      ]
     }
    ]
@@ -50660,6 +51536,12 @@
      "args": [
       "render"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Colour or hide the outline of the targeted block"
+     ]
     }
    ]
   },
@@ -50684,6 +51566,12 @@
      "args": [
       "render"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Attach triangles to an entity, such as a cape or a hat"
+     ]
     }
    ]
   },
@@ -50707,6 +51595,12 @@
      "name": "category",
      "args": [
       "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Remove a mesh from an entity"
      ]
     }
    ]
@@ -51046,6 +51940,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Send data on a socket"
+     ]
     }
    ]
   },
@@ -51080,6 +51980,12 @@
      "args": [
       "network"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Close a socket"
+     ]
     }
    ]
   },
@@ -51104,6 +52010,12 @@
      "args": [
       "network"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Server address, round trip time and traffic of the connection"
+     ]
     }
    ]
   },
@@ -51127,6 +52039,12 @@
      "name": "category",
      "args": [
       "audio"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Open a stream of 16-bit PCM"
      ]
     }
    ]
@@ -51156,6 +52074,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Add samples to a stream"
+     ]
     }
    ]
   },
@@ -51179,6 +52103,12 @@
      "name": "category",
      "args": [
       "audio"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Change the volume or position of a stream"
      ]
     }
    ]
@@ -51204,6 +52134,12 @@
      "args": [
       "audio"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Close a stream"
+     ]
     }
    ]
   },
@@ -51227,6 +52163,12 @@
      "name": "category",
      "args": [
       "audio"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Stop a sound by name"
      ]
     }
    ]
@@ -51260,6 +52202,12 @@
      "args": [
       "audio"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Input devices"
+     ]
     }
    ]
   },
@@ -51291,6 +52239,12 @@
      "name": "category",
      "args": [
       "audio"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Start recording from the microphone"
      ]
     }
    ]
@@ -51324,6 +52278,12 @@
      "args": [
       "audio"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Stop recording"
+     ]
     }
    ]
   },
@@ -51356,6 +52316,12 @@
      "args": [
       "audio"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Whether the microphone records, and from which device"
+     ]
     }
    ]
   },
@@ -51380,6 +52346,12 @@
      "args": [
       "render"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Set brightness, contrast, saturation, tint, vignette, blur and similar effects of the picture"
+     ]
     }
    ]
   },
@@ -51403,6 +52375,12 @@
      "name": "category",
      "args": [
       "gpu"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Graphics API, adapter, formats and limits"
      ]
     }
    ]
@@ -51436,6 +52414,12 @@
      "args": [
       "gpu"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Load a pack of compiled shaders"
+     ]
     }
    ]
   },
@@ -51467,6 +52451,12 @@
      "name": "category",
      "args": [
       "gpu"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Create a buffer"
      ]
     }
    ]
@@ -51504,6 +52494,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Write to a buffer"
+     ]
     }
    ]
   },
@@ -51574,6 +52570,12 @@
      "args": [
       "gpu"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Create a texture or a target that follows the window size"
+     ]
     }
    ]
   },
@@ -51610,6 +52612,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Write a rectangle of a texture"
+     ]
     }
    ]
   },
@@ -51641,6 +52649,12 @@
      "name": "category",
      "args": [
       "gpu"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Create a sampler"
      ]
     }
    ]
@@ -51674,6 +52688,12 @@
      "args": [
       "gpu"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Create a graphics pipeline"
+     ]
     }
    ]
   },
@@ -51706,6 +52726,12 @@
      "args": [
       "gpu"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Create a compute pipeline"
+     ]
     }
    ]
   },
@@ -51737,6 +52763,12 @@
      "name": "category",
      "args": [
       "gpu"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Free a resource"
      ]
     }
    ]
@@ -51774,6 +52806,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Replace a layer with a stream of commands"
+     ]
     }
    ]
   },
@@ -51805,6 +52843,12 @@
      "name": "category",
      "args": [
       "gpu"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Remove a layer"
      ]
     }
    ]
@@ -51954,6 +52998,12 @@
      "args": [
       "render"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Draw blocks as other blocks, or hide them"
+     ]
     }
    ]
   },
@@ -51984,6 +53034,12 @@
      "args": [
       "render"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Remove a set of block rules"
+     ]
     }
    ]
   },
@@ -52013,6 +53069,12 @@
      "name": "category",
      "args": [
       "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "How many block states are hidden or replaced"
      ]
     }
    ]
@@ -52048,6 +53110,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Rotate, move and scale bones of an entity for some ticks"
+     ]
     }
    ]
   },
@@ -52078,6 +53146,12 @@
      "args": [
       "render"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Remove a bone pose"
+     ]
     }
    ]
   },
@@ -52107,6 +53181,12 @@
      "name": "category",
      "args": [
       "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Choose the Java or Bedrock animations"
      ]
     }
    ]
@@ -52142,6 +53222,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Swing, raise and use progress of the hands and what they hold"
+     ]
     }
    ]
   },
@@ -52166,6 +53252,12 @@
      "args": [
       "server"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Send a message to every player"
+     ]
     }
    ]
   },
@@ -52189,6 +53281,12 @@
      "name": "category",
      "args": [
       "server"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Send a message to one player"
      ]
     }
    ]
@@ -52222,6 +53320,12 @@
      "args": [
       "server"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Disconnect a player with a reason"
+     ]
     }
    ]
   },
@@ -52245,6 +53349,12 @@
      "name": "category",
      "args": [
       "server"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Players that are online"
      ]
     }
    ]
@@ -52278,6 +53388,12 @@
      "args": [
       "players"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Move a player"
+     ]
     }
    ]
   },
@@ -52310,6 +53426,12 @@
      "args": [
       "world"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Set a block in the overworld by name"
+     ]
     }
    ]
   },
@@ -52334,6 +53456,12 @@
      "args": [
       "world"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Name of the block at a position"
+     ]
     }
    ]
   },
@@ -52357,6 +53485,12 @@
      "name": "category",
      "args": [
       "server"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Name, players, player limit and tick of the server"
      ]
     }
    ]
@@ -52390,6 +53524,12 @@
      "args": [
       "inventory"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Give items to a player; returns what did not fit"
+     ]
     }
    ]
   },
@@ -52413,6 +53553,12 @@
      "name": "category",
      "args": [
       "players"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Identity, position, health and game mode of a player"
      ]
     }
    ]
@@ -52446,6 +53592,12 @@
      "args": [
       "players"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Change the game mode of a player"
+     ]
     }
    ]
   },
@@ -52477,6 +53629,12 @@
      "name": "category",
      "args": [
       "players"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Set the health of a player"
      ]
     }
    ]
@@ -52510,6 +53668,12 @@
      "args": [
       "players"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Hurt a player"
+     ]
     }
    ]
   },
@@ -52541,6 +53705,12 @@
      "name": "category",
      "args": [
       "players"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Kill a player"
      ]
     }
    ]
@@ -52574,6 +53744,12 @@
      "args": [
       "players"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Set hunger and saturation"
+     ]
     }
    ]
   },
@@ -52605,6 +53781,12 @@
      "name": "category",
      "args": [
       "players"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Give experience points or levels"
      ]
     }
    ]
@@ -52638,6 +53820,12 @@
      "args": [
       "players"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Give a status effect"
+     ]
     }
    ]
   },
@@ -52670,6 +53858,12 @@
      "args": [
       "players"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Remove a status effect"
+     ]
     }
    ]
   },
@@ -52693,6 +53887,12 @@
      "name": "category",
      "args": [
       "inventory"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Inventory, armor and offhand of a player"
      ]
     }
    ]
@@ -52726,6 +53926,12 @@
      "args": [
       "inventory"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Put an item into a slot of a player"
+     ]
     }
    ]
   },
@@ -52757,6 +53963,12 @@
      "name": "category",
      "args": [
       "inventory"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Empty the inventory of a player"
      ]
     }
    ]
@@ -52790,6 +54002,12 @@
      "args": [
       "players"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Set the velocity of a player"
+     ]
     }
    ]
   },
@@ -52822,6 +54040,12 @@
      "args": [
       "players"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Move a player to another dimension"
+     ]
     }
    ]
   },
@@ -52845,6 +54069,12 @@
      "name": "category",
      "args": [
       "players"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Show a title to a player"
      ]
     }
    ]
@@ -52870,6 +54100,12 @@
      "args": [
       "players"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Show an action bar text to a player"
+     ]
     }
    ]
   },
@@ -52893,6 +54129,12 @@
      "name": "category",
      "args": [
       "players"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Play a sound for a player"
      ]
     }
    ]
@@ -52926,6 +54168,12 @@
      "args": [
       "players"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Send a player to another server"
+     ]
     }
    ]
   },
@@ -52957,6 +54205,12 @@
      "name": "category",
      "args": [
       "players"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Make a player an operator or take it away"
      ]
     }
    ]
@@ -53020,6 +54274,12 @@
      "args": [
       "players"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Run a command as a player"
+     ]
     }
    ]
   },
@@ -53052,6 +54312,12 @@
      "args": [
       "players"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Set the spawn point of a player"
+     ]
     }
    ]
   },
@@ -53076,6 +54342,12 @@
      "args": [
       "players"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Id of a player by name"
+     ]
     }
    ]
   },
@@ -53099,6 +54371,12 @@
      "name": "category",
      "args": [
       "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Name, states, biome and liquid of the block at a position"
      ]
     }
    ]
@@ -53132,6 +54410,12 @@
      "args": [
       "world"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Set a block by name and states"
+     ]
     }
    ]
   },
@@ -53164,6 +54448,12 @@
      "args": [
       "world"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Fill a box with a block; returns how many changed"
+     ]
     }
    ]
   },
@@ -53187,6 +54477,12 @@
      "name": "category",
      "args": [
       "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "World time and day"
      ]
     }
    ]
@@ -53220,6 +54516,12 @@
      "args": [
       "world"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Set the world time"
+     ]
     }
    ]
   },
@@ -53252,6 +54554,12 @@
      "args": [
       "world"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Set the weather for some ticks"
+     ]
     }
    ]
   },
@@ -53275,6 +54583,12 @@
      "name": "category",
      "args": [
       "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Read a game rule"
      ]
     }
    ]
@@ -53308,6 +54622,12 @@
      "args": [
       "world"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Change a game rule"
+     ]
     }
    ]
   },
@@ -53339,6 +54659,12 @@
      "name": "category",
      "args": [
       "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Change the difficulty"
      ]
     }
    ]
@@ -53372,6 +54698,12 @@
      "args": [
       "world"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Create an explosion"
+     ]
     }
    ]
   },
@@ -53396,6 +54728,12 @@
      "args": [
       "world"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Height of the highest block of a column"
+     ]
     }
    ]
   },
@@ -53419,6 +54757,12 @@
      "name": "category",
      "args": [
       "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Show a particle at a position"
      ]
     }
    ]
@@ -53452,6 +54796,12 @@
      "args": [
       "world"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Drop an item in the world"
+     ]
     }
    ]
   },
@@ -53475,6 +54825,12 @@
      "name": "category",
      "args": [
       "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "World spawn point"
      ]
     }
    ]
@@ -53508,6 +54864,12 @@
      "args": [
       "world"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Move the world spawn point"
+     ]
     }
    ]
   },
@@ -53540,6 +54902,12 @@
      "args": [
       "entity"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Spawn an entity in the overworld"
+     ]
     }
    ]
   },
@@ -53563,6 +54931,12 @@
      "name": "category",
      "args": [
       "entity"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Entities around a position"
      ]
     }
    ]
@@ -53596,6 +54970,12 @@
      "args": [
       "entity"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Remove an entity"
+     ]
     }
    ]
   },
@@ -53627,6 +55007,12 @@
      "name": "category",
      "args": [
       "entity"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Hurt an entity"
      ]
     }
    ]
@@ -53660,6 +55046,12 @@
      "args": [
       "entity"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Move an entity"
+     ]
     }
    ]
   },
@@ -53692,6 +55084,12 @@
      "args": [
       "entity"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Set the velocity of an entity"
+     ]
     }
    ]
   },
@@ -53715,6 +55113,12 @@
      "name": "category",
      "args": [
       "entity"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Type, position and health of an entity"
      ]
     }
    ]
@@ -53748,6 +55152,12 @@
      "args": [
       "entity"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Set the health of an entity"
+     ]
     }
    ]
   },
@@ -53779,6 +55189,12 @@
      "name": "category",
      "args": [
       "server"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Run a console command and return its output"
      ]
     }
    ]
@@ -53812,6 +55228,12 @@
      "args": [
       "server"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Change the text in the server list"
+     ]
     }
    ]
   },
@@ -53844,6 +55266,12 @@
      "args": [
       "loot"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Replace a loot table"
+     ]
     }
    ]
   },
@@ -53867,6 +55295,12 @@
      "name": "category",
      "args": [
       "loot"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Read a loot table as JSON"
      ]
     }
    ]
@@ -53936,6 +55370,12 @@
      "args": [
       "content"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Register a custom entity"
+     ]
     }
    ]
   },
@@ -53973,6 +55413,12 @@
      "name": "category",
      "args": [
       "content"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Register a custom item"
      ]
     }
    ]
@@ -54012,6 +55458,12 @@
      "args": [
       "content"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Register a custom block"
+     ]
     }
    ]
   },
@@ -54050,6 +55502,12 @@
      "args": [
       "content"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Register a custom biome"
+     ]
     }
    ]
   },
@@ -54087,6 +55545,12 @@
      "name": "category",
      "args": [
       "content"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Remove a registration of the plugin"
      ]
     }
    ]
@@ -54204,6 +55668,12 @@
      "args": [
       "replay"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Queue a replay action, such as record, open, seek or export; returns a ticket"
+     ]
     }
    ]
   },
@@ -54243,6 +55713,12 @@
      "name": "category",
      "args": [
       "replay"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Outcome of a replay action by ticket"
      ]
     }
    ]
@@ -54284,6 +55760,12 @@
      "args": [
       "replay"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Recording and playback state"
+     ]
     }
    ]
   },
@@ -54324,6 +55806,12 @@
      "args": [
       "replay"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Camera, speed and time keyframes"
+     ]
     }
    ]
   },
@@ -54361,6 +55849,12 @@
      "name": "category",
      "args": [
       "actors"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Spawn an actor that exists on this client only"
      ]
     }
    ]
@@ -54400,6 +55894,12 @@
      "args": [
       "actors"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Replace the state of a local actor"
+     ]
     }
    ]
   },
@@ -54437,6 +55937,12 @@
      "name": "category",
      "args": [
       "actors"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "State of a local actor"
      ]
     }
    ]
@@ -54476,6 +55982,12 @@
      "args": [
       "actors"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Remove a local actor"
+     ]
     }
    ]
   },
@@ -54514,6 +56026,12 @@
      "args": [
       "actors"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Local actors of the plugin"
+     ]
     }
    ]
   },
@@ -54543,6 +56061,12 @@
      "name": "category",
      "args": [
       "core"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Whether the client runs without a window"
      ]
     }
    ]
@@ -54610,6 +56134,12 @@
      "args": [
       "gfx"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Settings and size of a gfx layer"
+     ]
     }
    ]
   },
@@ -54640,6 +56170,12 @@
      "args": [
       "gfx"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Gfx layers of the plugin"
+     ]
     }
    ]
   },
@@ -54669,6 +56205,12 @@
      "name": "category",
      "args": [
       "gfx"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Layers, textures and memory the plugin uses"
      ]
     }
    ]
@@ -54704,6 +56246,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Replace some vertices of a layer"
+     ]
     }
    ]
   },
@@ -54738,6 +56286,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Replace some commands of a layer"
+     ]
     }
    ]
   },
@@ -54839,6 +56393,12 @@
      "name": "category",
      "args": [
       "core"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Operations BatchRead and BatchApply accept"
      ]
     }
    ]
@@ -55082,6 +56642,12 @@
      "args": [
       "mods"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Stop offering a service"
+     ]
     }
    ]
   },
@@ -55111,6 +56677,12 @@
      "name": "category",
      "args": [
       "mods"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Services other plugins offer"
      ]
     }
    ]
@@ -55177,6 +56749,12 @@
      "name": "category",
      "args": [
       "mods"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Clear the counters of the profiler"
      ]
     }
    ]
@@ -55340,6 +56918,12 @@
      "args": [
       "resources"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Paths of the plugin's in-memory pack files"
+     ]
     }
    ]
   },
@@ -55406,6 +56990,12 @@
      "args": [
       "audio"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Change volume, pitch, pause and position of a voice"
+     ]
     }
    ]
   },
@@ -55435,6 +57025,12 @@
      "name": "category",
      "args": [
       "audio"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Jump to a time of a voice"
      ]
     }
    ]
@@ -55466,6 +57062,12 @@
      "args": [
       "audio"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Stop a voice"
+     ]
     }
    ]
   },
@@ -55495,6 +57097,12 @@
      "name": "category",
      "args": [
       "audio"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Voices of the plugin"
      ]
     }
    ]
@@ -55649,6 +57257,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Screens the plugin replaces"
      ]
     }
    ]
@@ -55816,6 +57430,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Move a local actor"
+     ]
     }
    ]
   },
@@ -55854,6 +57474,12 @@
      "args": [
       "actors"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Set an animation variable of a local actor"
+     ]
     }
    ]
   },
@@ -55891,6 +57517,12 @@
      "name": "category",
      "args": [
       "actors"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Remove an animation variable of a local actor"
      ]
     }
    ]
@@ -56192,6 +57824,12 @@
      "args": [
       "render"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Fullbright state and light rules of the plugin"
+     ]
     }
    ]
   },
@@ -56346,6 +57984,12 @@
      "args": [
       "render"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Point lights of the plugin"
+     ]
     }
    ]
   },
@@ -56455,6 +58099,12 @@
      "name": "category",
      "args": [
       "entity"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Pose, velocity, name, age and health of a mob"
      ]
     }
    ]
@@ -56714,6 +58364,12 @@
      "args": [
       "entity"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Spawn an end crystal"
+     ]
     }
    ]
   },
@@ -56832,6 +58488,12 @@
      "args": [
       "gpu"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Resources and estimated memory of the plugin"
+     ]
     }
    ]
   },
@@ -56869,6 +58531,12 @@
      "name": "category",
      "args": [
       "gpu"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "GPU layers of the plugin"
      ]
     }
    ]
@@ -56951,6 +58619,12 @@
      "name": "category",
      "args": [
       "gpu"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Counters and timings of the plugin's GPU layers"
      ]
     }
    ]
@@ -57073,6 +58747,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Whether a custom screen is open and who owns it"
      ]
     }
    ]
@@ -57227,6 +58907,12 @@
      "name": "category",
      "args": [
       "entity"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "AI, attack damage and growth settings of a mob"
      ]
     }
    ]
@@ -57425,6 +59111,12 @@
      "name": "category",
      "args": [
       "content"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Content the plugin registered"
      ]
     }
    ]
@@ -57644,6 +59336,12 @@
      "args": [
       "mods"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Cancel a timer"
+     ]
     }
    ]
   },
@@ -57713,6 +59411,12 @@
      "name": "category",
      "args": [
       "mods"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Data jobs of the plugin"
      ]
     }
    ]
@@ -57974,6 +59678,12 @@
      "args": [
       "entity"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Destination a plugin gave to a mob"
+     ]
     }
    ]
   },
@@ -58048,6 +59758,12 @@
      "args": [
       "entity"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Item in the main hand of a mob"
+     ]
     }
    ]
   },
@@ -58077,6 +59793,12 @@
      "name": "category",
      "args": [
       "entity"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Status effects of a mob"
      ]
     }
    ]
@@ -58159,6 +59881,12 @@
      "name": "category",
      "args": [
       "entity"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Remove the status effects of a mob"
      ]
     }
    ]
@@ -58670,6 +60398,12 @@
      "args": [
       "world"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Waypoints the server sent"
+     ]
     }
    ]
   },
@@ -58699,6 +60433,12 @@
      "name": "category",
      "args": [
       "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Output of the last command"
      ]
     }
    ]
@@ -58846,6 +60586,12 @@
      "args": [
       "player"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Cooldown and charge of the held item, and its level of one enchantment"
+     ]
     }
    ]
   },
@@ -58992,6 +60738,12 @@
      "args": [
       "inventory"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Lay out a recipe in the crafting grid"
+     ]
     }
    ]
   },
@@ -59029,6 +60781,12 @@
      "name": "category",
      "args": [
       "inventory"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Swap a slot with a hotbar slot, like a number key"
      ]
     }
    ]
@@ -59112,6 +60870,12 @@
      "args": [
       "inventory"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Spread the cursor stack over slots, like dragging"
+     ]
     }
    ]
   },
@@ -59149,6 +60913,12 @@
      "name": "category",
      "args": [
       "inventory"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Drop one item or the whole stack of a slot"
      ]
     }
    ]
@@ -59188,6 +60958,12 @@
      "args": [
       "inventory"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Drop one item or the whole stack of the cursor"
+     ]
     }
    ]
   },
@@ -59225,6 +61001,12 @@
      "name": "category",
      "args": [
       "inventory"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Open the inventory of the ridden animal"
      ]
     }
    ]
@@ -59264,6 +61046,12 @@
      "args": [
       "inventory"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Copy a stack to the cursor in creative mode"
+     ]
     }
    ]
   },
@@ -59301,6 +61089,12 @@
      "name": "category",
      "args": [
       "inventory"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Take an entry of the creative inventory"
      ]
     }
    ]
@@ -59340,6 +61134,12 @@
      "args": [
       "action"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Let go of the item in use, such as a drawn bow"
+     ]
     }
    ]
   },
@@ -59377,6 +61177,12 @@
      "name": "category",
      "args": [
       "action"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Leave the vehicle"
      ]
     }
    ]
@@ -59416,6 +61222,12 @@
      "args": [
       "action"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Leave the bed"
+     ]
     }
    ]
   },
@@ -59453,6 +61265,12 @@
      "name": "category",
      "args": [
       "action"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Pick a block, like the middle mouse button"
      ]
     }
    ]
@@ -59492,6 +61310,12 @@
      "args": [
       "action"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Pick an entity, like the middle mouse button"
+     ]
     }
    ]
   },
@@ -59529,6 +61353,12 @@
      "name": "category",
      "args": [
       "action"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Open the held book"
      ]
     }
    ]
@@ -59568,6 +61398,12 @@
      "args": [
       "action"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Write a side of a sign"
+     ]
     }
    ]
   },
@@ -59597,6 +61433,12 @@
      "name": "category",
      "args": [
       "input"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Every action with its bindings"
      ]
     }
    ]
@@ -59671,6 +61513,12 @@
      "name": "category",
      "args": [
       "player"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Emotes of the player and the emote wheel"
      ]
     }
    ]
@@ -59789,6 +61637,12 @@
      "name": "category",
      "args": [
       "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Animation set in use"
      ]
     }
    ]
@@ -60120,6 +61974,12 @@
      "args": [
       "input"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Position and size of the touch controls"
+     ]
     }
    ]
   },
@@ -60274,6 +62134,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Current values of the open form"
+     ]
     }
    ]
   },
@@ -60311,6 +62177,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Change a field of the open form"
      ]
     }
    ]
@@ -60350,6 +62222,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Send the open form"
+     ]
     }
    ]
   },
@@ -60388,6 +62266,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Press a button of the open form"
+     ]
     }
    ]
   },
@@ -60425,6 +62309,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Open book draft, its page and page limit"
      ]
     }
    ]
@@ -60508,6 +62398,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Save the book draft"
+     ]
     }
    ]
   },
@@ -60545,6 +62441,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Turn a page of the book draft"
      ]
     }
    ]
@@ -60620,6 +62522,12 @@
      "args": [
       "core"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Start a benchmark scene"
+     ]
     }
    ]
   },
@@ -60650,6 +62558,12 @@
      "args": [
       "core"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Progress and frame rates of the benchmark"
+     ]
     }
    ]
   },
@@ -60679,6 +62593,12 @@
      "name": "category",
      "args": [
       "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Whether a singleplayer world runs or starts"
      ]
     }
    ]
@@ -60806,6 +62726,12 @@
      "args": [
       "resources"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Installed resource packs"
+     ]
     }
    ]
   },
@@ -60846,6 +62772,12 @@
      "args": [
       "resources"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Replace the ordered list of active packs"
+     ]
     }
    ]
   },
@@ -60875,6 +62807,12 @@
      "name": "category",
      "args": [
       "actors"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Animations the server plays on an actor"
      ]
     }
    ]
@@ -60914,6 +62852,12 @@
      "args": [
       "actors"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Play an animation on an actor, on this client"
+     ]
     }
    ]
   },
@@ -60944,6 +62888,12 @@
      "args": [
       "audio"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "State, sample rate and channels of the audio device"
+     ]
     }
    ]
   },
@@ -60973,6 +62923,12 @@
      "name": "category",
      "args": [
       "audio"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Whether a sound plays"
      ]
     }
    ]
@@ -61208,6 +63164,12 @@
      "args": [
       "core"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Phase of the client and Android power information"
+     ]
     }
    ]
   },
@@ -61238,6 +63200,12 @@
      "args": [
       "render"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Frame limit, VSync and display rate in effect"
+     ]
     }
    ]
   },
@@ -61267,6 +63235,12 @@
      "name": "category",
      "args": [
       "core"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Scenes BenchmarkStart accepts"
      ]
     }
    ]
@@ -61306,6 +63280,12 @@
      "args": [
       "gpu"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Show or hide GPU layers without sending them again"
+     ]
     }
    ]
   },
@@ -61343,6 +63323,12 @@
      "name": "category",
      "args": [
       "gpu"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Hidden GPU layers of the plugin"
      ]
     }
    ]
@@ -61382,6 +63368,12 @@
      "args": [
       "gpu"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Change the stage and order of a GPU layer"
+     ]
     }
    ]
   },
@@ -61419,6 +63411,12 @@
      "name": "category",
      "args": [
       "resources"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Active packs in order"
      ]
     }
    ]
@@ -61458,6 +63456,12 @@
      "args": [
       "input"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Bind one input to several actions"
+     ]
     }
    ]
   },
@@ -61495,6 +63499,12 @@
      "name": "category",
      "args": [
       "input"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Actions an input is bound to"
      ]
     }
    ]
@@ -61534,6 +63544,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Style widgets of the game by theme and id"
+     ]
     }
    ]
   },
@@ -61571,6 +63587,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Theme of the open screen or overlay"
      ]
     }
    ]
@@ -61610,6 +63632,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Pages and title of the book draft"
+     ]
     }
    ]
   },
@@ -61647,6 +63675,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Sign the book draft"
      ]
     }
    ]
@@ -61686,6 +63720,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Choices, visibility and placeholder of a form field"
+     ]
     }
    ]
   },
@@ -61723,6 +63763,12 @@
      "name": "category",
      "args": [
       "actors"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Override numeric animation variables of an actor for some ticks"
      ]
     }
    ]
@@ -61762,6 +63808,12 @@
      "args": [
       "actors"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Overrides of an actor"
+     ]
     }
    ]
   },
@@ -61800,6 +63852,12 @@
      "args": [
       "actors"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Stop an animation on an actor, on this client"
+     ]
     }
    ]
   },
@@ -61829,6 +63887,12 @@
      "name": "category",
      "args": [
       "audio"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Position, duration and settings of a voice"
      ]
     }
    ]
@@ -61860,6 +63924,12 @@
      "args": [
       "audio"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Position and yaw of the listener"
+     ]
     }
    ]
   },
@@ -61889,6 +63959,12 @@
      "name": "category",
      "args": [
       "inventory"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Inventory slots that fit a cell of a recipe"
      ]
     }
    ]
@@ -61920,6 +63996,12 @@
      "args": [
       "core"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "State of the updater of the game"
+     ]
     }
    ]
   },
@@ -61949,6 +64031,12 @@
      "name": "category",
      "args": [
       "core"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Releases the updater offers"
      ]
     }
    ]
@@ -61980,6 +64068,12 @@
      "args": [
       "render"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "GPU time of recent frames"
+     ]
     }
    ]
   },
@@ -62009,6 +64103,12 @@
      "name": "category",
      "args": [
       "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Serial, connection, replay and pause state of the world"
      ]
     }
    ]
@@ -62048,6 +64148,12 @@
      "args": [
       "resources"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Add and remove single files of the plugin's in-memory pack"
+     ]
     }
    ]
   },
@@ -62086,6 +64192,12 @@
      "args": [
       "resources"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Read a file of the plugin's in-memory pack"
+     ]
     }
    ]
   },
@@ -62115,6 +64227,12 @@
      "name": "category",
      "args": [
       "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Day, time, weather and transition state of the world"
      ]
     }
    ]
@@ -62154,6 +64272,12 @@
      "args": [
       "input"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Extra bindings of an action"
+     ]
     }
    ]
   },
@@ -62192,6 +64316,12 @@
      "args": [
       "input"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Replace the extra bindings of an action"
+     ]
     }
    ]
   },
@@ -62222,6 +64352,12 @@
      "args": [
       "world"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Maps the client holds"
+     ]
     }
    ]
   },
@@ -62251,6 +64387,12 @@
      "name": "category",
      "args": [
       "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Pixels of a rectangle of a map"
      ]
     }
    ]
@@ -62290,6 +64432,12 @@
      "args": [
       "actors"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Choose an actor and the animation variables to watch"
+     ]
     }
    ]
   },
@@ -62327,6 +64475,12 @@
      "name": "category",
      "args": [
       "actors"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Latest values of the watched variables"
      ]
     }
    ]
@@ -62366,6 +64520,12 @@
      "args": [
       "audio"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Recent mixed stereo output"
+     ]
     }
    ]
   },
@@ -62403,6 +64563,12 @@
      "name": "category",
      "args": [
       "core"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Recent events the plugin received"
      ]
     }
    ]
@@ -62442,6 +64608,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Focus a field of the open form"
+     ]
     }
    ]
   },
@@ -62479,6 +64651,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Text of a form field"
      ]
     }
    ]
@@ -62518,6 +64696,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Replace the pages of the book draft"
+     ]
     }
    ]
   },
@@ -62555,6 +64739,12 @@
      "name": "category",
      "args": [
       "resources"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Export the plugin's in-memory pack as a zip file"
      ]
     }
    ]
@@ -64364,6 +66554,12 @@
      "args": [
       "network"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Packet rules of the plugin"
+     ]
     }
    ]
   },
@@ -64404,6 +66600,12 @@
      "args": [
       "network"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Packets a rule holds"
+     ]
     }
    ]
   },
@@ -64443,6 +66645,12 @@
      "name": "category",
      "args": [
       "network"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Id and body of a held packet"
      ]
     }
    ]
@@ -64984,6 +67192,12 @@
      "args": [
       "input"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Connected gamepads"
+     ]
     }
    ]
   },
@@ -65013,6 +67227,12 @@
      "name": "category",
      "args": [
       "input"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Rumble a gamepad"
      ]
     }
    ]
@@ -65116,6 +67336,12 @@
      "args": [
       "input"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Fingers on the screen"
+     ]
     }
    ]
   },
@@ -65181,6 +67407,12 @@
      "name": "category",
      "args": [
       "input"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "State and height of the on-screen keyboard"
      ]
     }
    ]
@@ -65512,6 +67744,12 @@
      "args": [
       "inventory"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Slot under the pointer"
+     ]
     }
    ]
   },
@@ -65577,6 +67815,12 @@
      "name": "category",
      "args": [
       "inventory"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Everything known about the item of a slot"
      ]
     }
    ]
@@ -65644,6 +67888,12 @@
      "args": [
       "entity"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Everything known about an item an actor wears or holds"
+     ]
     }
    ]
   },
@@ -65674,6 +67924,12 @@
      "args": [
       "inventory"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Tool, armor, attack, use and food values of an item"
+     ]
     }
    ]
   },
@@ -65703,6 +67959,12 @@
      "name": "category",
      "args": [
       "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Contents, texts and state of a block entity"
      ]
     }
    ]
@@ -65866,6 +68128,12 @@
      "args": [
       "inventory"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Open or filter the recipe book"
+     ]
     }
    ]
   },
@@ -65896,6 +68164,12 @@
      "args": [
       "inventory"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "State of the recipe book"
+     ]
     }
    ]
   },
@@ -65925,6 +68199,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Style the tooltips"
      ]
     }
    ]
@@ -66063,6 +68343,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Position and size of the tooltip on screen"
      ]
     }
    ]
@@ -66302,6 +68588,12 @@
      "args": [
       "chat"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Text, caret and selection of the chat input"
+     ]
     }
    ]
   },
@@ -66376,6 +68668,12 @@
      "args": [
       "chat"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Position, size and scroll of the chat"
+     ]
     }
    ]
   },
@@ -66405,6 +68703,12 @@
      "name": "category",
      "args": [
       "chat"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Scroll the chat"
      ]
     }
    ]
@@ -66507,6 +68811,12 @@
      "name": "category",
      "args": [
       "chat"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Answer a CommandSuggest event"
      ]
     }
    ]
@@ -66646,6 +68956,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Style a bar of the HUD"
+     ]
     }
    ]
   },
@@ -66712,6 +69028,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Style the sidebar"
+     ]
     }
    ]
   },
@@ -66741,6 +69063,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Show an action bar text on this client"
      ]
     }
    ]
@@ -66808,6 +69136,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Remove a boss bar of the plugin"
+     ]
     }
    ]
   },
@@ -66837,6 +69171,12 @@
      "name": "category",
      "args": [
       "gfx"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Choose how a layer mixes with the picture"
      ]
     }
    ]
@@ -67024,6 +69364,12 @@
      "args": [
       "gfx"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Size of texts in the font of the game"
+     ]
     }
    ]
   },
@@ -67089,6 +69435,12 @@
      "name": "category",
      "args": [
       "gfx"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Glyphs and line height of a font"
      ]
     }
    ]
@@ -67235,6 +69587,12 @@
      "name": "category",
      "args": [
       "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Remove a player doll"
      ]
     }
    ]
@@ -67490,6 +69848,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Press a widget of the open screen"
+     ]
     }
    ]
   },
@@ -67608,6 +69972,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Screens that are open"
+     ]
     }
    ]
   },
@@ -67673,6 +70043,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Movement of a window drag"
      ]
     }
    ]
@@ -67832,6 +70208,12 @@
      "args": [
       "render"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Style water or lava"
+     ]
     }
    ]
   },
@@ -67862,6 +70244,12 @@
      "args": [
       "render"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Style leaves and plants"
+     ]
     }
    ]
   },
@@ -67891,6 +70279,12 @@
      "name": "category",
      "args": [
       "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Add drifting particles around the player"
      ]
     }
    ]
@@ -67994,6 +70388,12 @@
      "args": [
       "render"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Grade the colours of the world"
+     ]
     }
    ]
   },
@@ -68059,6 +70459,12 @@
      "name": "category",
      "args": [
       "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Replace the lightmap"
      ]
     }
    ]
@@ -68234,6 +70640,12 @@
      "args": [
       "render"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Move and rotate the hands axis by axis"
+     ]
     }
    ]
   },
@@ -68336,6 +70748,12 @@
      "args": [
       "render"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Outline, tint, retexture or fade an actor"
+     ]
     }
    ]
   },
@@ -68366,6 +70784,12 @@
      "args": [
       "render"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Remove an actor material"
+     ]
     }
    ]
   },
@@ -68395,6 +70819,12 @@
      "name": "category",
      "args": [
       "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Change or hide a name tag"
      ]
     }
    ]
@@ -68430,6 +70860,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Draw text in the world"
+     ]
     }
    ]
   },
@@ -68464,6 +70900,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Draw an item in the world"
+     ]
     }
    ]
   },
@@ -68638,6 +71080,12 @@
      "args": [
       "render"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Show a cape or elytra texture on a player"
+     ]
     }
    ]
   },
@@ -68667,6 +71115,12 @@
      "name": "category",
      "args": [
       "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Hide or fade worn armor"
      ]
     }
    ]
@@ -68702,6 +71156,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Camera position, frustum planes and render distance"
+     ]
     }
    ]
   },
@@ -69000,6 +71460,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "How many actors, block entities and sections are drawn and hidden"
+     ]
     }
    ]
   },
@@ -69029,6 +71495,12 @@
      "name": "category",
      "args": [
       "entity"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Health, effects, size, vehicle and state of an actor"
      ]
     }
    ]
@@ -69240,6 +71712,12 @@
      "args": [
       "player"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Speeds, gravity and other values of the movement prediction"
+     ]
     }
    ]
   },
@@ -69277,6 +71755,12 @@
      "name": "category",
      "args": [
       "player"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Change values of the movement prediction for some ticks"
      ]
     }
    ]
@@ -69380,6 +71864,12 @@
      "args": [
       "player"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Cooldowns, reach and item use of the player"
+     ]
     }
    ]
   },
@@ -69409,6 +71899,12 @@
      "name": "category",
      "args": [
       "player"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Cooldown of an item"
      ]
     }
    ]
@@ -69475,6 +71971,12 @@
      "name": "category",
      "args": [
       "resources"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Icon of a resource pack"
      ]
     }
    ]
@@ -69586,6 +72088,12 @@
      "args": [
       "options"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Every option with its type, range and value"
+     ]
     }
    ]
   },
@@ -69668,6 +72176,12 @@
      "args": [
       "network"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Saved servers"
+     ]
     }
    ]
   },
@@ -69706,6 +72220,12 @@
      "args": [
       "network"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Add, change or remove a saved server"
+     ]
     }
    ]
   },
@@ -69736,6 +72256,12 @@
      "args": [
       "entity"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Model, cape and size of a player's skin"
+     ]
     }
    ]
   },
@@ -69765,6 +72291,12 @@
      "name": "category",
      "args": [
       "entity"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Pixels of a skin or cape"
      ]
     }
    ]
@@ -69831,6 +72363,12 @@
      "name": "category",
      "args": [
       "core"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "System, processor, memory and graphics load"
      ]
     }
    ]
@@ -69914,6 +72452,12 @@
      "args": [
       "audio"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Cover of the music playing on the system"
+     ]
     }
    ]
   },
@@ -69952,6 +72496,12 @@
      "args": [
       "audio"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Play, pause, skip or seek the music of the system"
+     ]
     }
    ]
   },
@@ -69981,6 +72531,12 @@
      "name": "category",
      "args": [
       "audio"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Say a text with the narrator"
      ]
     }
    ]
@@ -70100,6 +72656,12 @@
      "args": [
       "audio"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Music of the game playing now"
+     ]
     }
    ]
   },
@@ -70134,6 +72696,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Chunk columns waiting, being meshed and being uploaded"
+     ]
     }
    ]
   },
@@ -70292,6 +72860,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "How many actor poses were built or kept"
+     ]
     }
    ]
   },
@@ -70360,6 +72934,12 @@
     {
      "name": "internal",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Raised once after the module started; register commands, keys and layers here"
+     ]
     }
    ]
   },
@@ -70382,6 +72962,12 @@
     {
      "name": "internal",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Raised before the plugin is stopped or reloaded"
+     ]
     }
    ]
   },
@@ -70404,6 +72990,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Raised 20 times per second"
+     ]
     }
    ]
   },
@@ -70424,6 +73016,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Raised before each frame"
+     ]
     }
    ]
   },
@@ -70444,6 +73042,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A chat line arrived; cancel to hide it"
+     ]
     }
    ]
   },
@@ -70464,6 +73068,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "The player sends a message; cancel to keep it from the server"
+     ]
     }
    ]
   },
@@ -70479,6 +73089,12 @@
      "name": "hosts",
      "args": [
       "client"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "The client joined a server"
      ]
     }
    ]
@@ -70496,6 +73112,12 @@
      "args": [
       "client"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "The client left a server, with the reason"
+     ]
     }
    ]
   },
@@ -70511,6 +73133,12 @@
      "name": "hosts",
      "args": [
       "client"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A key bind of the plugin was pressed or released"
      ]
     }
    ]
@@ -70534,6 +73162,12 @@
     {
      "name": "internal",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A command of the plugin was run"
+     ]
     }
    ]
   },
@@ -70549,6 +73183,12 @@
      "name": "hosts",
      "args": [
       "client"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "The player was hurt"
      ]
     }
    ]
@@ -70566,6 +73206,12 @@
      "args": [
       "client"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "The player died"
+     ]
     }
    ]
   },
@@ -70581,6 +73227,12 @@
      "name": "hosts",
      "args": [
       "client"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "The player respawned"
      ]
     }
    ]
@@ -70598,6 +73250,12 @@
      "args": [
       "client"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "The player changed dimension"
+     ]
     }
    ]
   },
@@ -70613,6 +73271,12 @@
      "name": "hosts",
      "args": [
       "client"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Another screen opened or closed"
      ]
     }
    ]
@@ -70630,6 +73294,12 @@
      "args": [
       "client"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Another hotbar slot was selected, or its item changed"
+     ]
     }
    ]
   },
@@ -70646,6 +73316,12 @@
      "args": [
       "client"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "An entity appeared"
+     ]
     }
    ]
   },
@@ -70661,6 +73337,12 @@
      "name": "hosts",
      "args": [
       "client"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "An entity disappeared; only the id is filled"
      ]
     }
    ]
@@ -70682,6 +73364,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A sound is about to play; cancel to silence it"
+     ]
     }
    ]
   },
@@ -70704,6 +73392,12 @@
     {
      "name": "internal",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Answer to an HTTP request"
+     ]
     }
    ]
   },
@@ -70728,6 +73422,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A packet was received or sent"
+     ]
     }
    ]
   },
@@ -70748,6 +73448,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A title, subtitle or action bar arrived"
+     ]
     }
    ]
   },
@@ -70763,6 +73469,12 @@
      "name": "hosts",
      "args": [
       "client"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A setting of the plugin changed"
      ]
     }
    ]
@@ -70788,6 +73500,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "The mouse turns the view, with movement state"
+     ]
     }
    ]
   },
@@ -70808,6 +73526,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "The mouse moved during a grab"
+     ]
     }
    ]
   },
@@ -70828,6 +73552,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A mouse button was pressed or released"
+     ]
     }
    ]
   },
@@ -70848,6 +73578,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "The wheel turned during a grab"
+     ]
     }
    ]
   },
@@ -70868,6 +73604,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A key was pressed or released during a grab"
+     ]
     }
    ]
   },
@@ -70888,6 +73630,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Text was typed during a grab"
+     ]
     }
    ]
   },
@@ -70908,6 +73656,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Raised every frame while a screen is open"
+     ]
     }
    ]
   },
@@ -70928,6 +73682,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A slot is clicked"
+     ]
     }
    ]
   },
@@ -70948,6 +73708,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "The player starts breaking, attacks, interacts or uses an item; cancel to stop it"
+     ]
     }
    ]
   },
@@ -70964,6 +73730,12 @@
      "args": [
       "client"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A chunk arrived"
+     ]
     }
    ]
   },
@@ -70979,6 +73751,12 @@
      "name": "hosts",
      "args": [
       "client"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A chunk was dropped"
      ]
     }
    ]
@@ -70998,6 +73776,12 @@
       "client",
       "server"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A block changed"
+     ]
     }
    ]
   },
@@ -71013,6 +73797,12 @@
      "name": "hosts",
      "args": [
       "client"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "The resource packs were loaded again"
      ]
     }
    ]
@@ -71030,6 +73820,12 @@
      "args": [
       "client"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A world was entered"
+     ]
     }
    ]
   },
@@ -71045,6 +73841,12 @@
      "name": "hosts",
      "args": [
       "client"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A world was left"
      ]
     }
    ]
@@ -71064,6 +73866,12 @@
       "client",
       "server"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Every mod is loaded"
+     ]
     }
    ]
   },
@@ -71079,6 +73887,12 @@
      "name": "hosts",
      "args": [
       "client"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "The game is closing"
      ]
     }
    ]
@@ -71100,6 +73914,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A toast is about to show"
+     ]
     }
    ]
   },
@@ -71118,6 +73938,12 @@
       "client",
       "server"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A message of another mod"
+     ]
     }
    ]
   },
@@ -71133,6 +73959,12 @@
      "name": "hosts",
      "args": [
       "client"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A tooltip is being built; add lines with TooltipAppend"
      ]
     }
    ]
@@ -71150,6 +73982,12 @@
      "args": [
       "client"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A button of the plugin was pressed"
+     ]
     }
    ]
   },
@@ -71165,6 +74003,12 @@
      "name": "hosts",
      "args": [
       "client"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "The window gained or lost focus"
      ]
     }
    ]
@@ -71182,6 +74026,12 @@
      "args": [
       "client"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Answer to a server ping"
+     ]
     }
    ]
   },
@@ -71198,6 +74048,12 @@
      "args": [
       "server"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A player joined"
+     ]
     }
    ]
   },
@@ -71213,6 +74069,12 @@
      "name": "hosts",
      "args": [
       "server"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A player left"
      ]
     }
    ]
@@ -71234,6 +74096,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A player sent a message"
+     ]
     }
    ]
   },
@@ -71254,6 +74122,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A player breaks a block"
+     ]
     }
    ]
   },
@@ -71274,6 +74148,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A player places a block"
+     ]
     }
    ]
   },
@@ -71294,6 +74174,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A player is hurt; EventAmend changes the amount"
+     ]
     }
    ]
   },
@@ -71310,6 +74196,12 @@
      "args": [
       "server"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A player died"
+     ]
     }
    ]
   },
@@ -71325,6 +74217,12 @@
      "name": "hosts",
      "args": [
       "server"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A player respawned"
      ]
     }
    ]
@@ -71346,6 +74244,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A player uses a block"
+     ]
     }
    ]
   },
@@ -71366,6 +74270,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A player attacks an entity"
+     ]
     }
    ]
   },
@@ -71386,6 +74296,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "An entity is hurt"
+     ]
     }
    ]
   },
@@ -71401,6 +74317,12 @@
      "name": "hosts",
      "args": [
       "server"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "An entity died"
      ]
     }
    ]
@@ -71422,6 +74344,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "An entity is about to spawn"
+     ]
     }
    ]
   },
@@ -71442,6 +74370,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A player eats or drinks an item"
+     ]
     }
    ]
   },
@@ -71458,6 +74392,12 @@
      "args": [
       "server"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "The game mode of a player changed"
+     ]
     }
    ]
   },
@@ -71473,6 +74413,12 @@
      "name": "hosts",
      "args": [
       "server"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A player answered or closed a form"
      ]
     }
    ]
@@ -71494,6 +74440,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A player moved"
+     ]
     }
    ]
   },
@@ -71514,6 +74466,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Something explodes; EventAmend changes the power"
+     ]
     }
    ]
   },
@@ -71534,6 +74492,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A player drops an item"
+     ]
     }
    ]
   },
@@ -71554,6 +74518,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A player picks up an item"
+     ]
     }
    ]
   },
@@ -71574,6 +74544,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A player opens a container"
+     ]
     }
    ]
   },
@@ -71589,6 +74565,12 @@
      "name": "hosts",
      "args": [
       "server"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A player changed dimension"
      ]
     }
    ]
@@ -71610,6 +74592,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A command is about to run"
+     ]
     }
    ]
   },
@@ -71630,6 +74618,12 @@
     {
      "name": "cancellable",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A player tries to join; cancel to refuse"
+     ]
     }
    ]
   },
@@ -71653,6 +74647,12 @@
      "name": "category",
      "args": [
       "network"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A socket is connected"
      ]
     }
    ]
@@ -71682,6 +74682,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Data arrived on a socket"
+     ]
     }
    ]
   },
@@ -71705,6 +74711,12 @@
      "name": "category",
      "args": [
       "network"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A socket closed or failed to connect"
      ]
     }
    ]
@@ -71732,6 +74744,12 @@
     {
      "name": "hot",
      "args": []
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Samples of the microphone"
+     ]
     }
    ]
   },
@@ -71753,6 +74771,12 @@
      "name": "category",
      "args": [
       "gpu"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Bytes of a GpuBufferRead"
      ]
     }
    ]
@@ -71846,6 +74870,12 @@
      "args": [
       "mods"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A message of the other side of the connection on a mod channel"
+     ]
     }
    ]
   },
@@ -71916,6 +74946,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Frame of a screen the plugin replaces; cancel once the replacement is drawn"
+     ]
     }
    ]
   },
@@ -71952,6 +74988,12 @@
      "args": [
       "input"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A button or stick of a gamepad changed"
+     ]
     }
    ]
   },
@@ -71987,6 +75029,12 @@
      "name": "category",
      "args": [
       "input"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A finger touched, moved or left the screen"
      ]
     }
    ]
@@ -72050,6 +75098,12 @@
      "args": [
       "chat"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A line was added to the chat"
+     ]
     }
    ]
   },
@@ -72112,6 +75166,12 @@
      "args": [
       "chat"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "The text of the chat input changed"
+     ]
     }
    ]
   },
@@ -72140,6 +75200,12 @@
      "args": [
       "chat"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "The game asks for completions of an argument; answer with CommandSuggestReply"
+     ]
     }
    ]
   },
@@ -72167,6 +75233,12 @@
      "name": "category",
      "args": [
       "gfx"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Pixels of a captured frame"
      ]
     }
    ]
@@ -72318,6 +75390,12 @@
      "args": [
       "audio"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A sound is about to start; cancel to silence it"
+     ]
     }
    ]
   },
@@ -72380,6 +75458,12 @@
      "args": [
       "entity"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A status effect was added to or removed from an actor"
+     ]
     }
    ]
   },
@@ -72407,6 +75491,12 @@
      "name": "category",
      "args": [
       "entity"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "An actor used a totem of undying"
      ]
     }
    ]
@@ -72470,6 +75560,12 @@
      "args": [
       "world"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "The player placed a block"
+     ]
     }
    ]
   },
@@ -72497,6 +75593,12 @@
      "name": "category",
      "args": [
       "entity"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "An actor changed armor or held item"
      ]
     }
    ]
@@ -72526,6 +75628,12 @@
      "args": [
       "entity"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A player was added to or removed from the player list"
+     ]
     }
    ]
   },
@@ -72553,6 +75661,12 @@
      "name": "category",
      "args": [
       "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A boss bar changed or was removed"
      ]
     }
    ]
@@ -72582,6 +75696,12 @@
      "args": [
       "ui"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "The sidebar shows another objective or title"
+     ]
     }
    ]
   },
@@ -72609,6 +75729,12 @@
      "name": "category",
      "args": [
       "player"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "The server corrected the position of the player"
      ]
     }
    ]
@@ -72638,6 +75764,12 @@
      "args": [
       "player"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "The server pushed the player"
+     ]
     }
    ]
   },
@@ -72665,6 +75797,12 @@
      "name": "category",
      "args": [
       "options"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "An option of the game changed"
      ]
     }
    ]
@@ -72912,6 +76050,12 @@
      "args": [
       "core"
      ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A message on a topic the plugin subscribed to"
+     ]
     }
    ]
   },
@@ -72939,6 +76083,12 @@
      "name": "category",
      "args": [
       "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "A custom projectile hit a block or an entity"
      ]
     }
    ]

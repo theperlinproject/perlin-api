@@ -1,31 +1,68 @@
 # Perlin API documentation
 
+The API is at revision 28. A plugin built for an older revision keeps working, see [Versioning](versioning.md).
+
+## Start here
+
 | Guide | What it covers |
 | --- | --- |
 | [Getting started](getting-started.md) | Get the headers, write a first plugin, build it, run it |
 | [Building plugins](building.md) | `build.sh`, `build.cmd`, Emscripten and wasi-sdk, plain C, your own CMake project, installing |
 | [Plugins and the C++ API](cpp-api.md) | `perlin::Plugin`, typed events, commands, options, timers |
-| [Manifest and permissions](manifest.md) | `name.json`, permissions and approval, the sandbox |
+| [Manifest and permissions](manifest.md) | The JSON of a mod, permissions and approval, dependencies, the sandbox |
 | [Settings](settings.md) | Declaring settings in the manifest and reading them in code |
-| [Client hooks](hooks.md) | Messaging other mods and ordering handlers |
-| [Revision 10](REVISION10.md) | Content registration, machines, dimensions, actor behaviors and dependencies |
-| [Background callbacks](background.md) | Nonblocking frames, queued guest tasks, read-only snapshots and the shared CPU budget |
-| [Graphics and input](graphics-and-input.md) | Drawing with your own renderer, raw input |
-| [Drawing with the GPU](gpu.md) | The `gpu` permission: shader packs, buffers, textures, pipelines and command streams that draw under or over the HUD; blur, custom fonts, compute |
-| [Camera, block rendering and animation](camera-blocks-animation.md) | Freelook and freecam, x-ray and block remapping, bone poses, emotes, animation packs, faster gfx (revision 2) |
-| [Building real features](feature-guide.md) | HUD, visuals, input, chat, sound and network features, and which calls build them; what is not in the API yet |
-| [Network, audio and slots](live-features.md) | Sockets and WebSockets, audio streams, microphone, item info, slot overlays, connection stats, `Capabilities` |
+| [Building real features](feature-guide.md) | Which calls build which feature |
+| [Speed and platforms](performance.md) | Where plugins are compiled and where they are interpreted, and how to keep them fast |
+
+## Look something up
+
+| Page | What it covers |
+| --- | --- |
+| [Operations by area](OPERATIONS.md) | Every operation with its permission, its revision and one line of explanation (generated) |
+| [Reference](API.md) | Every operation, event, type and enum with all fields (generated) |
+| [What each revision added](REVISIONS.md) | All revisions, with the guide of each one (generated) |
+| [What plugins cannot do](CLIENT-COVERAGE.md) | The limits, and why they exist |
+
+## Client guides
+
+| Guide | What it covers |
+| --- | --- |
 | [Using the game API](game-api.md) | `game::`, `act::`, `ui::`, `io::`, camera, motion, blocks |
-| [Other languages](other-languages.md) | The wire contract for non-C++ plugins |
-| [Versioning and compatibility](versioning.md) | How plugins and the API stay compatible without matching versions |
+| [Client hooks](hooks.md) | HUD, screens, entities, tooltips, messages between mods |
+| [Graphics and input](graphics-and-input.md) | HUD drawing, your own renderer, Dear ImGui, raw input |
+| [Retained graphics](REVISION5.md) | Layers that are sent once and then moved or hidden, batch calls, pack files |
+| [Drawing with the GPU](gpu.md) | Your own shaders, buffers, textures, pipelines and compute |
+| [Camera, block rendering and animation](camera-blocks-animation.md) | Freelook and freecam, x-ray, bone poses, emotes, animation packs |
+| [Presentation and movement](presentation.md) | Terrain materials, world depth, widgets, hand and movement |
+| [Lighting](REVISION7.md) | Fullbright, light rules for blocks, moving lights |
+| [Effects, lights and camera paths](REVISION22.md) | Post effects, coloured lights, camera paths, audio filters, decals |
+| [Rigging, atmosphere, emitters, waypoints](REVISION23.md) | Bones, tint and scale of actors, sky and fog, 3D sound, markers |
+| [Packets, forms, input, items, chat, HUD, rendering](REVISION26.md) | The largest revision, made from the gaps that mod ports found |
+| [Packet control](PACKETS.md) | Watch, hold, edit and release packets |
+| [Network, audio and slots](live-features.md) | Sockets, audio streams, microphone, item info, slot overlays |
+| [Subsystem extensions](EXTENSIONS.md) | Screen replacement, audio voices, in-memory packs, services, profiler |
+| [Client automation](AUTOMATION.md) | Replays, local actors, running without a window |
+| [Background callbacks](background.md) | Frames and tasks the game does not wait for |
+| [Culling](REVISION27.md) | Leave out what is behind walls |
+| [Performance control](REVISION28.md) | Chunk work, animation rates, memory |
+
+## Server and content
+
+| Guide | What it covers |
+| --- | --- |
+| [Content mods](content-mods.md) | A server mod and a client mod that belong together |
+| [Items, blocks, machines, dimensions](REVISION10.md) | Registering content and generating it |
+| [Mobs and projectiles](REVISION7.md#server-simulated-actors) | Spawn and control simulated actors |
+| [World edits and recipes](REVISION8.md) | Regions, block transactions, recipes, mob traits |
+| [Timers, data jobs, mob navigation](REVISION9.md) | Timers, compression, snapshots, mob equipment and effects |
+| [Custom projectiles and undoable edits](REVISION23.md) | Projectiles with your own physics, fill, copy, paste, undo |
+
+## Working on the API itself
+
+| Guide | What it covers |
+| --- | --- |
+| [Versioning and compatibility](versioning.md) | How plugins and the API stay compatible |
+| [Other languages](other-languages.md) | The wire contract for plugins that are not C++ |
 | [Schema and code generation](schema-and-codegen.md) | The `.papi` schema and what is generated from it |
 | [Contributing](contributing.md) | Repository layout, changing the API, tests |
-| [Reference](API.md) | Every operation, event, type and enum (generated) |
-
-[Revision 5: retained graphics, batch calls and mounted pack assets](REVISION5.md)
-
-[Subsystem extensions](EXTENSIONS.md) — restored screen replacement, audio voices, runtime assets, services, and local-world controls.
-
-[Revision 7: lighting and authoritative server actors](REVISION7.md).
-
-See [Expansion roadmap](EXPANSION_ROADMAP.md) for the current revision and proposed future capabilities.
+| [Roadmap](EXPANSION_ROADMAP.md) | What is still open |

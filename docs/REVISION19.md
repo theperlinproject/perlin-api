@@ -1,6 +1,6 @@
 # Client API revision 19
 
-[Schema](../api/99_rev19.papi) · [Full coverage](CLIENT-COVERAGE.md) · [Revision 18](REVISION18.md)
+[Schema](../api/99_rev19.papi) · [Limits](CLIENT-COVERAGE.md) · [Revision 18](REVISION18.md)
 
 | Operation | Permission | Behavior |
 | --- | --- | --- |
