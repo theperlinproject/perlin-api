@@ -1,6 +1,6 @@
 # Camera, block rendering and animation
 
-Revision 2 of the API adds freelook and freecam, client-side block remapping (x-ray, ore highlighting, swapped blocks), bone posing for any entity (emotes, custom animations, animation packs), a switch between Java and Bedrock animation sets, and the first-person hand state. Everything here is drawn on your own screen only: the server never sees it. Check for it with `game::api_info()->revision >= 2`.
+This page covers freelook and freecam, client-side block remapping (x-ray, ore highlighting, swapped blocks), bone posing for any entity (emotes, custom animations, animation packs), a switch between Java and Bedrock animation sets, and the first-person hand state. Everything here is drawn on your own screen only: the server never sees it.
 
 | Header | What it gives you |
 | --- | --- |

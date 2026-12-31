@@ -17,9 +17,9 @@ struct ActorRate @since(28) {
 }
 struct ActorWork @since(28) @doc("Of the last frame") { posesBuilt: u32; posesKept: u32 @doc("kept because of ActorRatesSet"); }
 
-op ChunkWorkGet = 0x9D00 @since(28) @hosts(client) @category(render) @hot -> ChunkWork;
+op ChunkWorkGet = 0x9D00 @since(28) @hosts(client) @category(render) @hot -> ChunkWork @doc("Chunk columns waiting, being meshed and being uploaded");
 op ChunkTuneSet = 0x9D01 @since(28) @hosts(client) @permission(Control) @category(render) (tune: ChunkTune, ticks: i32) @doc("Pace of meshing and uploads. Shown columns around the player are never held back, so block changes there appear at once. The defaults clear it");
 op ChunkRebuild = 0x9D02 @since(28) @hosts(client) @permission(Control) @category(render) (chunks: list<pair<i32, i32>> @max(256) @doc("chunk coordinates")) @doc("Queue a new mesh for loaded columns in view distance; others are ignored. The old mesh stays until the new one is ready");
 op ActorRatesSet = 0x9D03 @since(28) @hosts(client) @category(render) (rates: list<ActorRate> @max(64), ticks: i32) @doc("Build the poses of actors less often. They still move smoothly. The lowest matching rate counts, the local player is left alone. Replaces the previous list");
-op ActorWorkGet = 0x9D04 @since(28) @hosts(client) @category(render) @hot -> ActorWork;
+op ActorWorkGet = 0x9D04 @since(28) @hosts(client) @category(render) @hot -> ActorWork @doc("How many actor poses were built or kept");
 op MemoryTrim = 0x9D05 @since(28) @hosts(client) @permission(Control) @category(core) (chunkCaches: bool @doc("also drop spare chunk buffers")) @doc("Return free memory to the system. Takes some milliseconds, so use it on a loading screen. At most once in 10 seconds, else Unavailable");

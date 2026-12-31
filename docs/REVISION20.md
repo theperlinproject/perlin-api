@@ -1,6 +1,6 @@
-# Perlin 99 plugin API revision 20
+# Perlin API revision 20
 
-[Schema](../api/99_rev20.papi) · [Coverage](CLIENT-COVERAGE.md) · [Previous revision](REVISION19.md)
+[Schema](../api/99_rev20.papi) · [Limits](CLIENT-COVERAGE.md) · [Previous revision](REVISION19.md)
 
 ## Shared bindings
 

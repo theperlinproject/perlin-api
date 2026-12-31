@@ -1,6 +1,6 @@
 # Client access in revision 17
 
-Build the plugin against the included SDK and the game against the same schema. C++ imports use perlin::api from perlin/perlin.hpp. The generated [reference](API.md) has the C wire declarations. Existing packet controls remain available in [revision 16](PACKETS.md). See [coverage and limits](CLIENT-COVERAGE.md).
+Build the plugin against the included SDK and the game against the same schema. C++ imports use perlin::api from perlin/perlin.hpp. The generated [reference](API.md) has the C wire declarations. Existing packet controls remain available in [revision 16](PACKETS.md). See [what plugins cannot do](CLIENT-COVERAGE.md).
 
 ## Examples
 

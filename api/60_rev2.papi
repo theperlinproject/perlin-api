@@ -93,10 +93,10 @@ struct BlockRemapStateData @since(2) {
 
 op CameraDetach = 0x1600 @since(2) @hosts(client) @permission(Control) @category(camera) CameraDetachState @doc("freelook and freecam");
 op CameraDetachGet = 0x1601 @since(2) @hosts(client) @category(camera) -> CameraDetachState @doc("the detach in effect, mode Attached when none");
-op BlockRemapSet = 0x1610 @since(2) @hosts(client) @category(render) BlockRemapData;
-op BlockRemapClear = 0x1611 @since(2) @hosts(client) @category(render) (id: string @doc("empty clears every set of this plugin"));
-op BlockRemapState = 0x1612 @since(2) @hosts(client) @category(render) -> BlockRemapStateData;
-op EntityBonePose = 0x1620 @since(2) @hosts(client) @category(render) @hot BonePoseData;
-op EntityBonePoseClear = 0x1621 @since(2) @hosts(client) @category(render) (entity: u64 @doc("runtime id, 0 for the local player"));
-op AnimationStyleSet = 0x1622 @since(2) @hosts(client) @category(render) AnimationStyleData;
-op HandState = 0x1623 @since(2) @hosts(client) @category(render) @hot -> HandStateData;
+op BlockRemapSet = 0x1610 @since(2) @hosts(client) @category(render) BlockRemapData @doc("Draw blocks as other blocks, or hide them");
+op BlockRemapClear = 0x1611 @since(2) @hosts(client) @category(render) (id: string @doc("empty clears every set of this plugin")) @doc("Remove a set of block rules");
+op BlockRemapState = 0x1612 @since(2) @hosts(client) @category(render) -> BlockRemapStateData @doc("How many block states are hidden or replaced");
+op EntityBonePose = 0x1620 @since(2) @hosts(client) @category(render) @hot BonePoseData @doc("Rotate, move and scale bones of an entity for some ticks");
+op EntityBonePoseClear = 0x1621 @since(2) @hosts(client) @category(render) (entity: u64 @doc("runtime id, 0 for the local player")) @doc("Remove a bone pose");
+op AnimationStyleSet = 0x1622 @since(2) @hosts(client) @category(render) AnimationStyleData @doc("Choose the Java or Bedrock animations");
+op HandState = 0x1623 @since(2) @hosts(client) @category(render) @hot -> HandStateData @doc("Swing, raise and use progress of the hands and what they hold");

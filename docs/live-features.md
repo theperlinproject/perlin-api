@@ -7,9 +7,8 @@ Everything here is in `perlin/live.hpp`, which `perlin/perlin.hpp` includes. The
 A plugin can be built against operations a host does not serve yet. Ask before relying on one:
 
 ```cpp
-if (!perlin::live::supports(perlin::abi::Op::PostEffect)) {
-
-}
+if (!perlin::live::supports(perlin::abi::Op::CullBoxesTest))
+    use_the_slower_way();
 ```
 
 `live::capabilities()` returns the id of every operation the running host serves. Calling an operation the host does not know returns an error where `unsupported()` is true; one the host knows but cannot do right now returns an error where `unavailable()` is true.
@@ -89,4 +88,4 @@ perlin::live::slot_overlay("cooldown", 1, "", 0.4f, 0xFFFFFFFF, 0x66000000);
 
 ## Post effects
 
-`Op::PostEffect` takes brightness, contrast, saturation, gamma, a tint, vignette, blur, grayscale and invert. It is part of the frozen contract, so plugins can be written against it. A host that cannot apply it leaves it out of `capabilities()`; the Perlin client does not apply it yet.
+`Op::PostEffect` sets brightness, contrast, saturation, gamma, a tint, vignette, blur, grayscale and invert of the picture. Ask `Op::PostEffectAvailable` first: Java shader packs and some graphics APIs cannot apply it. [Subsystem extensions](EXTENSIONS.md#rendering-and-resources) has an example. Since revision 22, `PostEffectSet` keeps several named passes in order, see [Revision 22](REVISION22.md).

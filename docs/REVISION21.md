@@ -1,6 +1,6 @@
 # Perlin API revision 21
 
-[Wire contract](../api/99_rev21.papi) · [Client coverage](CLIENT-COVERAGE.md) · [Shared bindings](REVISION20.md)
+[Wire contract](../api/99_rev21.papi) · [Limits](CLIENT-COVERAGE.md) · [Shared bindings](REVISION20.md)
 
 ## Input
 

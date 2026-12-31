@@ -22,37 +22,17 @@ PERLIN_REGISTER(Hello)
 ```
 
 * Documentation: [docs/](docs/README.md), starting with [Getting started](docs/getting-started.md).
-* Every operation and event: [docs/API.md](docs/API.md).
 * Use the headers from CMake: `FetchContent_Declare(perlin_api GIT_REPOSITORY https://github.com/theperlinproject/perlin-api.git GIT_TAG main)`, then `target_link_libraries(my_plugin PRIVATE perlin::api)`. Or just add `sdk/` to the include path.
 * Changing the API: [docs/contributing.md](docs/contributing.md).
 
-For revision 4 replay and local-actor examples, see [Client automation](docs/AUTOMATION.md).
+## Find your way
 
-For revision 5, see [Retained graphics and expanded host access](docs/REVISION5.md).
-
-The complete revision 5 SDK also includes [subsystem extensions](docs/EXTENSIONS.md) from the expanded revision 4 client.
-
-For revision 9, see [Timers, asynchronous jobs, world snapshots and native mob control](docs/REVISION9.md).
-For revision 10, see [Content, dependencies, background work and rendering](docs/REVISION10.md).
-
-For revision 8, see [GPU, jobs, world tools, content and peer capabilities](docs/REVISION8.md).
-
-For revision 7, see [Lighting and authoritative server actors](docs/REVISION7.md).
-
-[Revision 16 packet observation, capture and editing](docs/PACKETS.md)
-
-[Revision 17 client access and examples](docs/REVISION17.md) · [Client coverage and remaining gaps](docs/CLIENT-COVERAGE.md)
-
-[Revision 18 client operations](docs/REVISION18.md)
-
-[Revision 19 game state, performance and GPU controls](docs/REVISION19.md)
-
-[Revision 20 shared bindings, runtime assets and client operations](docs/REVISION20.md)
-
-[Revision 21 client operations](docs/REVISION21.md)
-
-[Revision 26: packets, forms, input, items, chat, HUD, rendering and system access](docs/REVISION26.md)
-
-[Revision 27: culling](docs/REVISION27.md)
-
-[Revision 28: performance control](docs/REVISION28.md)
+| You want to | Read |
+| --- | --- |
+| Write a first plugin | [Getting started](docs/getting-started.md) |
+| Know which call builds a feature | [Building real features](docs/feature-guide.md) |
+| Look up an operation | [Operations by area](docs/OPERATIONS.md), [full reference](docs/API.md) |
+| See what a revision added | [All revisions](docs/REVISIONS.md) |
+| Know what is not possible | [What plugins cannot do](docs/CLIENT-COVERAGE.md) |
+| Run on phones, consoles and the web | [Speed and platforms](docs/performance.md) |
+| Copy a working mod | [examples/](examples) |

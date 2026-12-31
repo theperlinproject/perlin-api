@@ -17,7 +17,7 @@ struct CullSection @since(27) { cell: CullCell @doc("section coordinates, block 
 struct CullStats @since(27) @doc("Counts of the last frame") {
     actors: u32; actorsDrawn: u32; actorsHidden: u32 @doc("by plugins"); blockEntities: u32; blockEntitiesDrawn: u32; blockEntitiesHidden: u32; sections: u32; sectionsDrawn: u32; sectionsHidden: u32;
 }
-op CullViewGet = 0x9BD2 @since(27) @hosts(client) @category(render) @hot -> CullView;
+op CullViewGet = 0x9BD2 @since(27) @hosts(client) @category(render) @hot -> CullView @doc("Camera position, frustum planes and render distance");
 op CullActorsGet = 0x9BD3 @since(27) @hosts(client) @category(render) @hot (radius: f32 @doc("0 is every loaded actor"), limit: u32 @max(4096)) -> (actors: list<CullActor>) @doc("Nearest first, without the local player");
 op CullBoxesTest = 0x9BD4 @since(27) @hosts(client) @category(render) @hot (boxes: list<CullBox> @max(4096), frustum: bool, occlusion: bool, maxDistance: f32 @doc("a box farther away counts as visible to the occlusion test; 0 is no limit")) -> (visible: bytes @doc("one byte per box, 1 when visible")) @doc("Occlusion asks whether full opaque blocks hide every tested point of the box from the camera. A box around the camera is visible");
 op CullActorsSet = 0x9BD5 @since(27) @hosts(client) @category(render) @hot (hidden: list<u64> @max(4096), nameTags: bool @doc("keep drawing their name tags"), ticks: i32) @doc("Leave actors out of the picture, shadows included. They still move, are heard and can be hit. Replaces the previous list");
@@ -25,4 +25,4 @@ op CullBlockEntitiesGet = 0x9BD6 @since(27) @hosts(client) @category(render) (ra
 op CullBlockEntitiesSet = 0x9BD7 @since(27) @hosts(client) @category(render) (hidden: list<CullCell> @max(4096), ticks: i32) @doc("Replaces the previous list");
 op CullSectionsGet = 0x9BD8 @since(27) @hosts(client) @category(render) (radius: i32 @unit(chunks) @max(64), limit: u32 @max(16384)) -> (sections: list<CullSection>) @doc("Meshed terrain sections, nearest first");
 op CullSectionsSet = 0x9BD9 @since(27) @hosts(client) @category(render) (hidden: list<CullCell> @max(16384), ticks: i32) @doc("Leave terrain sections out of the picture. Collision and actors stay. Replaces the previous list");
-op CullStatsGet = 0x9BDA @since(27) @hosts(client) @category(render) @hot -> CullStats;
+op CullStatsGet = 0x9BDA @since(27) @hosts(client) @category(render) @hot -> CullStats @doc("How many actors, block entities and sections are drawn and hidden");

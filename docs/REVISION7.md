@@ -76,7 +76,3 @@ void spawn_named_pig() {
 | `server_crystal_spawn` | Spawn an end crystal, optionally showing its base. |
 
 Existing `entity_remove`, `entity_damage`, `entity_set_velocity`, `entity_teleport`, `entity_info`, `drop_item`, and the older entity-spawn methods are still available. Actor runtime IDs are scoped to a running server, not persistent save-file IDs. This revision does not introduce new mob AI, a cross-dimension actor-transfer API, or custom projectile payloads. Use the normal content registration API for new mob definitions. The server must enforce gameplay and permission rules independently of any client plugin.
-
-## Testing
-
-SDK tests cover new operation IDs, wire decoding, permission denial and malformed requests. The client has ownership/limits and propagated-light regressions; the server has policy and authoritative actor integration regressions. Full renderer/server integration tests require the respective host dependencies.

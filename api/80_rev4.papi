@@ -41,13 +41,13 @@ struct LocalActorState @since(4) @doc("A render-only entity in the current clien
     nameTag: string; onGround: bool = true; variables: list<LocalActorVariable>;
 }
 struct LocalActorEntry @since(4) { id: u64; state: LocalActorState; }
-op ReplaySubmit = 0x8000 @since(4) @hosts(client) @permission(Control, Files) @category(replay) ReplayActionData -> u64;
-op ReplayResult = 0x8001 @since(4) @hosts(client) @permission(Control, Files) @category(replay) (ticket: u64) -> ReplayCommandInfo;
-op ReplayStatus = 0x8002 @since(4) @hosts(client) @permission(Control, Files) @category(replay) -> ReplayStateInfo;
-op ReplayTimelineGet = 0x8003 @since(4) @hosts(client) @permission(Control, Files) @category(replay) -> ReplayTimelineData;
-op LocalActorSpawn = 0x8010 @since(4) @hosts(client) @permission(Control) @category(actors) LocalActorState -> u64;
-op LocalActorUpdate = 0x8011 @since(4) @hosts(client) @permission(Control) @category(actors) LocalActorEntry;
-op LocalActorGet = 0x8012 @since(4) @hosts(client) @permission(Control) @category(actors) (id: u64) -> LocalActorState;
-op LocalActorRemove = 0x8013 @since(4) @hosts(client) @permission(Control) @category(actors) (id: u64);
-op LocalActorList = 0x8014 @since(4) @hosts(client) @permission(Control) @category(actors) -> (actors: list<LocalActorEntry>);
-op ClientHeadless = 0x8020 @since(4) @hosts(client) @category(core) -> bool;
+op ReplaySubmit = 0x8000 @since(4) @hosts(client) @permission(Control, Files) @category(replay) ReplayActionData -> u64 @doc("Queue a replay action, such as record, open, seek or export; returns a ticket");
+op ReplayResult = 0x8001 @since(4) @hosts(client) @permission(Control, Files) @category(replay) (ticket: u64) -> ReplayCommandInfo @doc("Outcome of a replay action by ticket");
+op ReplayStatus = 0x8002 @since(4) @hosts(client) @permission(Control, Files) @category(replay) -> ReplayStateInfo @doc("Recording and playback state");
+op ReplayTimelineGet = 0x8003 @since(4) @hosts(client) @permission(Control, Files) @category(replay) -> ReplayTimelineData @doc("Camera, speed and time keyframes");
+op LocalActorSpawn = 0x8010 @since(4) @hosts(client) @permission(Control) @category(actors) LocalActorState -> u64 @doc("Spawn an actor that exists on this client only");
+op LocalActorUpdate = 0x8011 @since(4) @hosts(client) @permission(Control) @category(actors) LocalActorEntry @doc("Replace the state of a local actor");
+op LocalActorGet = 0x8012 @since(4) @hosts(client) @permission(Control) @category(actors) (id: u64) -> LocalActorState @doc("State of a local actor");
+op LocalActorRemove = 0x8013 @since(4) @hosts(client) @permission(Control) @category(actors) (id: u64) @doc("Remove a local actor");
+op LocalActorList = 0x8014 @since(4) @hosts(client) @permission(Control) @category(actors) -> (actors: list<LocalActorEntry>) @doc("Local actors of the plugin");
+op ClientHeadless = 0x8020 @since(4) @hosts(client) @category(core) -> bool @doc("Whether the client runs without a window");

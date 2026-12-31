@@ -1,23 +1,23 @@
 struct WidgetStyle @since(20) { theme: string; id: string; hidden: bool; dx: f32; dy: f32; text: string; width: f32; height: f32; color: string; fontSize: f32; align: string; }
 struct UpdateChoice @since(20) { id: i32; label: string; }
 struct GpuFrameSample @since(20) { sequence: u64; frameMs: f64; gpuMs: f64; }
-op ClientBindMany = 0x9700 @since(20) @hosts(client) @permission(Control) @category(input) (binding: string, actions: list<string>);
-op ClientBoundActions = 0x9701 @since(20) @hosts(client) @permission(Control) @category(input) (binding: string) -> (actions: list<string>);
-op WidgetStylesSet = 0x9702 @since(20) @hosts(client) @permission(Control) @category(ui) (styles: list<WidgetStyle>);
-op WidgetThemeGet = 0x9703 @since(20) @hosts(client) @permission(Control) @category(ui) (overlay: bool) -> (theme: string);
-op BookDraftRead = 0x9704 @since(20) @hosts(client) @permission(Control) @category(ui) (token: u64) -> (pages: list<string>, title: string);
-op BookSign = 0x9705 @since(20) @hosts(client) @permission(Control) @category(ui) (token: u64, title: string);
-op FormFieldOptions = 0x9706 @since(20) @hosts(client) @permission(Control) @category(ui) (token: u64, field: u32) -> (choices: list<string>, visible: bool, disabled: bool, placeholder: string);
-op ActorVariablesSet = 0x9707 @since(20) @hosts(client) @permission(Control) @category(actors) (actor: u64, ticks: u32, variables: list<MolangNumeric>);
-op ActorVariablesGet = 0x9708 @since(20) @hosts(client) @permission(Control) @category(actors) (actor: u64) -> (variables: list<MolangNumeric>);
-op ActorClipStop = 0x9709 @since(20) @hosts(client) @permission(Control) @category(actors) (actor: u64, animation: string, controller: string) -> (removed: u32);
-op AudioVoiceInspect = 0x970A @since(20) @hosts(client) @category(audio) (id: u64) -> (seconds: f64, duration: f64, volume: f32, pitch: f32, paused: bool, looping: bool, positional: bool, x: f64, y: f64, z: f64, range: f32, fading: bool);
-op AudioListenerGet = 0x970B @since(20) @hosts(client) @category(audio) -> (x: f64, y: f64, z: f64, yaw: f32);
-op RecipeInventoryMatch = 0x970C @since(20) @hosts(client) @category(inventory) (index: i32, cell: u32) -> (slots: list<i32>);
-op UpdateStatusGet = 0x970D @since(20) @hosts(client) @category(core) -> (supported: bool, build: string, number: i32, state: u32, progress: f32, latest: string, manual: bool, pending: bool);
-op UpdateChoicesGet = 0x970E @since(20) @hosts(client) @category(core) -> (choices: list<UpdateChoice>);
-op GpuFrameTrace = 0x970F @since(20) @hosts(client) @category(render) (after: u64, limit: u32) -> (samples: list<GpuFrameSample>);
-op SceneStateGet = 0x9710 @since(20) @hosts(client) @category(world) -> (serial: u64, local: bool, replay: bool, initialized: bool, paused: bool, connected: bool);
-op RuntimeAssetsPatch = 0x9711 @since(20) @hosts(client) @permission(Files) @category(resources) (writes: list<RuntimeAsset>, removes: list<string>);
-op RuntimeAssetRead = 0x9712 @since(20) @hosts(client) @permission(Files) @category(resources) (path: string, offset: u32, limit: u32) -> (total: u32, data: bytes);
-op WorldClockGet = 0x9713 @since(20) @hosts(client) @category(world) -> (timeKnown: bool, day: i64, dayTicks: i32, totalKnown: bool, ticks: f64, transitioning: bool, flat: bool, hardcore: bool, rain: f32, thunder: f32);
+op ClientBindMany = 0x9700 @since(20) @hosts(client) @permission(Control) @category(input) (binding: string, actions: list<string>) @doc("Bind one input to several actions");
+op ClientBoundActions = 0x9701 @since(20) @hosts(client) @permission(Control) @category(input) (binding: string) -> (actions: list<string>) @doc("Actions an input is bound to");
+op WidgetStylesSet = 0x9702 @since(20) @hosts(client) @permission(Control) @category(ui) (styles: list<WidgetStyle>) @doc("Style widgets of the game by theme and id");
+op WidgetThemeGet = 0x9703 @since(20) @hosts(client) @permission(Control) @category(ui) (overlay: bool) -> (theme: string) @doc("Theme of the open screen or overlay");
+op BookDraftRead = 0x9704 @since(20) @hosts(client) @permission(Control) @category(ui) (token: u64) -> (pages: list<string>, title: string) @doc("Pages and title of the book draft");
+op BookSign = 0x9705 @since(20) @hosts(client) @permission(Control) @category(ui) (token: u64, title: string) @doc("Sign the book draft");
+op FormFieldOptions = 0x9706 @since(20) @hosts(client) @permission(Control) @category(ui) (token: u64, field: u32) -> (choices: list<string>, visible: bool, disabled: bool, placeholder: string) @doc("Choices, visibility and placeholder of a form field");
+op ActorVariablesSet = 0x9707 @since(20) @hosts(client) @permission(Control) @category(actors) (actor: u64, ticks: u32, variables: list<MolangNumeric>) @doc("Override numeric animation variables of an actor for some ticks");
+op ActorVariablesGet = 0x9708 @since(20) @hosts(client) @permission(Control) @category(actors) (actor: u64) -> (variables: list<MolangNumeric>) @doc("Overrides of an actor");
+op ActorClipStop = 0x9709 @since(20) @hosts(client) @permission(Control) @category(actors) (actor: u64, animation: string, controller: string) -> (removed: u32) @doc("Stop an animation on an actor, on this client");
+op AudioVoiceInspect = 0x970A @since(20) @hosts(client) @category(audio) (id: u64) -> (seconds: f64, duration: f64, volume: f32, pitch: f32, paused: bool, looping: bool, positional: bool, x: f64, y: f64, z: f64, range: f32, fading: bool) @doc("Position, duration and settings of a voice");
+op AudioListenerGet = 0x970B @since(20) @hosts(client) @category(audio) -> (x: f64, y: f64, z: f64, yaw: f32) @doc("Position and yaw of the listener");
+op RecipeInventoryMatch = 0x970C @since(20) @hosts(client) @category(inventory) (index: i32, cell: u32) -> (slots: list<i32>) @doc("Inventory slots that fit a cell of a recipe");
+op UpdateStatusGet = 0x970D @since(20) @hosts(client) @category(core) -> (supported: bool, build: string, number: i32, state: u32, progress: f32, latest: string, manual: bool, pending: bool) @doc("State of the updater of the game");
+op UpdateChoicesGet = 0x970E @since(20) @hosts(client) @category(core) -> (choices: list<UpdateChoice>) @doc("Releases the updater offers");
+op GpuFrameTrace = 0x970F @since(20) @hosts(client) @category(render) (after: u64, limit: u32) -> (samples: list<GpuFrameSample>) @doc("GPU time of recent frames");
+op SceneStateGet = 0x9710 @since(20) @hosts(client) @category(world) -> (serial: u64, local: bool, replay: bool, initialized: bool, paused: bool, connected: bool) @doc("Serial, connection, replay and pause state of the world");
+op RuntimeAssetsPatch = 0x9711 @since(20) @hosts(client) @permission(Files) @category(resources) (writes: list<RuntimeAsset>, removes: list<string>) @doc("Add and remove single files of the plugin's in-memory pack");
+op RuntimeAssetRead = 0x9712 @since(20) @hosts(client) @permission(Files) @category(resources) (path: string, offset: u32, limit: u32) -> (total: u32, data: bytes) @doc("Read a file of the plugin's in-memory pack");
+op WorldClockGet = 0x9713 @since(20) @hosts(client) @category(world) -> (timeKnown: bool, day: i64, dayTicks: i32, totalKnown: bool, ticks: f64, transitioning: bool, flat: bool, hardcore: bool, rain: f32, thunder: f32) @doc("Day, time, weather and transition state of the world");

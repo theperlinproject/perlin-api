@@ -12,16 +12,16 @@ A plugin built today keeps working on every later game, and a game keeps serving
 
 ## What a plugin declares
 
-Every plugin built with these headers (C++ or C) exports `perlin_api_revision`, which returns the revision of the headers it was built with. Nothing has to be done by hand. A plugin in another language exports the same function (`() -> u32`, see [Other languages](other-languages.md)). A plugin without the export is treated as revision 1.
+Every plugin built with these headers (C++ or C) exports `perlin_api_revision`, which returns the revision of the headers it was built with. Nothing has to be done by hand. A plugin in another language exports the same function (`() -> i32`, see [Other languages](other-languages.md)). A plugin without the export is treated as revision 1.
 
-The game reads it when the plugin loads and writes it to the log (`my_plugin: wasm64 on WasmEdge, api revision 1`). It then:
+The game reads it when the plugin loads and writes it to the log (`my_plugin: wasm64 on Wasmtime 48.0.12, api revision 28`). It then:
 
 * serves every operation the game has, whatever the plugin's revision, and hands the revision to the operation's handler, so that if behaviour ever has to differ between revisions the handler can branch on it;
 * loads a plugin that is newer than the game anyway, says so in the log, and answers the operations it does not have with `UnknownOp`, so a plugin can degrade instead of failing to start;
 * answers `game::api_info()` with the host's major, revision and oldest revision, and the revision the calling plugin declared.
 
 ```cpp
-if (auto info = game::api_info(); info && info->revision >= 2) {
+if (auto info = game::api_info(); info && info->revision >= 28) {
     use_the_newer_feature();
 }
 ```
@@ -30,7 +30,7 @@ An operation the game does not have returns `Error::status == UnknownOp`; an eve
 
 ## What is frozen
 
-Each released revision is frozen in `api/baselines/rev<N>.json`, and `tools/check_compat.py` (run by `ctest`) compares the schema with every one of them. Against a frozen revision, none of these may change:
+Frozen revisions are stored in `api/baselines/rev<N>.json`, and `tools/check_compat.py` (run by `ctest`) compares the schema with every one of them. Against a frozen revision, none of these may change:
 
 * an operation's id, name, request, response, permissions, or the programs that host it (a host may be added, never dropped);
 * an event's id, name, payload or hosts;
@@ -57,7 +57,7 @@ The newest revision stays open to corrections until it ships. Freezing it is one
 python3 tools/check_compat.py --update
 ```
 
-From then on the checker holds every later change to it. Revision 1 is frozen; revision 2 (freelook and freecam, block remapping, bone poses, animation styles, hand state) is open until it ships. `check_compat.py` lets `ApiRevision` grow but never shrink.
+From then on the checker holds every later change to it. The newest baseline is revision 11, and it covers everything before it. Later revisions follow the same rule by convention until they are frozen too. `check_compat.py` lets `ApiRevision` grow but never shrink.
 
 ## A breaking redesign
 

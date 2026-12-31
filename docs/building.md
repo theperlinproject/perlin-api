@@ -1,6 +1,6 @@
 # Building plugins
 
-A plugin is a core WebAssembly module (no component model) that imports `perlin.call` and exports `perlin_alloc`, `perlin_free`, `perlin_event` and `perlin_subscriptions`. The headers in `sdk/perlin` provide those exports, so a C++ plugin only needs the right target and flags; `build.sh` has them.
+A plugin is a core WebAssembly module (no component model) that imports `perlin.call` and exports `perlin_alloc`, `perlin_free`, `perlin_event`, `perlin_subscriptions_word` and `perlin_api_revision`. The headers in `sdk/perlin` provide those exports, so a C++ plugin only needs the right target and flags; `build.sh` has them.
 
 ## build.sh
 
@@ -27,7 +27,7 @@ Python 3 (`python` or `py -3` on the path) is needed only when a `<plugin>.json`
 
 ## wasm64 with Emscripten (default)
 
-64-bit WebAssembly (memory64) is the default. Install [Emscripten](https://emscripten.org), activate it, and build:
+64-bit WebAssembly (memory64) is the default of the script. It runs on Windows, Linux, macOS and 64-bit Android. Install [Emscripten](https://emscripten.org), activate it, and build:
 
 ```
 source /path/to/emsdk/emsdk_env.sh
@@ -38,13 +38,13 @@ The script compiles with `-std=c++23 -fno-exceptions -fno-rtti -sMEMORY64` as a 
 
 ## wasm32 with wasi-sdk
 
-32-bit modules work everywhere, including hosts without 64-bit memory. Install [wasi-sdk](https://github.com/WebAssembly/wasi-sdk) (version 25 or newer; it has no 64-bit target), set `WASI_SDK_PATH`, and pass `--wasm32`:
+32-bit modules run on every platform, also on iOS, Xbox, BSD, the web, 32-bit Android and the dedicated server, which cannot load 64-bit ones. Ship this one if you ship only one. Install [wasi-sdk](https://github.com/WebAssembly/wasi-sdk) (version 25 or newer; it has no 64-bit target), set `WASI_SDK_PATH`, and pass `--wasm32`:
 
 ```
 WASI_SDK_PATH=/opt/wasi-sdk ./build.sh --wasm32 my_plugin.cpp
 ```
 
-Any compiler that targets `wasm64` or `wasm32-wasip1` and exports `perlin_alloc`, `perlin_free`, `perlin_event` and `perlin_subscriptions` works; the headers compile unchanged for both.
+Any compiler that targets `wasm64` or `wasm32-wasip1` and exports the functions of the [wire contract](other-languages.md) works; the headers compile unchanged for both.
 
 ## Plain C
 
@@ -101,4 +101,4 @@ Configuring with a native compiler stops with a message that says to use Emscrip
 
 ## Installing and running
 
-Drop `name.wasm` (and optionally `name.json` and `name.png`) into `<data dir>/mods/`. Plugins hot-reload when the file changes (Options → Hot Reload On Save) and can be enabled, disabled and reloaded from **Pause → Mods**. A plugin that asks for dangerous permissions needs approval first, see [Manifest and permissions](manifest.md).
+A mod is a folder, `<data dir>/mods/<name>/`, with the `.wasm`, an optional `manifest.json` and an optional `pack_icon.png`. A `.zip` or `.perlinmod` with the same files works too, and so does dropping `name.wasm` (with `name.json` and `name.png`) into `<data dir>/mods/`: the game moves them into a folder. Plugins hot-reload when the file changes (Options → Hot Reload On Save) and can be enabled, disabled and reloaded from **Pause → Mods**. A plugin that asks for dangerous permissions needs approval first, see [Manifest and permissions](manifest.md).

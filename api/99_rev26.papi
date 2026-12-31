@@ -44,9 +44,9 @@ op PacketInterceptReplace = 0x9B01 @since(26) @hosts(client) @permission(Packets
 op PacketInterceptAppend = 0x9B02 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (token: u64, before: bool, id: u32, body: bytes) @doc("Inside PacketIntercept: deliver another packet of the same direction right before or after it");
 op PacketRuleSet = 0x9B03 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (rule: PacketRule) @doc("Create or replace a rule that runs in the client without a call per packet. At most 64 per plugin");
 op PacketRuleRemove = 0x9B04 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (id: string, flush: bool) @doc("Empty id removes all of this plugin. flush delivers queued packets, otherwise they are discarded");
-op PacketRuleList = 0x9B05 @since(26) @hosts(client) @permission(Packets) @category(network) -> (rules: list<PacketRuleState>);
-op PacketHeldList = 0x9B06 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (rule: string, limit: u32) -> (entries: list<PacketHeldEntry>);
-op PacketHeldRead = 0x9B07 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (token: u64) -> (id: u32, body: bytes);
+op PacketRuleList = 0x9B05 @since(26) @hosts(client) @permission(Packets) @category(network) -> (rules: list<PacketRuleState>) @doc("Packet rules of the plugin");
+op PacketHeldList = 0x9B06 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (rule: string, limit: u32) -> (entries: list<PacketHeldEntry>) @doc("Packets a rule holds");
+op PacketHeldRead = 0x9B07 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (token: u64) -> (id: u32, body: bytes) @doc("Id and body of a held packet");
 op PacketHeldReplace = 0x9B08 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (token: u64, id: u32, body: bytes) @doc("Change a held packet. It stays in the queue");
 op PacketHeldRelease = 0x9B09 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (tokens: list<u64>, deliver: bool) @doc("Deliver or discard held packets in the given order; any token of the queue is allowed");
 op PacketHeldFlush = 0x9B0A @since(26) @hosts(client) @permission(Packets, Control) @category(network) (rule: string, count: u32, deliver: bool) -> (done: u32) @doc("Oldest first. count 0 means all; empty rule means every rule");
@@ -98,13 +98,13 @@ struct EventActionPressed @since(26) { action: string; down: bool; inScreen: boo
 struct EventWheelInput @since(26) { inScreen: bool; screen: Screen = None; dx: f32; dy: f32 @doc("notches, up is positive"); x: f32 @doc("pointer in framebuffer pixels"); y: f32; }
 struct EventScreenKey @since(26) { screen: Screen = None; key: i32; button: i32 = -1; down: bool; repeat: bool; ctrl: bool; shift: bool; alt: bool; x: f32; y: f32; }
 struct MoveInput @since(26) { active: bool; forward: f32; strafe: f32; jump: bool; sneak: bool; sprint: bool; }
-op GamepadList = 0x9B30 @since(26) @hosts(client) @category(input) -> (pads: list<GamepadState>);
-op GamepadRumble = 0x9B31 @since(26) @hosts(client) @category(input) (index: i32, low: f32, high: f32, durationMs: u32);
+op GamepadList = 0x9B30 @since(26) @hosts(client) @category(input) -> (pads: list<GamepadState>) @doc("Connected gamepads");
+op GamepadRumble = 0x9B31 @since(26) @hosts(client) @category(input) (index: i32, low: f32, high: f32, durationMs: u32) @doc("Rumble a gamepad");
 op GamepadLight = 0x9B32 @since(26) @hosts(client) @category(input) (index: i32, color: u32) @doc("The default colour returns when the plugin stops");
 op MotionSensorGet = 0x9B33 @since(26) @hosts(client) @category(input) -> (available: bool, gyroX: f32, gyroY: f32, gyroZ: f32, accelX: f32, accelY: f32, accelZ: f32) @doc("Radians per second and metres per second squared, from the gamepad in use or the device");
-op TouchPointsGet = 0x9B34 @since(26) @hosts(client) @category(input) -> (points: list<TouchPoint>);
+op TouchPointsGet = 0x9B34 @since(26) @hosts(client) @category(input) -> (points: list<TouchPoint>) @doc("Fingers on the screen");
 op KeyboardShow = 0x9B35 @since(26) @hosts(client) @category(input) (show: bool, x: f32, y: f32, width: f32, height: f32) @doc("On-screen keyboard and text input for a field of the plugin at this framebuffer rectangle. The plugin must hold the keyboard, and text arrives as its text input");
-op KeyboardStateGet = 0x9B36 @since(26) @hosts(client) @category(input) -> (supported: bool, visible: bool, height: f32 @doc("0 when the system does not tell"), composing: string);
+op KeyboardStateGet = 0x9B36 @since(26) @hosts(client) @category(input) -> (supported: bool, visible: bool, height: f32 @doc("0 when the system does not tell"), composing: string) @doc("State and height of the on-screen keyboard");
 op ActionConsume = 0x9B37 @since(26) @hosts(client) @permission(Control) @category(input) (action: string, ticks: i32) @doc("Keep an action from the game while the lease lasts, in play and in screens; 0 ends it");
 op ActionPress = 0x9B38 @since(26) @hosts(client) @permission(Control) @category(input) (action: string, ticks: i32) @doc("Hold a native action by name for a number of ticks");
 op MoveInputSet = 0x9B39 @since(26) @hosts(client) @permission(Control) @category(input) (input: MoveInput, ticks: i32) @doc("Replace the movement input before the movement step. Collision and speed rules stay those of the server");
@@ -115,8 +115,8 @@ op PointerMove = 0x9B3D @since(26) @hosts(client) @permission(Control) @category
 event ActionPressed = 125 @since(26) @hosts(client) @cancellable @category(input) EventActionPressed @doc("A bound native action, whichever device it came from. Cancel and the game does not see it");
 event WheelInput = 126 @since(26) @hosts(client) @cancellable @category(input) EventWheelInput @doc("The wheel turned, also without a mouse grab. Cancel and hotbar, zoom and lists do not see it");
 event ScreenKey = 127 @since(26) @hosts(client) @cancellable @category(input) EventScreenKey @doc("Key or mouse button in an open screen. Escape cannot be cancelled. Account screens report nothing");
-event GamepadInput = 81 @since(26) @hosts(client) @cancellable @hot @category(input) EventGamepadInput;
-event TouchInput = 82 @since(26) @hosts(client) @cancellable @hot @category(input) EventTouchInput;
+event GamepadInput = 81 @since(26) @hosts(client) @cancellable @hot @category(input) EventGamepadInput @doc("A button or stick of a gamepad changed");
+event TouchInput = 82 @since(26) @hosts(client) @cancellable @hot @category(input) EventTouchInput @doc("A finger touched, moved or left the screen");
 
 # ---- Items, slots and containers ----
 struct PointerSlot @since(26) { found: bool; slot: i32 = -1 @doc("same slot address as InventoryClick"); x: f32 @doc("GUI pixels"); y: f32; width: f32; height: f32; item: Item; }
@@ -141,18 +141,18 @@ struct BlockEntityDetails @since(26) {
     command: string; commandOutput: string; text: list<string>; bees: i32 = -1; banner: list<BannerLayer>; note: i32 = -1; nbt: bytes @doc("network little endian; empty when unknown");
 }
 struct EventContainerContent @since(26) { title: string; type: string; hasPosition: bool; x: i32; y: i32; z: i32; items: list<ContainerStack>; }
-op PointerSlotGet = 0x9B40 @since(26) @hosts(client) @category(inventory) -> PointerSlot;
+op PointerSlotGet = 0x9B40 @since(26) @hosts(client) @category(inventory) -> PointerSlot @doc("Slot under the pointer");
 op SlotRectsGet = 0x9B41 @since(26) @hosts(client) @category(inventory) -> (slots: list<SlotRect>) @doc("Every item slot of the open screen");
-op ItemDetailsGet = 0x9B42 @since(26) @hosts(client) @category(inventory) (slot: i32 @doc("slot address; -1 is the slot under the pointer")) -> ItemDetails;
+op ItemDetailsGet = 0x9B42 @since(26) @hosts(client) @category(inventory) (slot: i32 @doc("slot address; -1 is the slot under the pointer")) -> ItemDetails @doc("Everything known about the item of a slot");
 op ItemNbtGet = 0x9B43 @since(26) @hosts(client) @category(inventory) (slot: i32, json: bool) -> (data: bytes) @doc("Raw tag as network little endian NBT, or as JSON text");
-op ActorItemDetails = 0x9B44 @since(26) @hosts(client) @category(entity) (actor: u64, slot: i32 @doc("0 main hand, 1 off hand, 2 head to 5 feet, 6 dropped item")) -> ItemDetails;
-op ItemTraitsGet = 0x9B45 @since(26) @hosts(client) @category(inventory) (name: string) -> ItemTraits;
-op BlockEntityDetailsGet = 0x9B46 @since(26) @hosts(client) @category(world) (x: i32, y: i32, z: i32) -> BlockEntityDetails;
+op ActorItemDetails = 0x9B44 @since(26) @hosts(client) @category(entity) (actor: u64, slot: i32 @doc("0 main hand, 1 off hand, 2 head to 5 feet, 6 dropped item")) -> ItemDetails @doc("Everything known about an item an actor wears or holds");
+op ItemTraitsGet = 0x9B45 @since(26) @hosts(client) @category(inventory) (name: string) -> ItemTraits @doc("Tool, armor, attack, use and food values of an item");
+op BlockEntityDetailsGet = 0x9B46 @since(26) @hosts(client) @category(world) (x: i32, y: i32, z: i32) -> BlockEntityDetails @doc("Contents, texts and state of a block entity");
 op LastContainerGet = 0x9B47 @since(26) @hosts(client) @category(inventory) (ender: bool) -> EventContainerContent @doc("Contents of the container, or of the ender chest, opened last in this session");
 op SlotMoveMany = 0x9B48 @since(26) @hosts(client) @permission(Control) @category(inventory) (moves: list<pair<i32, i32>>, perTick: u32) -> (queued: u32) @doc("Queue swaps between slot addresses through native inventory actions");
 op SlotLockSet = 0x9B49 @since(26) @hosts(client) @permission(Control) @category(inventory) (slots: list<i32>) @doc("The player cannot move, drop or swap these slots. Replaces the previous list");
-op RecipeBookSet = 0x9B4A @since(26) @hosts(client) @permission(Control) @category(inventory) (open: bool, tab: string @doc("construction, equipment, items or nature"), search: string, craftableOnly: bool);
-op RecipeBookGet = 0x9B4B @since(26) @hosts(client) @category(inventory) -> (available: bool, open: bool, tab: string, search: string, craftableOnly: bool);
+op RecipeBookSet = 0x9B4A @since(26) @hosts(client) @permission(Control) @category(inventory) (open: bool, tab: string @doc("construction, equipment, items or nature"), search: string, craftableOnly: bool) @doc("Open or filter the recipe book");
+op RecipeBookGet = 0x9B4B @since(26) @hosts(client) @category(inventory) -> (available: bool, open: bool, tab: string, search: string, craftableOnly: bool) @doc("State of the recipe book");
 event ContainerContent = 83 @since(26) @hosts(client) @category(inventory) EventContainerContent @doc("Contents of an opened container arrived");
 
 # ---- Tooltips ----
@@ -160,11 +160,11 @@ struct TooltipStyle @since(26) @doc("Colours are ARGB") {
     scale: f32 = 1; scrollX: f32; scrollY: f32; wrapWidth: f32 @doc("GUI pixels, 0 is no wrap"); background: u32; border: u32; borderEnd: u32; custom: bool @doc("use the three colours"); alpha: f32 = 1;
 }
 struct TooltipImage @since(26) { texture: u32 @doc("gfx texture id"); width: f32; height: f32; above: bool; }
-op TooltipStyleSet = 0x9B50 @since(26) @hosts(client) @category(ui) (style: TooltipStyle);
+op TooltipStyleSet = 0x9B50 @since(26) @hosts(client) @category(ui) (style: TooltipStyle) @doc("Style the tooltips");
 op TooltipReplace = 0x9B51 @since(26) @hosts(client) @category(ui) (lines: list<string>) @doc("Inside the Tooltip event: replace every line");
 op TooltipItems = 0x9B52 @since(26) @hosts(client) @category(ui) (items: list<ContainerStack>, columns: i32, rows: i32) @doc("Inside the Tooltip event: draw a slot grid under the text, such as a shulker box preview");
 op TooltipImageAdd = 0x9B53 @since(26) @hosts(client) @category(ui) (image: TooltipImage) @doc("Inside the Tooltip event");
-op TooltipRectGet = 0x9B54 @since(26) @hosts(client) @category(ui) -> (visible: bool, x: f32, y: f32, width: f32, height: f32);
+op TooltipRectGet = 0x9B54 @since(26) @hosts(client) @category(ui) -> (visible: bool, x: f32, y: f32, width: f32, height: f32) @doc("Position and size of the tooltip on screen");
 
 # ---- Chat ----
 enum ChatClick: u8 @since(26) { None = 0; Run = 1 @doc("send as chat or command after a click"); Suggest = 2 @doc("put into the input"); Url = 3; Copy = 4; Plugin = 5 @doc("raise ChatClicked"); }
@@ -180,14 +180,14 @@ op ChatLinesGet = 0x9B61 @since(26) @hosts(client) @category(chat) (count: u32) 
 op ChatLineEdit = 0x9B62 @since(26) @hosts(client) @permission(Control) @category(chat) (id: u64, parts: list<ChatPart>) @doc("Change a shown line in place");
 op ChatLineRemove = 0x9B63 @since(26) @hosts(client) @permission(Control) @category(chat) (ids: list<u64>) @doc("Empty clears the chat");
 op ChatLineStylesSet = 0x9B64 @since(26) @hosts(client) @category(chat) @hot (styles: list<ChatLineStyle>) @doc("Move, fade and scale single lines, for entrance animations. Replaces the previous list");
-op ChatInputGet = 0x9B65 @since(26) @hosts(client) @permission(Control) @category(chat) -> (open: bool, text: string, caret: i32, selection: i32);
+op ChatInputGet = 0x9B65 @since(26) @hosts(client) @permission(Control) @category(chat) -> (open: bool, text: string, caret: i32, selection: i32) @doc("Text, caret and selection of the chat input");
 op ChatInputSet = 0x9B66 @since(26) @hosts(client) @permission(Control) @category(chat) (text: string, caret: i32, open: bool) @doc("With open the chat screen opens. The text is not sent. caret counts bytes");
-op ChatViewGet = 0x9B67 @since(26) @hosts(client) @category(chat) -> ChatView;
-op ChatScrollSet = 0x9B68 @since(26) @hosts(client) @category(chat) (lines: f32, smoothMs: u32);
+op ChatViewGet = 0x9B67 @since(26) @hosts(client) @category(chat) -> ChatView @doc("Position, size and scroll of the chat");
+op ChatScrollSet = 0x9B68 @since(26) @hosts(client) @category(chat) (lines: f32, smoothMs: u32) @doc("Scroll the chat");
 op ChatSuggestionsSet = 0x9B69 @since(26) @hosts(client) @category(chat) (entries: list<string>, replaceFrom: i32) @doc("Offer completions for the text after replaceFrom while the chat is open");
-event ChatLineAdded = 84 @since(26) @hosts(client) @category(chat) EventChatLine;
+event ChatLineAdded = 84 @since(26) @hosts(client) @category(chat) EventChatLine @doc("A line was added to the chat");
 event ChatClicked = 85 @since(26) @hosts(client) @category(chat) EventChatClicked @doc("A Plugin part of this plugin was clicked");
-event ChatInputChanged = 86 @since(26) @hosts(client) @category(chat) EventChatInput;
+event ChatInputChanged = 86 @since(26) @hosts(client) @category(chat) EventChatInput @doc("The text of the chat input changed");
 
 # ---- Command arguments ----
 enum CommandArgKind: u8 @since(26) { Word = 0; Choice = 1; Player = 2; Number = 3; Position = 4; Item = 5; Block = 6; Asked = 7 @doc("raise CommandSuggest"); Rest = 8; }
@@ -195,8 +195,8 @@ struct CommandArg @since(26) { name: string @max(64); kind: CommandArgKind = Wor
 struct CommandForm @since(26) { args: list<CommandArg>; }
 struct EventCommandSuggest @since(26) { token: u64; name: string; args: string; index: i32; word: string; }
 op CommandArguments = 0x9B70 @since(26) @hosts(client) @category(chat) (name: string, forms: list<CommandForm>) @doc("Arguments of a command this plugin registered, for highlighting and completion");
-op CommandSuggestReply = 0x9B71 @since(26) @hosts(client) @category(chat) (token: u64, entries: list<string>);
-event CommandSuggest = 87 @since(26) @hosts(client) @category(chat) EventCommandSuggest;
+op CommandSuggestReply = 0x9B71 @since(26) @hosts(client) @category(chat) (token: u64, entries: list<string>) @doc("Answer a CommandSuggest event");
+event CommandSuggest = 87 @since(26) @hosts(client) @category(chat) EventCommandSuggest @doc("The game asks for completions of an argument; answer with CommandSuggestReply");
 
 # ---- HUD ----
 struct HudControl @since(26) @doc("Change a control of the HUD by its hud_screen name, or by a native name from HudControls") {
@@ -208,12 +208,12 @@ struct BarStyle @since(26) { value: f32 = -1 @doc("shown fill 0 to 1; negative k
 op HudControlsSet = 0x9B80 @since(26) @hosts(client) @category(ui) (controls: list<HudControl> @max(256)) @doc("Replaces this plugin's list. Covers boss bars, scoreboard, titles, and controls added by packs. Changing both boss_bars and its JSON control covers every boss bar");
 op HudControlsGet = 0x9B81 @since(26) @hosts(client) @category(ui) -> (controls: list<HudControlInfo>) @doc("The first call starts the collection and answers Unavailable; ask again some ticks later");
 op HotbarViewSet = 0x9B82 @since(26) @hosts(client) @category(ui) (view: HotbarView, ticks: i32) @doc("Presentation only; the selected slot of the game stays");
-op HudBarSet = 0x9B83 @since(26) @hosts(client) @category(ui) (bar: string @doc("xp, boss:<index>"), style: BarStyle, ticks: i32);
+op HudBarSet = 0x9B83 @since(26) @hosts(client) @category(ui) (bar: string @doc("xp, boss:<index>"), style: BarStyle, ticks: i32) @doc("Style a bar of the HUD");
 op HudTextSet = 0x9B84 @since(26) @hosts(client) @category(ui) (control: string, text: string, ticks: i32) @doc("Replace the text of a HUD label. Empty restores it");
-op ScoreboardStyleSet = 0x9B85 @since(26) @hosts(client) @category(ui) (hideNumbers: bool, background: u32, header: u32, custom: bool @doc("use the two colours"), maxLines: i32);
-op ActionBarSet = 0x9B86 @since(26) @hosts(client) @category(ui) (text: string, stayMs: u32, background: bool);
+op ScoreboardStyleSet = 0x9B85 @since(26) @hosts(client) @category(ui) (hideNumbers: bool, background: u32, header: u32, custom: bool @doc("use the two colours"), maxLines: i32) @doc("Style the sidebar");
+op ActionBarSet = 0x9B86 @since(26) @hosts(client) @category(ui) (text: string, stayMs: u32, background: bool) @doc("Show an action bar text on this client");
 op BossbarAdd = 0x9B87 @since(26) @hosts(client) @category(ui) (id: string, title: string, progress: f32, color: i32, notches: i32) @doc("Local boss bar. Create or replace. notches is 0, 6, 10, 12 or 20");
-op BossbarDrop = 0x9B88 @since(26) @hosts(client) @category(ui) (id: string);
+op BossbarDrop = 0x9B88 @since(26) @hosts(client) @category(ui) (id: string) @doc("Remove a boss bar of the plugin");
 
 # ---- 2D drawing ----
 enum LayerBlend: u8 @since(26) { Alpha = 0; Add = 1; Invert = 2 @doc("inverts what is below where the layer is white"); Multiply = 3; Screen = 4; Difference = 5; Replace = 6; }
@@ -225,22 +225,22 @@ struct DollView @since(26) {
     yaw: f32; pitch: f32; headYaw: f32; headPitch: f32; followPointer: bool; items: bool = true; armor: bool = true; animate: bool = true; alpha: f32 = 1; ticks: i32 = 2;
 }
 struct ItemIconRequest @since(26) { item: Item; x: f32; y: f32; size: f32; rotation: f32; alpha: f32 = 1; count: bool = true; durability: bool = true; cooldown: bool = true; }
-op LayerBlendSet = 0x9B90 @since(26) @hosts(client) @category(gfx) (layer: string, blend: LayerBlend);
+op LayerBlendSet = 0x9B90 @since(26) @hosts(client) @category(gfx) (layer: string, blend: LayerBlend) @doc("Choose how a layer mixes with the picture");
 op LayerClipSet = 0x9B91 @since(26) @hosts(client) @category(gfx) (layer: string, x: f32, y: f32, width: f32, height: f32, radius: f32) @doc("Rounded clip of a gfx or ui layer. Zero width removes it");
 op LayerTransformSet = 0x9B92 @since(26) @hosts(client) @category(gfx) @hot (layer: string, matrix: list<f32> @doc("a b c d tx ty"), alpha: f32) @doc("Move, scale, turn or fade a retained layer without sending it again");
 op LayerBlurSet = 0x9B93 @since(26) @hosts(client) @category(gfx) @hot (layer: string, regions: list<BlurRegion> @max(64)) @doc("Blur what lies below the layer inside these rectangles, before the layer is drawn. Regions are framebuffer pixels, also for a ui layer");
 op GameTextDraw = 0x9B94 @since(26) @hosts(client) @category(gfx) @hot (layer: string, z: i32, runs: list<GameTextRun>) @doc("Text with formatting codes in the font of the game, in GUI pixels. An empty list clears it");
-op GameTextMeasure = 0x9B95 @since(26) @hosts(client) @category(gfx) (runs: list<GameTextRun>, wrapWidth: f32) -> (sizes: list<pair<f32, f32>>);
+op GameTextMeasure = 0x9B95 @since(26) @hosts(client) @category(gfx) (runs: list<GameTextRun>, wrapWidth: f32) -> (sizes: list<pair<f32, f32>>) @doc("Size of texts in the font of the game");
 op FontLoad = 0x9B96 @since(26) @hosts(client) @category(gfx) (name: string, path: string, size: f32) @doc("Font file of the plugin for GameTextRun");
-op FontGlyphsGet = 0x9B97 @since(26) @hosts(client) @category(gfx) (font: string, text: string) -> (glyphs: list<FontGlyph>, lineHeight: f32);
+op FontGlyphsGet = 0x9B97 @since(26) @hosts(client) @category(gfx) (font: string, text: string) -> (glyphs: list<FontGlyph>, lineHeight: f32) @doc("Glyphs and line height of a font");
 op PackTextureUse = 0x9B98 @since(26) @hosts(client) @category(gfx) (path: string) -> (texture: u32, width: i32, height: i32, frames: i32) @doc("Texture of the active packs as a gfx texture. It follows pack changes");
 op ItemIconsDraw = 0x9B99 @since(26) @hosts(client) @category(gfx) @hot (layer: string, z: i32, icons: list<ItemIconRequest>) @doc("Items as the game draws them, 3D blocks and glint included, in GUI pixels. An empty list clears them");
 op DollSet = 0x9B9A @since(26) @hosts(client) @category(render) @hot (doll: DollView) @doc("Draw an actor into a rectangle of the screen. At most 16 per plugin");
-op DollClear = 0x9B9B @since(26) @hosts(client) @category(render) (id: string);
+op DollClear = 0x9B9B @since(26) @hosts(client) @category(render) (id: string) @doc("Remove a player doll");
 op NativeDollSet = 0x9B9C @since(26) @hosts(client) @category(ui) (hidden: bool, dx: f32, dy: f32, scale: f32, yaw: f32, ticks: i32) @doc("The paper doll of the HUD");
 op FrameCapture = 0x9B9D @since(26) @hosts(client) @permission(Gpu) @category(gfx) (id: u32, stage: i32 @doc("0 world, 1 with HUD, 2 finished"), width: i32, height: i32) @doc("Copy a coming frame; the FrameCaptured event brings it. Zero size keeps the framebuffer size");
 struct EventFrameCaptured @since(26) { id: u32; width: i32; height: i32; rgba: bytes; }
-event FrameCaptured = 88 @since(26) @hosts(client) @category(gfx) EventFrameCaptured;
+event FrameCaptured = 88 @since(26) @hosts(client) @category(gfx) EventFrameCaptured @doc("Pixels of a captured frame");
 
 # ---- Screens and transitions ----
 struct ScreenTransition @since(26) { openMs: u32; closeMs: u32; fade: bool = true; scaleFrom: f32 = 1; offsetX: f32; offsetY: f32; easing: string @doc("smooth, linear, sine, cubic, quint or out; empty is smooth"); fadeBackground: bool = true; }
@@ -250,12 +250,12 @@ struct ScreenWidgetRect @since(26) { id: string; kind: i32 @doc("0 other, 1 butt
 op ScreenTransitionSet = 0x9BA0 @since(26) @hosts(client) @permission(Control) @category(ui) (screens: list<Screen> @doc("empty means all"), transition: ScreenTransition) @doc("Entrance and exit animation of native screens. Zero times remove it");
 op ScreenViewSet = 0x9BA1 @since(26) @hosts(client) @permission(Control) @category(ui) @hot (view: ScreenView, ticks: i32) @doc("Opacity and placement of the open screen, player model and items included");
 op ScreenWidgetsGet = 0x9BA2 @since(26) @hosts(client) @permission(Control) @category(ui) -> (widgets: list<ScreenWidgetRect>) @doc("Interactive widgets of the open screen; typed text is left out");
-op ScreenWidgetPress = 0x9BA3 @since(26) @hosts(client) @permission(Control) @category(ui) (id: string);
+op ScreenWidgetPress = 0x9BA3 @since(26) @hosts(client) @permission(Control) @category(ui) (id: string) @doc("Press a widget of the open screen");
 op ScreenClose = 0x9BA4 @since(26) @hosts(client) @permission(Control) @category(ui) @doc("Close the open native screen the way Escape does");
 op ScreenRouteOpen = 0x9BA5 @since(26) @hosts(client) @permission(Control) @category(ui) (route: string) -> (opened: bool) @doc("servers, worlds, settings, settings/video, packs, skins, mods and other pages from ScreenRoutes");
-op ScreenRoutes = 0x9BA6 @since(26) @hosts(client) @category(ui) -> (routes: list<string>);
+op ScreenRoutes = 0x9BA6 @since(26) @hosts(client) @category(ui) -> (routes: list<string>) @doc("Screens that are open");
 op WindowDrag = 0x9BA7 @since(26) @hosts(client) @category(ui) (x: f32, y: f32, width: f32, height: f32, id: string) @doc("Area of a plugin screen that drags the window with this id; releases and touch are followed by the client. Zero width removes it");
-op WindowDragGet = 0x9BA8 @since(26) @hosts(client) @category(ui) (id: string) -> (active: bool, dx: f32, dy: f32);
+op WindowDragGet = 0x9BA8 @since(26) @hosts(client) @category(ui) (id: string) -> (active: bool, dx: f32, dy: f32) @doc("Movement of a window drag");
 op JsonUiPatch = 0x9BA9 @since(26) @hosts(client) @permission(Control) @category(ui) (id: string, file: string, json: string, ticks: i32) @doc("Lay a JSON UI definition over the active packs, with the rules of pack UI files. Empty json removes it");
 op JsonUiBindingSet = 0x9BAA @since(26) @hosts(client) @permission(Control) @category(ui) @hot (name: string, value: string) @doc("Value for a binding name used by JsonUiPatch");
 event ScreenTransitioned = 89 @since(26) @hosts(client) @category(ui) EventScreenTransition @doc("A screen starts to open or close");
@@ -279,14 +279,14 @@ struct ColorGrade @since(26) {
     vignette: f32; vignetteColor: u32; vignetteSoftness: f32 = 0.5; bloom: f32; sharpen: f32; grain: f32; chromatic: f32; pixelate: f32; motionBlur: f32; includeUi: bool @doc("needs includeHand"); includeHand: bool = true;
 }
 op SkyStyleSet = 0x9BB0 @since(26) @hosts(client) @category(render) (style: SkyStyle, ticks: i32) @doc("Only the chosen fields change");
-op LiquidStyleSet = 0x9BB1 @since(26) @hosts(client) @category(render) (lava: bool, style: LiquidStyle, ticks: i32);
-op FoliageStyleSet = 0x9BB2 @since(26) @hosts(client) @category(render) (style: FoliageStyle, ticks: i32);
-op AmbientDustSet = 0x9BB3 @since(26) @hosts(client) @category(render) (dust: AmbientDust, ticks: i32);
+op LiquidStyleSet = 0x9BB1 @since(26) @hosts(client) @category(render) (lava: bool, style: LiquidStyle, ticks: i32) @doc("Style water or lava");
+op FoliageStyleSet = 0x9BB2 @since(26) @hosts(client) @category(render) (style: FoliageStyle, ticks: i32) @doc("Style leaves and plants");
+op AmbientDustSet = 0x9BB3 @since(26) @hosts(client) @category(render) (dust: AmbientDust, ticks: i32) @doc("Add drifting particles around the player");
 op FogStateGet = 0x9BB4 @since(26) @hosts(client) @category(render) -> FogState @doc("Fog of the last frame before overrides of plugins");
 op FogDensitySet = 0x9BB5 @since(26) @hosts(client) @category(render) (factor: f32, height: f32, ticks: i32) @doc("Multiply the fog of the game; height adds ground fog up to that level, 0 adds none");
-op ColorGradeSet = 0x9BB6 @since(26) @hosts(client) @category(render) (grade: ColorGrade, ticks: i32);
+op ColorGradeSet = 0x9BB6 @since(26) @hosts(client) @category(render) (grade: ColorGrade, ticks: i32) @doc("Grade the colours of the world");
 op BlockTintSet = 0x9BB7 @since(26) @hosts(client) @category(render) (tints: list<pair<string, u32>> @max(1024)) @doc("Colour multiplied with blocks by name, custom blocks included. Replaces the previous list");
-op LightmapSet = 0x9BB8 @since(26) @hosts(client) @category(render) (rgba: bytes @doc("16 by 16 RGBA: block light across, sky light down; empty restores it"), ticks: i32);
+op LightmapSet = 0x9BB8 @since(26) @hosts(client) @category(render) (rgba: bytes @doc("16 by 16 RGBA: block light across, sky light down; empty restores it"), ticks: i32) @doc("Replace the lightmap");
 
 # ---- What is rendered ----
 struct RenderSwitches @since(26) @doc("false leaves it out of the picture. A game ignores switches for things it does not draw") {
@@ -314,20 +314,20 @@ op RenderSwitchesSet = 0x9BC0 @since(26) @hosts(client) @category(render) (switc
 op RenderLimitsSet = 0x9BC1 @since(26) @hosts(client) @category(render) (limits: RenderLimits) @doc("The defaults clear it");
 op ParticleFilterSet = 0x9BC2 @since(26) @hosts(client) @category(render) (hidden: list<string>, multipliers: list<pair<string, f32>>) @doc("Particle effects by name; * is the default for the rest and for bursts without a name");
 op ActorFilterSet = 0x9BC3 @since(26) @hosts(client) @category(render) (hiddenTypes: list<string>, hiddenActors: list<u64>) @doc("Not drawn; they still exist and can be hit");
-op HandAxesSet = 0x9BC4 @since(26) @hosts(client) @category(render) (axes: HandAxes, ticks: i32);
+op HandAxesSet = 0x9BC4 @since(26) @hosts(client) @category(render) (axes: HandAxes, ticks: i32) @doc("Move and rotate the hands axis by axis");
 op HandUsePoseSet = 0x9BC5 @since(26) @hosts(client) @category(render) (item: string @doc("item name, or a tag such as #swords"), pose: HandUsePose, active: bool) @doc("Pose of a used item in first and third person. active holds the pose without using the item");
 op GlintStyleSet = 0x9BC6 @since(26) @hosts(client) @category(render) (style: GlintStyle, ticks: i32) @doc("Separate glint colours for the world, the UI and armor");
-op ActorMaterialSet = 0x9BC7 @since(26) @hosts(client) @category(render) (material: ActorMaterial);
-op ActorMaterialClear = 0x9BC8 @since(26) @hosts(client) @category(render) (actor: u64, type: string);
-op NameTagSet = 0x9BC9 @since(26) @hosts(client) @category(render) (style: NameTagStyle);
-op WorldTextSet = 0x9BCA @since(26) @hosts(client) @category(render) @hot (text: WorldText);
-op WorldItemSet = 0x9BCB @since(26) @hosts(client) @category(render) @hot (item: WorldItem);
+op ActorMaterialSet = 0x9BC7 @since(26) @hosts(client) @category(render) (material: ActorMaterial) @doc("Outline, tint, retexture or fade an actor");
+op ActorMaterialClear = 0x9BC8 @since(26) @hosts(client) @category(render) (actor: u64, type: string) @doc("Remove an actor material");
+op NameTagSet = 0x9BC9 @since(26) @hosts(client) @category(render) (style: NameTagStyle) @doc("Change or hide a name tag");
+op WorldTextSet = 0x9BCA @since(26) @hosts(client) @category(render) @hot (text: WorldText) @doc("Draw text in the world");
+op WorldItemSet = 0x9BCB @since(26) @hosts(client) @category(render) @hot (item: WorldItem) @doc("Draw an item in the world");
 op WorldPieceClear = 0x9BCC @since(26) @hosts(client) @category(render) (id: string) @doc("Remove a WorldText or WorldItem. Empty removes all of this plugin");
 op GhostBlocksSet = 0x9BCD @since(26) @hosts(client) @category(render) (id: string, blocks: list<GhostBlock> @max(65536)) @doc("Translucent block models without collision, for schematics and placement previews. Empty removes them");
 op BlockHighlightSet = 0x9BCE @since(26) @hosts(client) @category(render) (id: string, names: list<string>, radius: i32, color: u32, fill: bool, throughWalls: bool) @doc("Outline loaded blocks by name; the client keeps the list current. Empty names removes it");
 op ItemPhysicsTune = 0x9BCF @since(26) @hosts(client) @category(render) (speed: f32, scale: f32, bounce: f32, ticks: i32) @doc("Added to ItemPhysicsOverride");
-op ActorCapeSet = 0x9BD0 @since(26) @hosts(client) @category(render) (actor: u64, texture: u32 @doc("gfx texture id; 0 restores it"), elytra: bool);
-op ActorArmorSet = 0x9BD1 @since(26) @hosts(client) @category(render) (actor: u64, hidden: u32 @doc("bits 0 head to 3 feet, 4 elytra, 5 main hand, 6 off hand"), alpha: f32, ticks: i32);
+op ActorCapeSet = 0x9BD0 @since(26) @hosts(client) @category(render) (actor: u64, texture: u32 @doc("gfx texture id; 0 restores it"), elytra: bool) @doc("Show a cape or elytra texture on a player");
+op ActorArmorSet = 0x9BD1 @since(26) @hosts(client) @category(render) (actor: u64, hidden: u32 @doc("bits 0 head to 3 feet, 4 elytra, 5 main hand, 6 off hand"), alpha: f32, ticks: i32) @doc("Hide or fade worn armor");
 
 # ---- Combat feedback, actors and world events ----
 struct EventActorHurt @since(26) { actor: u64; attacker: u64 @doc("0 when the server does not say"); own: bool; critical: bool; x: f64; y: f64; z: f64; }
@@ -347,7 +347,7 @@ struct ActorDetails @since(26) {
     walkSpeed: f32; jumpStrength: f32 @doc("horses; blocks"); hurtTicks: i32; deathTicks: i32; useTicks: i32; usingItem: bool; blocking: bool; latencyMs: i32 = -1;
 }
 struct ActorPast @since(26) { ageMs: u32; x: f64; y: f64; z: f64; yaw: f32; onGround: bool; }
-op ActorDetailsGet = 0x9BE0 @since(26) @hosts(client) @category(entity) (actor: u64 @doc("0 is the local player")) -> ActorDetails;
+op ActorDetailsGet = 0x9BE0 @since(26) @hosts(client) @category(entity) (actor: u64 @doc("0 is the local player")) -> ActorDetails @doc("Health, effects, size, vehicle and state of an actor");
 op ActorHistoryGet = 0x9BE1 @since(26) @hosts(client) @category(entity) (actor: u64, count: u32 @max(100)) -> (positions: list<ActorPast>) @doc("Positions the server sent, newest first, before interpolation");
 op ActorHurtShow = 0x9BE2 @since(26) @hosts(client) @category(entity) (actor: u64, sound: bool) @doc("Play the hurt flash. Nothing is sent and health stays");
 op ActorCritShow = 0x9BE3 @since(26) @hosts(client) @category(entity) (actor: u64, enchanted: bool) @doc("Particles of a critical or enchanted hit");
@@ -355,16 +355,16 @@ op HurtFlashTune = 0x9BE4 @since(26) @hosts(client) @category(render) (durationM
 op SoundStartingEdit = 0x9BE5 @since(26) @hosts(client) @category(audio) (id: u64, name: string, volume: f32, pitch: f32) @doc("Inside SoundStarting: change this one sound. An empty name keeps it");
 event ActorHurt = 90 @since(26) @hosts(client) @cancellable @category(entity) EventActorHurt @doc("Cancel to leave out flash and limb jolt; health is not touched");
 event ActorEffectStart = 91 @since(26) @hosts(client) @cancellable @hot @category(render) EventActorEffect @doc("Particles or a level event are about to show");
-event SoundStarting = 92 @since(26) @hosts(client) @cancellable @hot @category(audio) EventSoundStarting;
+event SoundStarting = 92 @since(26) @hosts(client) @cancellable @hot @category(audio) EventSoundStarting @doc("A sound is about to start; cancel to silence it");
 event LocalAttack = 93 @since(26) @hosts(client) @category(entity) EventLocalAttack @doc("The local player attacked, after the attack was submitted");
-event PotionChanged = 94 @since(26) @hosts(client) @category(entity) EventPotion;
-event TotemUsed = 95 @since(26) @hosts(client) @category(entity) EventTotem;
+event PotionChanged = 94 @since(26) @hosts(client) @category(entity) EventPotion @doc("A status effect was added to or removed from an actor");
+event TotemUsed = 95 @since(26) @hosts(client) @category(entity) EventTotem @doc("An actor used a totem of undying");
 event LocalBlockBroken = 96 @since(26) @hosts(client) @category(world) EventLocalBlock @doc("The server may still put it back");
-event LocalBlockPlaced = 97 @since(26) @hosts(client) @category(world) EventLocalBlock;
-event EquipmentChanged = 98 @since(26) @hosts(client) @category(entity) EventEquipment;
-event PlayerListed = 99 @since(26) @hosts(client) @category(entity) EventPlayerListed;
-event BossbarChanged = 100 @since(26) @hosts(client) @category(ui) EventBossbar;
-event ScoreboardChanged = 101 @since(26) @hosts(client) @category(ui) EventScoreboard;
+event LocalBlockPlaced = 97 @since(26) @hosts(client) @category(world) EventLocalBlock @doc("The player placed a block");
+event EquipmentChanged = 98 @since(26) @hosts(client) @category(entity) EventEquipment @doc("An actor changed armor or held item");
+event PlayerListed = 99 @since(26) @hosts(client) @category(entity) EventPlayerListed @doc("A player was added to or removed from the player list");
+event BossbarChanged = 100 @since(26) @hosts(client) @category(ui) EventBossbar @doc("A boss bar changed or was removed");
+event ScoreboardChanged = 101 @since(26) @hosts(client) @category(ui) EventScoreboard @doc("The sidebar shows another objective or title");
 
 # ---- Movement and prediction of the local player ----
 struct MovementRules @since(26) @doc("What the client uses in its movement step; the server still decides") {
@@ -373,14 +373,14 @@ struct MovementRules @since(26) @doc("What the client uses in its movement step;
 struct PredictedStep @since(26) { tick: u64; x: f64; y: f64; z: f64; vx: f64; vy: f64; vz: f64; onGround: bool; }
 struct EventCorrection @since(26) { tick: u64; x: f64; y: f64; z: f64; dx: f64 @doc("server position minus prediction"); dy: f64; dz: f64; teleport: bool; }
 struct EventKnockback @since(26) { vx: f64; vy: f64; vz: f64; explosion: bool; }
-op MovementRulesGet = 0x9BF0 @since(26) @hosts(client) @category(player) -> MovementRules;
-op MovementRulesSet = 0x9BF1 @since(26) @hosts(client) @permission(Control) @category(player) (rules: MovementRules @doc("java is ignored: the edition of the connection decides"), ticks: i32);
+op MovementRulesGet = 0x9BF0 @since(26) @hosts(client) @category(player) -> MovementRules @doc("Speeds, gravity and other values of the movement prediction");
+op MovementRulesSet = 0x9BF1 @since(26) @hosts(client) @permission(Control) @category(player) (rules: MovementRules @doc("java is ignored: the edition of the connection decides"), ticks: i32) @doc("Change values of the movement prediction for some ticks");
 op MovementPredict = 0x9BF2 @since(26) @hosts(client) @category(player) (input: MoveInput, yaw: f32, steps: u32 @max(100)) -> (path: list<PredictedStep>) @doc("Simulate the coming steps without moving the player");
 op TrajectoryPredict = 0x9BF3 @since(26) @hosts(client) @category(world) (item: string, charge: f32) -> (points: list<PredictedStep>, hit: RaycastHit) @doc("Path of a projectile thrown now with this item");
-op InteractionStateGet = 0x9BF4 @since(26) @hosts(client) @category(player) -> (attackCooldown: f32, useCooldownTicks: i32, breakCooldownTicks: i32, reach: f32, entityReach: f32, usingItem: bool, useTicks: i32);
-op ItemCooldownGet = 0x9BF5 @since(26) @hosts(client) @category(player) (item: string) -> (remainingMs: u32, totalMs: u32);
-event ServerCorrection = 102 @since(26) @hosts(client) @category(player) EventCorrection;
-event KnockbackReceived = 103 @since(26) @hosts(client) @category(player) EventKnockback;
+op InteractionStateGet = 0x9BF4 @since(26) @hosts(client) @category(player) -> (attackCooldown: f32, useCooldownTicks: i32, breakCooldownTicks: i32, reach: f32, entityReach: f32, usingItem: bool, useTicks: i32) @doc("Cooldowns, reach and item use of the player");
+op ItemCooldownGet = 0x9BF5 @since(26) @hosts(client) @category(player) (item: string) -> (remainingMs: u32, totalMs: u32) @doc("Cooldown of an item");
+event ServerCorrection = 102 @since(26) @hosts(client) @category(player) EventCorrection @doc("The server corrected the position of the player");
+event KnockbackReceived = 103 @since(26) @hosts(client) @category(player) EventKnockback @doc("The server pushed the player");
 
 # ---- Packs, options, servers, skins ----
 struct PixelImage @since(26) @doc("RGBA, 8 bits each, top row first; empty when there is none") { width: i32; height: i32; rgba: bytes; }
@@ -390,17 +390,17 @@ struct OptionInfo @since(26) { key: string; label: string; kind: SettingKind; lo
 struct SkinDetails @since(26) { found: bool; slim: bool; cape: bool; persona: bool; width: i32; height: i32; geometry: string; }
 struct EventOptionChanged @since(26) { key: string; from: string; to: string; }
 op PackDetailsGet = 0x9C00 @since(26) @hosts(client) @category(resources) (installed: bool) -> (packs: list<PackDetails>) @doc("Active packs, highest first, or everything installed");
-op PackIconGet = 0x9C01 @since(26) @hosts(client) @category(resources) (id: string) -> PixelImage;
+op PackIconGet = 0x9C01 @since(26) @hosts(client) @category(resources) (id: string) -> PixelImage @doc("Icon of a resource pack");
 op PackFileRead = 0x9C02 @since(26) @hosts(client) @permission(Files) @category(resources) (path: string) -> (found: bool, pack: string, data: bytes) @doc("File as resolved through the active stack");
 op PackScreenOpen = 0x9C03 @since(26) @hosts(client) @category(resources) (pack: string) @doc("Settings of a pack, also inside a world");
-op OptionInfoGet = 0x9C04 @since(26) @hosts(client) @category(options) -> (options: list<OptionInfo>);
+op OptionInfoGet = 0x9C04 @since(26) @hosts(client) @category(options) -> (options: list<OptionInfo>) @doc("Every option with its type, range and value");
 op OptionOverride = 0x9C05 @since(26) @hosts(client) @permission(Control) @category(options) (key: string, value: string, ticks: i32) @doc("Use another value without saving it. Empty value ends it. Covers volumes, skins3d and FOV");
-op ServerListGet = 0x9C06 @since(26) @hosts(client) @permission(Control) @category(network) -> (servers: list<ServerListEntry>);
-op ServerListSet = 0x9C07 @since(26) @hosts(client) @permission(Control) @category(network) (entry: ServerListEntry, remove: bool) -> (id: string);
-op SkinDetailsGet = 0x9C08 @since(26) @hosts(client) @category(entity) (actor: u64) -> SkinDetails;
-op SkinImageGet = 0x9C09 @since(26) @hosts(client) @category(entity) (uuid: string @doc("of a listed player; empty is the local player"), part: string @doc("skin, cape, face or face_hat")) -> PixelImage;
+op ServerListGet = 0x9C06 @since(26) @hosts(client) @permission(Control) @category(network) -> (servers: list<ServerListEntry>) @doc("Saved servers");
+op ServerListSet = 0x9C07 @since(26) @hosts(client) @permission(Control) @category(network) (entry: ServerListEntry, remove: bool) -> (id: string) @doc("Add, change or remove a saved server");
+op SkinDetailsGet = 0x9C08 @since(26) @hosts(client) @category(entity) (actor: u64) -> SkinDetails @doc("Model, cape and size of a player's skin");
+op SkinImageGet = 0x9C09 @since(26) @hosts(client) @category(entity) (uuid: string @doc("of a listed player; empty is the local player"), part: string @doc("skin, cape, face or face_hat")) -> PixelImage @doc("Pixels of a skin or cape");
 op TabListStyleSet = 0x9C0A @since(26) @hosts(client) @category(ui) (header: string, footer: string, columns: i32, faces: bool, latencyNumbers: bool) @doc("Empty text and 0 columns keep what the server sent. faces false hides the faces");
-event OptionChanged = 104 @since(26) @hosts(client) @category(options) EventOptionChanged;
+event OptionChanged = 104 @since(26) @hosts(client) @category(options) EventOptionChanged @doc("An option of the game changed");
 
 # ---- System, media, narration ----
 struct SystemInfo @since(26) {
@@ -409,12 +409,12 @@ struct SystemInfo @since(26) {
 }
 struct MediaState @since(26) { available: bool; player: string; title: string; artist: string; album: string; playing: bool; positionMs: u64; durationMs: u64; hasCover: bool; }
 enum MediaAction: u8 @since(26) { Play = 0; Pause = 1; Toggle = 2; Next = 3; Previous = 4; Seek = 5; }
-op SystemInfoGet = 0x9C10 @since(26) @hosts(client) @category(core) -> SystemInfo;
+op SystemInfoGet = 0x9C10 @since(26) @hosts(client) @category(core) -> SystemInfo @doc("System, processor, memory and graphics load");
 op MediaStateGet = 0x9C11 @since(26) @hosts(client) @permission(Control) @category(audio) -> MediaState @doc("Player of the operating system. Needs Control because it tells what the user listens to");
-op MediaCoverGet = 0x9C12 @since(26) @hosts(client) @permission(Control) @category(audio) (size: i32 @max(512)) -> PixelImage;
-op MediaControl = 0x9C13 @since(26) @hosts(client) @permission(Control) @category(audio) (action: MediaAction, positionMs: u64);
-op NarratorSay = 0x9C14 @since(26) @hosts(client) @category(audio) (text: string, interrupt: bool);
+op MediaCoverGet = 0x9C12 @since(26) @hosts(client) @permission(Control) @category(audio) (size: i32 @max(512)) -> PixelImage @doc("Cover of the music playing on the system");
+op MediaControl = 0x9C13 @since(26) @hosts(client) @permission(Control) @category(audio) (action: MediaAction, positionMs: u64) @doc("Play, pause, skip or seek the music of the system");
+op NarratorSay = 0x9C14 @since(26) @hosts(client) @category(audio) (text: string, interrupt: bool) @doc("Say a text with the narrator");
 op NotificationShow = 0x9C15 @since(26) @hosts(client) @permission(Control) @category(ui) (title: string, body: string) @doc("Desktop notification, only while the window is not focused");
 op MusicControl = 0x9C16 @since(26) @hosts(client) @permission(Control) @category(audio) (track: string, fadeMs: u32, hold: bool) @doc("Play a music definition of the game. Empty stops the music; hold keeps the game from starting its own");
-op MusicStateGet = 0x9C17 @since(26) @hosts(client) @category(audio) -> (playing: bool, track: string, positionMs: u64, durationMs: u64);
+op MusicStateGet = 0x9C17 @since(26) @hosts(client) @category(audio) -> (playing: bool, track: string, positionMs: u64, durationMs: u64) @doc("Music of the game playing now");
 event MediaChanged = 105 @since(26) @hosts(client) @category(audio) MediaState @doc("Only for plugins with Control");

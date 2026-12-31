@@ -10,14 +10,14 @@ struct HostBatchResult @since(5) { status: Status; response: bytes; }
 struct ResourceLayerInfo @since(5) { index: u32; name: string; java: bool; }
 struct ResourceLayerSnapshot @since(5) { generation: u64; layers: list<ResourceLayerInfo>; }
 op GfxLayerConfigure = 0x8100 @since(5) @hosts(client) @category(gfx) GfxLayerConfig @doc("Change existing layer visibility, order, positive scale and translation without resending geometry; streaming opts into frame-ring meshes");
-op GfxLayerGet = 0x8101 @since(5) @hosts(client) @category(gfx) (name: string) -> GfxLayerInfo;
-op GfxLayerList = 0x8102 @since(5) @hosts(client) @category(gfx) -> (layers: list<GfxLayerInfo>);
-op GfxUsageGet = 0x8103 @since(5) @hosts(client) @category(gfx) -> GfxUsage;
-op GfxLayerPatchVertices = 0x8104 @since(5) @hosts(client) @category(gfx) @hot (name: string, first: u32, vertices: list<GfxVertex>);
-op GfxLayerPatchCommands = 0x8105 @since(5) @hosts(client) @category(gfx) @hot (name: string, first: u32, commands: list<GfxCmd>);
+op GfxLayerGet = 0x8101 @since(5) @hosts(client) @category(gfx) (name: string) -> GfxLayerInfo @doc("Settings and size of a gfx layer");
+op GfxLayerList = 0x8102 @since(5) @hosts(client) @category(gfx) -> (layers: list<GfxLayerInfo>) @doc("Gfx layers of the plugin");
+op GfxUsageGet = 0x8103 @since(5) @hosts(client) @category(gfx) -> GfxUsage @doc("Layers, textures and memory the plugin uses");
+op GfxLayerPatchVertices = 0x8104 @since(5) @hosts(client) @category(gfx) @hot (name: string, first: u32, vertices: list<GfxVertex>) @doc("Replace some vertices of a layer");
+op GfxLayerPatchCommands = 0x8105 @since(5) @hosts(client) @category(gfx) @hot (name: string, first: u32, commands: list<GfxCmd>) @doc("Replace some commands of a layer");
 op BatchRead = 0x8110 @since(5) @hosts(client) @category(core) (calls: list<HostBatchCall>) -> (results: list<HostBatchResult>) @doc("At most 64 allowlisted read-only calls, 1 MiB request, 4 MiB response; each retains its own permission and status");
 op BatchApply = 0x8111 @since(5) @hosts(client) @category(core) (calls: list<HostBatchCall>) -> (statuses: list<Status>) @doc("At most 64 allowlisted void operations, 8 MiB request. Ordered, non-transactional, each retains its permission and status. No side effects if output buffer is too small");
-op BatchSupported = 0x8112 @since(5) @hosts(client) @category(core) -> (reads: list<u32>, writes: list<u32>);
+op BatchSupported = 0x8112 @since(5) @hosts(client) @category(core) -> (reads: list<u32>, writes: list<u32>) @doc("Operations BatchRead and BatchApply accept");
 op ResourceLayerList = 0x8120 @since(5) @hosts(client) @permission(Files) @category(resources) -> ResourceLayerSnapshot @doc("Mounted local texture pack stack, in mount order; generation guards against stale layer indexes");
 op ResourceLayerRead = 0x8121 @since(5) @hosts(client) @permission(Files) @category(resources) (generation: u64, index: u32, path: string) -> (data: bytes) @doc("Read up to 1 MiB from a mounted local texture pack, not arbitrary disk paths");
 op ResourceLayerFiles = 0x8122 @since(5) @hosts(client) @permission(Files) @category(resources) (generation: u64, index: u32, directory: string, suffix: string) -> (files: list<string>) @doc("List direct children of a directory in a mounted local texture pack, up to 4096 results");

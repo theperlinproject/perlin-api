@@ -25,4 +25,4 @@ HUD layers whose name starts with `screen:` (`ctx.hud("screen:panel", ...)`) are
 
 Everything a mod sets with these calls is undone when it unloads.
 
-Events 32 and up are announced through a second export, `perlin_subscriptions_hi() -> i32`, holding bits for event ids 32 to 63; the SDK provides it.
+The SDK tells the game which events a plugin handles. In another language, export `perlin_subscriptions_word`, see [Other languages](other-languages.md).

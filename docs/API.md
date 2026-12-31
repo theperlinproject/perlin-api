@@ -26,162 +26,162 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 
 | Id | Op | C | Request | Response | Hosts | Permission | Notes |
 |---|---|---|---|---|---|---|---|
-| 0x0001 | Log | `perlin_log` | [LogRequest](#logrequest) | - | client, server | - | `@category(core)` |
-| 0x0002 | Meta | `perlin_meta` | - | [Meta](#meta) | client | - | `@category(core)` |
-| 0x0003 | Clock | `perlin_clock` | - | `i64` | client, server | - | `@category(core)` |
-| 0x0004 | ApiInfo | `perlin_api_info` | - | [ApiInfoResponse](#apiinforesponse) | client, server | - | `@category(core)` |
-| 0x0005 | Capabilities | `perlin_capabilities` | - | [CapabilityList](#capabilitylist) | client, server | - | `@category(core)` |
-| 0x0100 | PlayerState | `perlin_player_state` | - | [PlayerState](#playerstate) | client | - | `@category(player)` `@hot` |
-| 0x0101 | PlayerEffects | `perlin_player_effects` | - | [PlayerEffectsResponse](#playereffectsresponse) | client | - | `@category(player)` |
-| 0x0102 | PlayerLook | `perlin_player_look` | - | [PlayerLookResponse](#playerlookresponse) | client | - | `@category(player)` |
-| 0x0110 | ScoreboardGet | `perlin_scoreboard_get` | - | [ScoreboardInfo](#scoreboardinfo) | client | - | `@category(hud)` |
-| 0x0111 | BossbarList | `perlin_bossbar_list` | - | [BossbarListResponse](#bossbarlistresponse) | client | - | `@category(hud)` |
-| 0x0200 | Inventory | `perlin_inventory` | - | [Inventory](#inventory) | client | - | `@category(inventory)` |
-| 0x0201 | InventorySelect | `perlin_inventory_select` | [InventorySelectRequest](#inventoryselectrequest) | - | client | Control | `@category(inventory)` |
-| 0x0202 | InventoryDrop | `perlin_inventory_drop` | [InventoryDropRequest](#inventorydroprequest) | - | client | Control | `@category(inventory)` |
-| 0x0203 | InventorySwap | `perlin_inventory_swap` | [InventorySwapRequest](#inventoryswaprequest) | - | client | Control | `@category(inventory)` |
-| 0x0204 | InventoryClick | `perlin_inventory_click` | [InventoryClickRequest](#inventoryclickrequest) | - | client | Control | `@category(inventory)` |
-| 0x0205 | InventoryOpen | `perlin_inventory_open` | - | - | client | Control | `@category(inventory)` |
-| 0x0206 | InventoryClose | `perlin_inventory_close` | - | - | client | Control | `@category(inventory)` |
-| 0x0210 | ItemInfo | `perlin_item_info` | [ItemInfoRequest](#iteminforequest) | [ItemInfoData](#iteminfodata) | client | - | `@category(inventory)` |
-| 0x0211 | ItemNames | `perlin_item_names` | - | [ItemNamesResponse](#itemnamesresponse) | client | - | `@category(inventory)` |
-| 0x0220 | SlotOverlay | `perlin_slot_overlay` | [SlotOverlayData](#slotoverlaydata) | - | client | - | `@category(hud)` |
-| 0x0221 | SlotOverlayClear | `perlin_slot_overlay_clear` | [SlotOverlayClearRequest](#slotoverlayclearrequest) | - | client | - | `@category(hud)` |
-| 0x0300 | WorldState | `perlin_world_state` | - | [WorldState](#worldstate) | client | - | `@category(world)` |
-| 0x0301 | Block | `perlin_block` | [BlockRequest](#blockrequest) | [BlockInfo](#blockinfo) | client | - | `@category(world)` `@hot` |
-| 0x0302 | Region | `perlin_region` | [RegionRequest](#regionrequest) | [Region](#region) | client | - | `@category(world)` |
-| 0x0303 | Raycast | `perlin_raycast` | [RaycastRequest](#raycastrequest) | [RayHit](#rayhit) | client | - | `@category(world)` |
-| 0x0304 | Aim | `perlin_aim` | - | [AimState](#aimstate) | client | - | `@category(world)` |
-| 0x0305 | FindBlocks | `perlin_find_blocks` | [FindBlocksRequest](#findblocksrequest) | [FindBlocksResponse](#findblocksresponse) | client | - | `@category(world)` |
-| 0x0306 | ChunkLoaded | `perlin_chunk_loaded` | [ChunkLoadedRequest](#chunkloadedrequest) | `bool` | client | - | `@category(world)` |
-| 0x0307 | BlockNames | `perlin_block_names` | - | [BlockNamesResponse](#blocknamesresponse) | client | - | `@category(world)` |
-| 0x0308 | BlockProps | `perlin_block_props` | [BlockPropsRequest](#blockpropsrequest) | [BlockProps](#blockprops) | client | - | `@category(world)` |
-| 0x0309 | BlockEntityData | `perlin_block_entity_data` | [BlockEntityDataRequest](#blockentitydatarequest) | [BlockEntityInfo](#blockentityinfo) | client | - | `@category(world)` |
-| 0x030A | DisplayName | `perlin_display_name` | [DisplayNameRequest](#displaynamerequest) | `rest_text` | client | - | `@category(world)` |
-| 0x030B | BreakProgress | `perlin_break_progress` | - | [BreakState](#breakstate) | client | - | `@category(world)` |
+| 0x0001 | Log | `perlin_log` | [LogRequest](#logrequest) | - | client, server | - | Write a line to the log of the game or server `@category(core)` |
+| 0x0002 | Meta | `perlin_meta` | - | [Meta](#meta) | client | - | Game version, platform, the plugin's name and permissions, and the current tick `@category(core)` |
+| 0x0003 | Clock | `perlin_clock` | - | `i64` | client, server | - | Wall clock in milliseconds since 1970 `@category(core)` |
+| 0x0004 | ApiInfo | `perlin_api_info` | - | [ApiInfoResponse](#apiinforesponse) | client, server | - | Major version, revision and oldest revision of the host, and the revision the plugin was built with `@category(core)` |
+| 0x0005 | Capabilities | `perlin_capabilities` | - | [CapabilityList](#capabilitylist) | client, server | - | Ids of every operation this host serves `@category(core)` |
+| 0x0100 | PlayerState | `perlin_player_state` | - | [PlayerState](#playerstate) | client | - | Position, velocity, look, flags, health, hunger, experience and dimension of the local player `@category(player)` `@hot` |
+| 0x0101 | PlayerEffects | `perlin_player_effects` | - | [PlayerEffectsResponse](#playereffectsresponse) | client | - | Active status effects of the local player `@category(player)` |
+| 0x0102 | PlayerLook | `perlin_player_look` | - | [PlayerLookResponse](#playerlookresponse) | client | - | Yaw and pitch of the local player `@category(player)` |
+| 0x0110 | ScoreboardGet | `perlin_scoreboard_get` | - | [ScoreboardInfo](#scoreboardinfo) | client | - | Sidebar title, order and rows `@category(hud)` |
+| 0x0111 | BossbarList | `perlin_bossbar_list` | - | [BossbarListResponse](#bossbarlistresponse) | client | - | Visible boss bars `@category(hud)` |
+| 0x0200 | Inventory | `perlin_inventory` | - | [Inventory](#inventory) | client | - | Inventory slots, armor, offhand, cursor and the selected hotbar slot `@category(inventory)` |
+| 0x0201 | InventorySelect | `perlin_inventory_select` | [InventorySelectRequest](#inventoryselectrequest) | - | client | Control | Select a hotbar slot `@category(inventory)` |
+| 0x0202 | InventoryDrop | `perlin_inventory_drop` | [InventoryDropRequest](#inventorydroprequest) | - | client | Control | Drop items of the held stack `@category(inventory)` |
+| 0x0203 | InventorySwap | `perlin_inventory_swap` | [InventorySwapRequest](#inventoryswaprequest) | - | client | Control | Swap two slots `@category(inventory)` |
+| 0x0204 | InventoryClick | `perlin_inventory_click` | [InventoryClickRequest](#inventoryclickrequest) | - | client | Control | Click a slot, with the right button or shift if asked `@category(inventory)` |
+| 0x0205 | InventoryOpen | `perlin_inventory_open` | - | - | client | Control | Open the inventory `@category(inventory)` |
+| 0x0206 | InventoryClose | `perlin_inventory_close` | - | - | client | Control | Close the open inventory or container `@category(inventory)` |
+| 0x0210 | ItemInfo | `perlin_item_info` | [ItemInfoRequest](#iteminforequest) | [ItemInfoData](#iteminfodata) | client | - | Display name, maximum stack size and durability of an item `@category(inventory)` |
+| 0x0211 | ItemNames | `perlin_item_names` | - | [ItemNamesResponse](#itemnamesresponse) | client | - | Names of the items the connected server defines `@category(inventory)` |
+| 0x0220 | SlotOverlay | `perlin_slot_overlay` | [SlotOverlayData](#slotoverlaydata) | - | client | - | Draw a text, a tint and a bar over a hotbar slot `@category(hud)` |
+| 0x0221 | SlotOverlayClear | `perlin_slot_overlay_clear` | [SlotOverlayClearRequest](#slotoverlayclearrequest) | - | client | - | Remove a slot overlay `@category(hud)` |
+| 0x0300 | WorldState | `perlin_world_state` | - | [WorldState](#worldstate) | client | - | Dimension, difficulty, game mode, time, weather and game rules `@category(world)` |
+| 0x0301 | Block | `perlin_block` | [BlockRequest](#blockrequest) | [BlockInfo](#blockinfo) | client | - | Name, states, biome and liquid of the block at a position `@category(world)` `@hot` |
+| 0x0302 | Region | `perlin_region` | [RegionRequest](#regionrequest) | [Region](#region) | client | - | Blocks of a box as a palette and cells `@category(world)` |
+| 0x0303 | Raycast | `perlin_raycast` | [RaycastRequest](#raycastrequest) | [RayHit](#rayhit) | client | - | First block on a ray `@category(world)` |
+| 0x0304 | Aim | `perlin_aim` | - | [AimState](#aimstate) | client | - | Block or entity under the crosshair `@category(world)` |
+| 0x0305 | FindBlocks | `perlin_find_blocks` | [FindBlocksRequest](#findblocksrequest) | [FindBlocksResponse](#findblocksresponse) | client | - | Nearest blocks of a name around a position `@category(world)` |
+| 0x0306 | ChunkLoaded | `perlin_chunk_loaded` | [ChunkLoadedRequest](#chunkloadedrequest) | `bool` | client | - | Whether a chunk is in memory `@category(world)` |
+| 0x0307 | BlockNames | `perlin_block_names` | - | [BlockNamesResponse](#blocknamesresponse) | client | - | Every block name `@category(world)` |
+| 0x0308 | BlockProps | `perlin_block_props` | [BlockPropsRequest](#blockpropsrequest) | [BlockProps](#blockprops) | client | - | Hardness, tool, harvest level, display name and properties of a block `@category(world)` |
+| 0x0309 | BlockEntityData | `perlin_block_entity_data` | [BlockEntityDataRequest](#blockentitydatarequest) | [BlockEntityInfo](#blockentityinfo) | client | - | Sign text, banner patterns and the whole tag of a block entity `@category(world)` |
+| 0x030A | DisplayName | `perlin_display_name` | [DisplayNameRequest](#displaynamerequest) | `rest_text` | client | - | Translated name of an item, block or entity `@category(world)` |
+| 0x030B | BreakProgress | `perlin_break_progress` | - | [BreakState](#breakstate) | client | - | Block the player is mining and how far it is `@category(world)` |
 | 0x030C | MapChunk | `perlin_map_chunk` | [MapChunkRequest](#mapchunkrequest) | `rest_bytes` | client | - | bool fresh, u64 version, then the column grid: see game::map_chunk in sdk/perlin/game.hpp `@category(world)` |
-| 0x0400 | Entities | `perlin_entities` | [EntitiesRequest](#entitiesrequest) | [EntitiesResponse](#entitiesresponse) | client | - | `@category(entity)` |
-| 0x0401 | EntityById | `perlin_entity_by_id` | [EntityByIdRequest](#entitybyidrequest) | [Entity](#entity) | client | - | `@category(entity)` |
-| 0x0402 | PlayerList | `perlin_player_list` | - | [PlayerListResponse](#playerlistresponse) | client | - | `@category(entity)` |
+| 0x0400 | Entities | `perlin_entities` | [EntitiesRequest](#entitiesrequest) | [EntitiesResponse](#entitiesresponse) | client | - | Entities around the player, nearest first `@category(entity)` |
+| 0x0401 | EntityById | `perlin_entity_by_id` | [EntityByIdRequest](#entitybyidrequest) | [Entity](#entity) | client | - | Everything known about one entity `@category(entity)` |
+| 0x0402 | PlayerList | `perlin_player_list` | - | [PlayerListResponse](#playerlistresponse) | client | - | Players of the tab list `@category(entity)` |
 | 0x0500 | Options | `perlin_options` | - | `rest_text` | client | - | every option as one JSON object `@category(options)` |
-| 0x0501 | OptionGet | `perlin_option_get` | [OptionGetRequest](#optiongetrequest) | `rest_text` | client | - | `@category(options)` |
-| 0x0502 | OptionSet | `perlin_option_set` | [OptionSetRequest](#optionsetrequest) | - | client | Control | `@category(options)` |
-| 0x0503 | Screen | `perlin_screen` | - | [ScreenState](#screenstate) | client | - | `@category(ui)` |
-| 0x0504 | Translate | `perlin_translate` | [TranslateRequest](#translaterequest) | `rest_text` | client | - | `@category(ui)` |
-| 0x0505 | ReloadResources | `perlin_reload_resources` | - | - | client | Control | `@category(resources)` |
-| 0x0506 | PerspectiveGet | `perlin_perspective_get` | - | [Perspective](#perspective) | client | - | `@category(camera)` |
-| 0x0507 | PerspectiveSet | `perlin_perspective_set` | [PerspectiveSetRequest](#perspectivesetrequest) | - | client | - | `@category(camera)` |
-| 0x0508 | ResourcePacks | `perlin_resource_packs` | - | [ResourcePacksResponse](#resourcepacksresponse) | client | - | `@category(resources)` |
-| 0x0600 | InputDown | `perlin_input_down` | [InputDownRequest](#inputdownrequest) | `bool` | client | - | `@category(input)` |
-| 0x0601 | InputOverride | `perlin_input_override` | [InputOverrideState](#inputoverridestate) | - | client | Control | `@category(input)` |
-| 0x0602 | KeyRegister | `perlin_key_register` | [KeyRegisterRequest](#keyregisterrequest) | - | client | - | `@category(input)` |
-| 0x0603 | InputActions | `perlin_input_actions` | - | [InputActionsResponse](#inputactionsresponse) | client | - | `@category(input)` |
-| 0x0604 | MousePosition | `perlin_mouse_position` | - | [MousePositionResponse](#mousepositionresponse) | client | - | `@category(input)` |
-| 0x0700 | Chat | `perlin_chat` | [ChatRequest](#chatrequest) | - | client | Control | `@category(chat)` |
-| 0x0701 | Command | `perlin_command` | [CommandRequest](#commandrequest) | - | client | Control | `@category(chat)` |
-| 0x0702 | LocalMessage | `perlin_local_message` | [LocalMessageRequest](#localmessagerequest) | - | client | - | `@category(chat)` |
-| 0x0703 | CommandRegister | `perlin_command_register` | [CommandRegisterRequest](#commandregisterrequest) | - | client, server | - | `@category(chat)` |
-| 0x0704 | CommandUnregister | `perlin_command_unregister` | [CommandUnregisterRequest](#commandunregisterrequest) | - | client, server | - | `@category(chat)` |
-| 0x0705 | ServerCommands | `perlin_server_commands` | - | [ServerCommandsResponse](#servercommandsresponse) | client | - | `@category(chat)` |
-| 0x0706 | Toast | `perlin_toast` | [ToastRequest](#toastrequest) | - | client | - | `@category(ui)` |
-| 0x0707 | Title | `perlin_title` | [TitleRequest](#titlerequest) | - | client | - | `@category(ui)` |
-| 0x0708 | ChatHistory | `perlin_chat_history` | [ChatHistoryRequest](#chathistoryrequest) | [ChatHistoryResponse](#chathistoryresponse) | client | - | `@category(chat)` |
-| 0x0709 | TitleState | `perlin_title_state` | - | [TitleStateData](#titlestatedata) | client | - | `@category(ui)` |
-| 0x0800 | SwingArm | `perlin_swing_arm` | - | - | client | Control | `@category(action)` |
-| 0x0801 | UseItem | `perlin_use_item` | - | - | client | Control | `@category(action)` |
-| 0x0802 | UseOnBlock | `perlin_use_on_block` | [UseOnBlockRequest](#useonblockrequest) | - | client | Control | `@category(action)` |
-| 0x0803 | AttackEntity | `perlin_attack_entity` | [AttackEntityRequest](#attackentityrequest) | - | client | Control | `@category(action)` |
-| 0x0804 | InteractEntity | `perlin_interact_entity` | [InteractEntityRequest](#interactentityrequest) | - | client | Control | `@category(action)` |
-| 0x0805 | BreakBlock | `perlin_break_block` | [BreakBlockRequest](#breakblockrequest) | - | client | Control | `@category(action)` |
-| 0x0806 | Look | `perlin_look` | [LookRequest](#lookrequest) | - | client | Control | `@category(action)` |
-| 0x0807 | Respawn | `perlin_respawn` | - | - | client | Control | `@category(action)` |
-| 0x0808 | Disconnect | `perlin_disconnect` | - | - | client | Control | `@category(action)` |
-| 0x0809 | PlaySound | `perlin_play_sound` | [PlaySoundRequest](#playsoundrequest) | - | client | - | `@category(audio)` |
-| 0x080B | Jump | `perlin_jump` | - | - | client | Control | `@category(action)` |
-| 0x0900 | UiSubmit | `perlin_ui_submit` | [UiSubmitRequest](#uisubmitrequest) | - | client | - | `@category(ui)` `@hot` |
-| 0x0901 | UiClear | `perlin_ui_clear` | [UiClearRequest](#uiclearrequest) | - | client | - | `@category(ui)` |
-| 0x0902 | UiMeasure | `perlin_ui_measure` | [UiMeasureRequest](#uimeasurerequest) | `f32` | client | - | `@category(ui)` |
-| 0x0910 | GfxTextureCreate | `perlin_gfx_texture_create` | [GfxTextureCreateRequest](#gfxtexturecreaterequest) | `u32` | client | - | `@category(gfx)` |
-| 0x0911 | GfxTextureUpdate | `perlin_gfx_texture_update` | [GfxTextureUpdateRequest](#gfxtextureupdaterequest) | - | client | - | `@category(gfx)` `@hot` |
-| 0x0912 | GfxTextureDestroy | `perlin_gfx_texture_destroy` | [GfxTextureDestroyRequest](#gfxtexturedestroyrequest) | - | client | - | `@category(gfx)` |
-| 0x0913 | GfxSubmit | `perlin_gfx_submit` | [GfxSubmitRequest](#gfxsubmitrequest) | - | client | - | `@category(gfx)` `@hot` |
-| 0x0914 | GfxClear | `perlin_gfx_clear` | [GfxClearRequest](#gfxclearrequest) | - | client | - | `@category(gfx)` |
-| 0x0915 | GfxDisplay | `perlin_gfx_display` | - | [GfxDisplayInfo](#gfxdisplayinfo) | client | - | `@category(gfx)` |
-| 0x0916 | GfxImageLoad | `perlin_gfx_image_load` | [GfxImageLoadRequest](#gfximageloadrequest) | [GfxImageLoadResponse](#gfximageloadresponse) | client | - | `@category(gfx)` |
-| 0x0920 | InputGrab | `perlin_input_grab` | [InputGrabRequest](#inputgrabrequest) | - | client | Control | `@category(input)` |
-| 0x0930 | NativeInfo | `perlin_native_info` | - | [NativeHandles](#nativehandles) | client | Native | `@category(gfx)` |
-| 0x0A00 | StorageRead | `perlin_storage_read` | [StorageReadRequest](#storagereadrequest) | `rest_bytes` | client, server | Storage | `@category(storage)` |
-| 0x0A01 | StorageWrite | `perlin_storage_write` | [StorageWriteRequest](#storagewriterequest) | - | client, server | Storage | `@category(storage)` |
-| 0x0A02 | StorageList | `perlin_storage_list` | [StorageListRequest](#storagelistrequest) | [StorageListResponse](#storagelistresponse) | client, server | Storage | `@category(storage)` |
-| 0x0A03 | StorageRemove | `perlin_storage_remove` | [StorageRemoveRequest](#storageremoverequest) | - | client, server | Storage | `@category(storage)` |
-| 0x0A04 | StorageExists | `perlin_storage_exists` | [StorageExistsRequest](#storageexistsrequest) | `bool` | client, server | Storage | `@category(storage)` |
-| 0x0A05 | StorageMakeDir | `perlin_storage_make_dir` | [StorageMakeDirRequest](#storagemakedirrequest) | - | client, server | Storage | `@category(storage)` |
+| 0x0501 | OptionGet | `perlin_option_get` | [OptionGetRequest](#optiongetrequest) | `rest_text` | client | - | Read an option of the game `@category(options)` |
+| 0x0502 | OptionSet | `perlin_option_set` | [OptionSetRequest](#optionsetrequest) | - | client | Control | Change an option of the game `@category(options)` |
+| 0x0503 | Screen | `perlin_screen` | - | [ScreenState](#screenstate) | client | - | GUI and framebuffer size, frame rate, the open screen, platform, server and language `@category(ui)` |
+| 0x0504 | Translate | `perlin_translate` | [TranslateRequest](#translaterequest) | `rest_text` | client | - | Text of a translation key in the language of the game `@category(ui)` |
+| 0x0505 | ReloadResources | `perlin_reload_resources` | - | - | client | Control | Load the resource packs again `@category(resources)` |
+| 0x0506 | PerspectiveGet | `perlin_perspective_get` | - | [Perspective](#perspective) | client | - | First person, third person back or front `@category(camera)` |
+| 0x0507 | PerspectiveSet | `perlin_perspective_set` | [PerspectiveSetRequest](#perspectivesetrequest) | - | client | - | Change the perspective `@category(camera)` |
+| 0x0508 | ResourcePacks | `perlin_resource_packs` | - | [ResourcePacksResponse](#resourcepacksresponse) | client | - | Active resource packs `@category(resources)` |
+| 0x0600 | InputDown | `perlin_input_down` | [InputDownRequest](#inputdownrequest) | `bool` | client | - | Whether an action or key is held `@category(input)` |
+| 0x0601 | InputOverride | `perlin_input_override` | [InputOverrideState](#inputoverridestate) | - | client | Control | Hold movement and use inputs for a number of ticks `@category(input)` |
+| 0x0602 | KeyRegister | `perlin_key_register` | [KeyRegisterRequest](#keyregisterrequest) | - | client | - | Add a key bind the player can change `@category(input)` |
+| 0x0603 | InputActions | `perlin_input_actions` | - | [InputActionsResponse](#inputactionsresponse) | client | - | Names of the actions of the game `@category(input)` |
+| 0x0604 | MousePosition | `perlin_mouse_position` | - | [MousePositionResponse](#mousepositionresponse) | client | - | Cursor in GUI pixels and whether the game holds it `@category(input)` |
+| 0x0700 | Chat | `perlin_chat` | [ChatRequest](#chatrequest) | - | client | Control | Send a chat message `@category(chat)` |
+| 0x0701 | Command | `perlin_command` | [CommandRequest](#commandrequest) | - | client | Control | Run a command as the player `@category(chat)` |
+| 0x0702 | LocalMessage | `perlin_local_message` | [LocalMessageRequest](#localmessagerequest) | - | client | - | Show a chat line on this client only `@category(chat)` |
+| 0x0703 | CommandRegister | `perlin_command_register` | [CommandRegisterRequest](#commandregisterrequest) | - | client, server | - | Add a command of the plugin `@category(chat)` |
+| 0x0704 | CommandUnregister | `perlin_command_unregister` | [CommandUnregisterRequest](#commandunregisterrequest) | - | client, server | - | Remove a command of the plugin `@category(chat)` |
+| 0x0705 | ServerCommands | `perlin_server_commands` | - | [ServerCommandsResponse](#servercommandsresponse) | client | - | Names of the commands of the server `@category(chat)` |
+| 0x0706 | Toast | `perlin_toast` | [ToastRequest](#toastrequest) | - | client | - | Show a toast `@category(ui)` |
+| 0x0707 | Title | `perlin_title` | [TitleRequest](#titlerequest) | - | client | - | Show a title and subtitle on this client `@category(ui)` |
+| 0x0708 | ChatHistory | `perlin_chat_history` | [ChatHistoryRequest](#chathistoryrequest) | [ChatHistoryResponse](#chathistoryresponse) | client | - | Latest chat lines `@category(chat)` |
+| 0x0709 | TitleState | `perlin_title_state` | - | [TitleStateData](#titlestatedata) | client | - | Title, subtitle and action bar on screen now `@category(ui)` |
+| 0x0800 | SwingArm | `perlin_swing_arm` | - | - | client | Control | Swing the main hand `@category(action)` |
+| 0x0801 | UseItem | `perlin_use_item` | - | - | client | Control | Use the held item `@category(action)` |
+| 0x0802 | UseOnBlock | `perlin_use_on_block` | [UseOnBlockRequest](#useonblockrequest) | - | client | Control | Use the held item on a block face `@category(action)` |
+| 0x0803 | AttackEntity | `perlin_attack_entity` | [AttackEntityRequest](#attackentityrequest) | - | client | Control | Attack an entity `@category(action)` |
+| 0x0804 | InteractEntity | `perlin_interact_entity` | [InteractEntityRequest](#interactentityrequest) | - | client | Control | Interact with an entity `@category(action)` |
+| 0x0805 | BreakBlock | `perlin_break_block` | [BreakBlockRequest](#breakblockrequest) | - | client | Control | Break a block, or start mining it in survival `@category(action)` |
+| 0x0806 | Look | `perlin_look` | [LookRequest](#lookrequest) | - | client | Control | Turn the player to a yaw and pitch `@category(action)` |
+| 0x0807 | Respawn | `perlin_respawn` | - | - | client | Control | Respawn after death `@category(action)` |
+| 0x0808 | Disconnect | `perlin_disconnect` | - | - | client | Control | Leave the world or server `@category(action)` |
+| 0x0809 | PlaySound | `perlin_play_sound` | [PlaySoundRequest](#playsoundrequest) | - | client | - | Play a sound, in the world or without a position `@category(audio)` |
+| 0x080B | Jump | `perlin_jump` | - | - | client | Control | Jump once `@category(action)` |
+| 0x0900 | UiSubmit | `perlin_ui_submit` | [UiSubmitRequest](#uisubmitrequest) | - | client | - | Replace a HUD layer of simple shapes, text, items and images `@category(ui)` `@hot` |
+| 0x0901 | UiClear | `perlin_ui_clear` | [UiClearRequest](#uiclearrequest) | - | client | - | Remove a HUD layer `@category(ui)` |
+| 0x0902 | UiMeasure | `perlin_ui_measure` | [UiMeasureRequest](#uimeasurerequest) | `f32` | client | - | Width of a text in the font of the game `@category(ui)` |
+| 0x0910 | GfxTextureCreate | `perlin_gfx_texture_create` | [GfxTextureCreateRequest](#gfxtexturecreaterequest) | `u32` | client | - | Create a texture from RGBA pixels `@category(gfx)` |
+| 0x0911 | GfxTextureUpdate | `perlin_gfx_texture_update` | [GfxTextureUpdateRequest](#gfxtextureupdaterequest) | - | client | - | Replace a rectangle of a texture `@category(gfx)` `@hot` |
+| 0x0912 | GfxTextureDestroy | `perlin_gfx_texture_destroy` | [GfxTextureDestroyRequest](#gfxtexturedestroyrequest) | - | client | - | Free a texture `@category(gfx)` |
+| 0x0913 | GfxSubmit | `perlin_gfx_submit` | [GfxSubmitRequest](#gfxsubmitrequest) | - | client | - | Replace a layer of textured triangles `@category(gfx)` `@hot` |
+| 0x0914 | GfxClear | `perlin_gfx_clear` | [GfxClearRequest](#gfxclearrequest) | - | client | - | Remove a layer `@category(gfx)` |
+| 0x0915 | GfxDisplay | `perlin_gfx_display` | - | [GfxDisplayInfo](#gfxdisplayinfo) | client | - | Framebuffer size, GUI scale and mouse `@category(gfx)` |
+| 0x0916 | GfxImageLoad | `perlin_gfx_image_load` | [GfxImageLoadRequest](#gfximageloadrequest) | [GfxImageLoadResponse](#gfximageloadresponse) | client | - | Pixels of an image of the active resource packs `@category(gfx)` |
+| 0x0920 | InputGrab | `perlin_input_grab` | [InputGrabRequest](#inputgrabrequest) | - | client | Control | Take the mouse or keyboard from the game `@category(input)` |
+| 0x0930 | NativeInfo | `perlin_native_info` | - | [NativeHandles](#nativehandles) | client | Native | Graphics API, adapter, window and device handles as numbers `@category(gfx)` |
+| 0x0A00 | StorageRead | `perlin_storage_read` | [StorageReadRequest](#storagereadrequest) | `rest_bytes` | client, server | Storage | Read a file of the plugin's folder `@category(storage)` |
+| 0x0A01 | StorageWrite | `perlin_storage_write` | [StorageWriteRequest](#storagewriterequest) | - | client, server | Storage | Write a file of the plugin's folder `@category(storage)` |
+| 0x0A02 | StorageList | `perlin_storage_list` | [StorageListRequest](#storagelistrequest) | [StorageListResponse](#storagelistresponse) | client, server | Storage | List a directory of the plugin's folder `@category(storage)` |
+| 0x0A03 | StorageRemove | `perlin_storage_remove` | [StorageRemoveRequest](#storageremoverequest) | - | client, server | Storage | Delete a file of the plugin's folder `@category(storage)` |
+| 0x0A04 | StorageExists | `perlin_storage_exists` | [StorageExistsRequest](#storageexistsrequest) | `bool` | client, server | Storage | Whether a file of the plugin's folder exists `@category(storage)` |
+| 0x0A05 | StorageMakeDir | `perlin_storage_make_dir` | [StorageMakeDirRequest](#storagemakedirrequest) | - | client, server | Storage | Create a directory in the plugin's folder `@category(storage)` |
 | 0x0B00 | HttpRequest | `perlin_http_request` | [HttpRequestRequest](#httprequestrequest) | - | client, server | Network | the answer arrives as the HttpResponse event with the same id `@category(network)` |
-| 0x0B01 | PacketSend | `perlin_packet_send` | [PacketSendRequest](#packetsendrequest) | - | client | Packets | `@category(network)` |
-| 0x0B02 | PacketName | `perlin_packet_name` | [PacketNameRequest](#packetnamerequest) | `rest_text` | client | - | `@category(network)` |
-| 0x0C01 | SettingGet | `perlin_setting_get` | [SettingGetRequest](#settinggetrequest) | `rest_text` | client, server | - | `@category(settings)` |
-| 0x0C02 | SettingSet | `perlin_setting_set` | [SettingSetRequest](#settingsetrequest) | - | client, server | - | `@category(settings)` |
-| 0x0C03 | SettingList | `perlin_setting_list` | - | [SettingListResponse](#settinglistresponse) | client, server | - | `@category(settings)` |
-| 0x0C10 | ModList | `perlin_mod_list` | - | [ModListResponse](#modlistresponse) | client, server | - | `@category(mods)` |
-| 0x0C11 | IconSet | `perlin_icon_set` | [IconSetRequest](#iconsetrequest) | - | client | - | `@category(mods)` |
-| 0x0D00 | OpenScreen | `perlin_open_screen` | [OpenScreenRequest](#openscreenrequest) | - | client | - | `@category(ui)` |
-| 0x0D01 | OpenModSettings | `perlin_open_mod_settings` | [OpenModSettingsRequest](#openmodsettingsrequest) | - | client | - | `@category(ui)` |
-| 0x0D02 | TakeScreenshot | `perlin_take_screenshot` | - | - | client | - | `@category(ui)` |
-| 0x0D03 | CyclePerspective | `perlin_cycle_perspective` | - | - | client | - | `@category(camera)` |
-| 0x0D04 | CopyToClipboard | `perlin_copy_to_clipboard` | [CopyToClipboardRequest](#copytoclipboardrequest) | - | client | - | `@category(ui)` |
-| 0x0D05 | OpenUrl | `perlin_open_url` | [OpenUrlRequest](#openurlrequest) | - | client | Network | `@category(ui)` |
-| 0x0D06 | ToggleHud | `perlin_toggle_hud` | - | - | client | - | `@category(ui)` |
-| 0x0D10 | ClipboardRead | `perlin_clipboard_read` | - | `rest_text` | client | Clipboard | `@category(ui)` |
-| 0x0D20 | WindowControl | `perlin_window_control` | [WindowControlData](#windowcontroldata) | - | client | Window | `@category(ui)` |
-| 0x0D30 | ServerConnect | `perlin_server_connect` | [ServerConnectRequest](#serverconnectrequest) | - | client | Control | `@category(network)` |
-| 0x0E00 | CopyFile | `perlin_copy_file` | [CopyFileRequest](#copyfilerequest) | - | client | Files | `@category(storage)` |
-| 0x0E01 | MoveFile | `perlin_move_file` | [MoveFileRequest](#movefilerequest) | - | client | Files | `@category(storage)` |
-| 0x0E02 | DownloadFile | `perlin_download_file` | [DownloadFileRequest](#downloadfilerequest) | - | client | Network, Files | `@category(storage)` |
-| 0x0F00 | CameraControl | `perlin_camera_control` | [CameraControlState](#cameracontrolstate) | - | client | Control | `@category(camera)` |
-| 0x0F01 | CameraState | `perlin_camera_state` | - | [CameraInfo](#camerainfo) | client | - | `@category(camera)` |
-| 0x0F02 | WorldToScreen | `perlin_world_to_screen` | [WorldPoint](#worldpoint) | [ScreenPoint](#screenpoint) | client | - | `@category(camera)` |
-| 0x0F10 | PlayerMotion | `perlin_player_motion` | [MotionRequest](#motionrequest) | - | client | Control | `@category(player)` |
-| 0x0F11 | PlayerTeleport | `perlin_player_teleport` | [TeleportRequest](#teleportrequest) | - | client | Control | `@category(player)` |
-| 0x0F20 | PlayerModelPose | `perlin_player_model_pose` | [ModelPose](#modelpose) | - | client | Control | `@category(player)` |
-| 0x0F21 | PlayerSetLook | `perlin_player_set_look` | [LookSet](#lookset) | - | client | Control | `@category(player)` |
-| 0x0F30 | WorldLines | `perlin_world_lines` | [WorldLines](#worldlines) | - | client | - | `@category(render)` |
-| 0x0F31 | WorldBoxes | `perlin_world_boxes` | [WorldBoxes](#worldboxes) | - | client | - | `@category(render)` |
-| 0x0F40 | ClientBlockSet | `perlin_client_block_set` | [ClientBlockEdits](#clientblockedits) | - | client | Control | `@category(world)` |
-| 0x0F41 | ClientBlockGet | `perlin_client_block_get` | [BlockQuery](#blockquery) | [BlockQueryResult](#blockqueryresult) | client | - | `@category(world)` |
-| 0x0F50 | PacketDrop | `perlin_packet_drop` | [PacketDropRequest](#packetdroprequest) | - | client | Packets, Control | `@category(network)` |
-| 0x0F51 | PacketCounters | `perlin_packet_counters` | - | [PacketCountersResponse](#packetcountersresponse) | client | - | `@category(network)` |
-| 0x0F52 | PacketInject | `perlin_packet_inject` | [PacketInjectRequest](#packetinjectrequest) | - | client | Packets, Control | `@category(network)` |
+| 0x0B01 | PacketSend | `perlin_packet_send` | [PacketSendRequest](#packetsendrequest) | - | client | Packets | Send a raw packet to the server `@category(network)` |
+| 0x0B02 | PacketName | `perlin_packet_name` | [PacketNameRequest](#packetnamerequest) | `rest_text` | client | - | Name of a packet id `@category(network)` |
+| 0x0C01 | SettingGet | `perlin_setting_get` | [SettingGetRequest](#settinggetrequest) | `rest_text` | client, server | - | Read a setting of the plugin `@category(settings)` |
+| 0x0C02 | SettingSet | `perlin_setting_set` | [SettingSetRequest](#settingsetrequest) | - | client, server | - | Change a setting of the plugin `@category(settings)` |
+| 0x0C03 | SettingList | `perlin_setting_list` | - | [SettingListResponse](#settinglistresponse) | client, server | - | Settings the manifest declares `@category(settings)` |
+| 0x0C10 | ModList | `perlin_mod_list` | - | [ModListResponse](#modlistresponse) | client, server | - | Installed mods with version, author, permissions and priority `@category(mods)` |
+| 0x0C11 | IconSet | `perlin_icon_set` | [IconSetRequest](#iconsetrequest) | - | client | - | Use an image as the icon of the plugin in the Mods screen `@category(mods)` |
+| 0x0D00 | OpenScreen | `perlin_open_screen` | [OpenScreenRequest](#openscreenrequest) | - | client | - | Open a screen of the game `@category(ui)` |
+| 0x0D01 | OpenModSettings | `perlin_open_mod_settings` | [OpenModSettingsRequest](#openmodsettingsrequest) | - | client | - | Open the settings page of a mod `@category(ui)` |
+| 0x0D02 | TakeScreenshot | `perlin_take_screenshot` | - | - | client | - | Save a screenshot `@category(ui)` |
+| 0x0D03 | CyclePerspective | `perlin_cycle_perspective` | - | - | client | - | Go to the next perspective `@category(camera)` |
+| 0x0D04 | CopyToClipboard | `perlin_copy_to_clipboard` | [CopyToClipboardRequest](#copytoclipboardrequest) | - | client | - | Put text on the clipboard `@category(ui)` |
+| 0x0D05 | OpenUrl | `perlin_open_url` | [OpenUrlRequest](#openurlrequest) | - | client | Network | Open a web page in the browser `@category(ui)` |
+| 0x0D06 | ToggleHud | `perlin_toggle_hud` | - | - | client | - | Show or hide the HUD `@category(ui)` |
+| 0x0D10 | ClipboardRead | `perlin_clipboard_read` | - | `rest_text` | client | Clipboard | Read the clipboard `@category(ui)` |
+| 0x0D20 | WindowControl | `perlin_window_control` | [WindowControlData](#windowcontroldata) | - | client | Window | Change fullscreen or the window title `@category(ui)` |
+| 0x0D30 | ServerConnect | `perlin_server_connect` | [ServerConnectRequest](#serverconnectrequest) | - | client | Control | Join a server `@category(network)` |
+| 0x0E00 | CopyFile | `perlin_copy_file` | [CopyFileRequest](#copyfilerequest) | - | client | Files | Copy a file between the plugin's folder and the shared folders of the game `@category(storage)` |
+| 0x0E01 | MoveFile | `perlin_move_file` | [MoveFileRequest](#movefilerequest) | - | client | Files | Move a file between the plugin's folder and the shared folders of the game `@category(storage)` |
+| 0x0E02 | DownloadFile | `perlin_download_file` | [DownloadFileRequest](#downloadfilerequest) | - | client | Network, Files | Download a file over HTTPS `@category(storage)` |
+| 0x0F00 | CameraControl | `perlin_camera_control` | [CameraControlState](#cameracontrolstate) | - | client | Control | Roll, shift and turn the picture or change the field of view for some ticks `@category(camera)` |
+| 0x0F01 | CameraState | `perlin_camera_state` | - | [CameraInfo](#camerainfo) | client | - | Eye position, angles, field of view and matrices of the camera `@category(camera)` |
+| 0x0F02 | WorldToScreen | `perlin_world_to_screen` | [WorldPoint](#worldpoint) | [ScreenPoint](#screenpoint) | client | - | GUI position of a point in the world `@category(camera)` |
+| 0x0F10 | PlayerMotion | `perlin_player_motion` | [MotionRequest](#motionrequest) | - | client | Control | Set or add to the velocity of the local player `@category(player)` |
+| 0x0F11 | PlayerTeleport | `perlin_player_teleport` | [TeleportRequest](#teleportrequest) | - | client | Control | Move the local player `@category(player)` |
+| 0x0F20 | PlayerModelPose | `perlin_player_model_pose` | [ModelPose](#modelpose) | - | client | Control | Rotate the model of the local player for some ticks `@category(player)` |
+| 0x0F21 | PlayerSetLook | `perlin_player_set_look` | [LookSet](#lookset) | - | client | Control | Turn the player toward a direction `@category(player)` |
+| 0x0F30 | WorldLines | `perlin_world_lines` | [WorldLines](#worldlines) | - | client | - | Draw lines in the world for some ticks `@category(render)` |
+| 0x0F31 | WorldBoxes | `perlin_world_boxes` | [WorldBoxes](#worldboxes) | - | client | - | Draw box outlines in the world for some ticks `@category(render)` |
+| 0x0F40 | ClientBlockSet | `perlin_client_block_set` | [ClientBlockEdits](#clientblockedits) | - | client | Control | Change blocks in the client's copy of the world `@category(world)` |
+| 0x0F41 | ClientBlockGet | `perlin_client_block_get` | [BlockQuery](#blockquery) | [BlockQueryResult](#blockqueryresult) | client | - | Look up a block by name and states `@category(world)` |
+| 0x0F50 | PacketDrop | `perlin_packet_drop` | [PacketDropRequest](#packetdroprequest) | - | client | Packets, Control | Drop packets by id for some ticks `@category(network)` |
+| 0x0F51 | PacketCounters | `perlin_packet_counters` | - | [PacketCountersResponse](#packetcountersresponse) | client | - | How many packets of each id have arrived `@category(network)` |
+| 0x0F52 | PacketInject | `perlin_packet_inject` | [PacketInjectRequest](#packetinjectrequest) | - | client | Packets, Control | Handle a packet as if the server had sent it `@category(network)` |
 | 0x0F53 | PacketCapture | `perlin_packet_capture` | [PacketCaptureRequest](#packetcapturerequest) | - | client | Packets, Control | Lease exclusive capture of listed play packets for 1 to 200 ticks. Zero clears this plugin's queue and rules. `@since(16)` `@category(network)` |
 | 0x0F54 | PacketPeek | `perlin_packet_peek` | - | [HeldPacket](#heldpacket) | client | Packets, Control | Inspect the oldest captured packet without removing it. Token zero means empty. `@since(16)` `@category(network)` |
 | 0x0F55 | PacketResolve | `perlin_packet_resolve` | [PacketResolveRequest](#packetresolverequest) | - | client | Packets, Control | Consume the head token once. Action 0 discards, 1 releases unchanged, 2 replaces ID and body. Direction is preserved. `@since(16)` `@category(network)` |
-| 0x1000 | HudElementSet | `perlin_hud_element_set` | [HudElementState](#hudelementstate) | - | client | - | `@category(ui)` |
-| 0x1001 | DebugLines | `perlin_debug_lines` | [DebugLinesData](#debuglinesdata) | - | client | - | `@category(ui)` |
-| 0x1002 | FogSet | `perlin_fog_set` | [FogOverride](#fogoverride) | - | client | - | `@category(render)` |
-| 0x1003 | ScreenTint | `perlin_screen_tint` | [ScreenTintData](#screentintdata) | - | client | - | `@category(render)` |
-| 0x1010 | EntityRenderOverride | `perlin_entity_render_override` | [EntityOverride](#entityoverride) | - | client | - | `@category(render)` |
-| 0x1011 | WorldMesh | `perlin_world_mesh` | [WorldMeshData](#worldmeshdata) | - | client | - | `@category(render)` |
-| 0x1012 | WorldMeshClear | `perlin_world_mesh_clear` | [WorldMeshClearRequest](#worldmeshclearrequest) | - | client | - | `@category(render)` |
-| 0x1020 | FrameLimit | `perlin_frame_limit` | [FrameLimitData](#framelimitdata) | - | client | - | `@category(render)` |
-| 0x1021 | WindowState | `perlin_window_state` | - | [WindowInfo](#windowinfo) | client | - | `@category(ui)` |
-| 0x1030 | ScreenButtonAdd | `perlin_screen_button_add` | [ScreenButtonDef](#screenbuttondef) | - | client | - | `@category(ui)` |
-| 0x1031 | ScreenButtonRemove | `perlin_screen_button_remove` | [ScreenButtonRemoveRequest](#screenbuttonremoverequest) | - | client | - | `@category(ui)` |
-| 0x1032 | ScreenOpenCustom | `perlin_screen_open_custom` | [ScreenOpenCustomRequest](#screenopencustomrequest) | - | client | - | `@category(ui)` |
-| 0x1033 | TooltipAppend | `perlin_tooltip_append` | [TooltipAppendRequest](#tooltipappendrequest) | - | client | - | `@category(ui)` |
-| 0x1040 | LoadingOverlay | `perlin_loading_overlay` | [LoadingOverlayData](#loadingoverlaydata) | - | client | - | `@category(ui)` |
-| 0x1041 | SkinOverride | `perlin_skin_override` | [SkinOverrideData](#skinoverridedata) | - | client | - | `@category(render)` |
-| 0x1050 | AmbientSound | `perlin_ambient_sound` | [AmbientSoundData](#ambientsounddata) | - | client | - | `@category(audio)` |
+| 0x1000 | HudElementSet | `perlin_hud_element_set` | [HudElementState](#hudelementstate) | - | client | - | Hide or move an element of the HUD `@category(ui)` |
+| 0x1001 | DebugLines | `perlin_debug_lines` | [DebugLinesData](#debuglinesdata) | - | client | - | Add lines to the F3 overlay `@category(ui)` |
+| 0x1002 | FogSet | `perlin_fog_set` | [FogOverride](#fogoverride) | - | client | - | Override the distance and colour of the fog `@category(render)` |
+| 0x1003 | ScreenTint | `perlin_screen_tint` | [ScreenTintData](#screentintdata) | - | client | - | Tint the world and darken its edges `@category(render)` |
+| 0x1010 | EntityRenderOverride | `perlin_entity_render_override` | [EntityOverride](#entityoverride) | - | client | - | Hide, scale, tint, retexture or rename an entity or a type of entity `@category(render)` |
+| 0x1011 | WorldMesh | `perlin_world_mesh` | [WorldMeshData](#worldmeshdata) | - | client | - | Draw textured triangles in the world `@category(render)` |
+| 0x1012 | WorldMeshClear | `perlin_world_mesh_clear` | [WorldMeshClearRequest](#worldmeshclearrequest) | - | client | - | Remove a world mesh `@category(render)` |
+| 0x1020 | FrameLimit | `perlin_frame_limit` | [FrameLimitData](#framelimitdata) | - | client | - | Limit the frame rate, also while the window is in the background `@category(render)` |
+| 0x1021 | WindowState | `perlin_window_state` | - | [WindowInfo](#windowinfo) | client | - | Focus, minimized state and size of the window `@category(ui)` |
+| 0x1030 | ScreenButtonAdd | `perlin_screen_button_add` | [ScreenButtonDef](#screenbuttondef) | - | client | - | Put a button on a screen of the game `@category(ui)` |
+| 0x1031 | ScreenButtonRemove | `perlin_screen_button_remove` | [ScreenButtonRemoveRequest](#screenbuttonremoverequest) | - | client | - | Remove a button of the plugin `@category(ui)` |
+| 0x1032 | ScreenOpenCustom | `perlin_screen_open_custom` | [ScreenOpenCustomRequest](#screenopencustomrequest) | - | client | - | Open an empty screen of the plugin `@category(ui)` |
+| 0x1033 | TooltipAppend | `perlin_tooltip_append` | [TooltipAppendRequest](#tooltipappendrequest) | - | client | - | Add lines to the tooltip being built, inside a Tooltip handler `@category(ui)` |
+| 0x1040 | LoadingOverlay | `perlin_loading_overlay` | [LoadingOverlayData](#loadingoverlaydata) | - | client | - | Hide the loading screen `@category(ui)` |
+| 0x1041 | SkinOverride | `perlin_skin_override` | [SkinOverrideData](#skinoverridedata) | - | client | - | Show another skin on a player `@category(render)` |
+| 0x1050 | AmbientSound | `perlin_ambient_sound` | [AmbientSoundData](#ambientsounddata) | - | client | - | Start or stop a looping sound `@category(audio)` |
 | 0x1060 | ServerPing | `perlin_server_ping` | [ServerPingRequest](#serverpingrequest) | `u32` | client | Network | request id; the answer arrives as the ServerPing event `@category(network)` |
-| 0x1070 | ModSend | `perlin_mod_send` | [ModMessageData](#modmessagedata) | - | client, server | - | `@category(mods)` |
-| 0x1080 | PackRegister | `perlin_pack_register` | [PackRegistration](#packregistration) | - | client | Files | `@category(resources)` |
-| 0x1081 | ShaderPackSet | `perlin_shader_pack_set` | [ShaderPackSetRequest](#shaderpacksetrequest) | - | client | Control | `@category(resources)` |
-| 0x1090 | ParticleSpawn | `perlin_particle_spawn` | [ParticleRequest](#particlerequest) | - | client | - | `@category(render)` |
-| 0x10A0 | KeyRegisterEx | `perlin_key_register_ex` | [KeyBindEx](#keybindex) | - | client | - | `@category(input)` |
-| 0x10B0 | ClientTime | `perlin_client_time` | [ClientTimeData](#clienttimedata) | - | client | - | `@category(render)` |
-| 0x10B1 | ClientWeather | `perlin_client_weather` | [ClientWeatherData](#clientweatherdata) | - | client | - | `@category(render)` |
-| 0x10B2 | ViewModel | `perlin_view_model` | [ViewModelData](#viewmodeldata) | - | client | - | `@category(render)` |
-| 0x10B3 | BlockOutline | `perlin_block_outline` | [BlockOutlineData](#blockoutlinedata) | - | client | - | `@category(render)` |
-| 0x10B4 | EntityMesh | `perlin_entity_mesh` | [EntityMeshData](#entitymeshdata) | - | client | - | `@category(render)` |
-| 0x10B5 | EntityMeshClear | `perlin_entity_mesh_clear` | [EntityMeshClearRequest](#entitymeshclearrequest) | - | client | - | `@category(render)` |
+| 0x1070 | ModSend | `perlin_mod_send` | [ModMessageData](#modmessagedata) | - | client, server | - | Send a message to another mod or to all of them `@category(mods)` |
+| 0x1080 | PackRegister | `perlin_pack_register` | [PackRegistration](#packregistration) | - | client | Files | Stack a pack of the plugin's folder under the packs of the player `@category(resources)` |
+| 0x1081 | ShaderPackSet | `perlin_shader_pack_set` | [ShaderPackSetRequest](#shaderpacksetrequest) | - | client | Control | Switch the shader pack `@category(resources)` |
+| 0x1090 | ParticleSpawn | `perlin_particle_spawn` | [ParticleRequest](#particlerequest) | - | client | - | Spawn particles by name `@category(render)` |
+| 0x10A0 | KeyRegisterEx | `perlin_key_register_ex` | [KeyBindEx](#keybindex) | - | client | - | Add a key bind with modifiers and a context `@category(input)` |
+| 0x10B0 | ClientTime | `perlin_client_time` | [ClientTimeData](#clienttimedata) | - | client | - | Show another time of day on this client `@category(render)` |
+| 0x10B1 | ClientWeather | `perlin_client_weather` | [ClientWeatherData](#clientweatherdata) | - | client | - | Show other weather on this client `@category(render)` |
+| 0x10B2 | ViewModel | `perlin_view_model` | [ViewModelData](#viewmodeldata) | - | client | - | Move, scale and hide the hand and held item, and change swing and bobbing `@category(render)` |
+| 0x10B3 | BlockOutline | `perlin_block_outline` | [BlockOutlineData](#blockoutlinedata) | - | client | - | Colour or hide the outline of the targeted block `@category(render)` |
+| 0x10B4 | EntityMesh | `perlin_entity_mesh` | [EntityMeshData](#entitymeshdata) | - | client | - | Attach triangles to an entity, such as a cape or a hat `@category(render)` |
+| 0x10B5 | EntityMeshClear | `perlin_entity_mesh_clear` | [EntityMeshClearRequest](#entitymeshclearrequest) | - | client | - | Remove a mesh from an entity `@category(render)` |
 | 0x10B6 | ItemPhysicsOverride | `perlin_item_physics_override` | [ItemPhysicsData](#itemphysicsdata) | - | client | - | Render-only dropped-item physics: lie flat on the ground, spin and wobble with motion, settle when still. Replaces the vanilla bob/spin for the lifetime of the override. `@since(12)` `@category(render)` |
 | 0x10B7 | HurtColorOverride | `perlin_hurt_color_override` | [HurtColorData](#hurtcolordata) | - | client | - | Global hurt/damage flash colour override for entities, with separate body/skin and armor layer selection and optional armor tint. When disabled, the vanilla hurt colour is used. `@since(13)` `@category(render)` |
 | 0x10B8 | HudElementTransform | `perlin_hud_element_transform` | [HudTransform](#hudtransform) | - | client | - | Per-element HUD transform: visibility, offset, scale and alpha for vanilla HUD elements and HotbarSelection. Cleared when the plugin unloads. `@since(14)` `@category(ui)` |
@@ -190,156 +190,156 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x10BB | GlintOverride | `perlin_glint_override` | [GlintOverrideData](#glintoverridedata) | - | client | Control | Override item and armor enchantment glint tint, opacity, scroll speed, UV scale, and optional custom texture. Released when ticks is 0, expired, or on plugin unload. `@since(24)` `@category(render)` |
 | 0x10BC | ClientPrecipitation | `perlin_client_precipitation` | [ClientPrecipitationData](#clientprecipitationdata) | - | client | - | Override client-side precipitation type and intensity regardless of biome. Existing ClientWeather remains unchanged. `@since(25)` `@category(render)` |
 | 0x1100 | SocketOpen | `perlin_socket_open` | [SocketOpenRequest](#socketopenrequest) | - | client, server | Sockets | the result arrives as the SocketOpen or SocketClose event with the same id `@category(network)` |
-| 0x1101 | SocketSend | `perlin_socket_send` | [SocketSendRequest](#socketsendrequest) | - | client, server | Sockets | `@category(network)` `@hot` |
-| 0x1102 | SocketClose | `perlin_socket_close` | [SocketCloseRequest](#socketcloserequest) | - | client, server | Sockets | `@category(network)` |
-| 0x1110 | ConnectionStats | `perlin_connection_stats` | - | [ConnectionStatsData](#connectionstatsdata) | client | - | `@category(network)` |
-| 0x1200 | AudioStreamOpen | `perlin_audio_stream_open` | [AudioStreamRequest](#audiostreamrequest) | `u32` | client | - | `@category(audio)` |
-| 0x1201 | AudioStreamWrite | `perlin_audio_stream_write` | [AudioStreamWriteRequest](#audiostreamwriterequest) | [AudioStreamStatus](#audiostreamstatus) | client | - | `@category(audio)` `@hot` |
-| 0x1202 | AudioStreamUpdate | `perlin_audio_stream_update` | [AudioStreamUpdateRequest](#audiostreamupdaterequest) | - | client | - | `@category(audio)` |
-| 0x1203 | AudioStreamClose | `perlin_audio_stream_close` | [AudioStreamCloseRequest](#audiostreamcloserequest) | - | client | - | `@category(audio)` |
-| 0x1204 | SoundStop | `perlin_sound_stop` | [SoundStopRequest](#soundstoprequest) | - | client | - | `@category(audio)` |
-| 0x1210 | MicList | `perlin_mic_list` | - | [MicListResponse](#miclistresponse) | client | Microphone | `@category(audio)` |
-| 0x1211 | MicStart | `perlin_mic_start` | [MicStartRequest](#micstartrequest) | - | client | Microphone | `@category(audio)` |
-| 0x1212 | MicStop | `perlin_mic_stop` | - | - | client | Microphone | `@category(audio)` |
-| 0x1213 | MicState | `perlin_mic_state` | - | [MicStateData](#micstatedata) | client | Microphone | `@category(audio)` |
-| 0x1400 | PostEffect | `perlin_post_effect` | [PostEffectData](#posteffectdata) | - | client | - | `@category(render)` |
-| 0x1500 | GpuInfo | `perlin_gpu_info` | - | [GpuInfoData](#gpuinfodata) | client | - | `@category(gpu)` |
-| 0x1501 | GpuPackLoad | `perlin_gpu_pack_load` | [GpuPackLoadRequest](#gpupackloadrequest) | [GpuPackInfo](#gpupackinfo) | client | Gpu | `@category(gpu)` |
-| 0x1510 | GpuBufferCreate | `perlin_gpu_buffer_create` | [GpuBufferRequest](#gpubufferrequest) | `u32` | client | Gpu | `@category(gpu)` |
-| 0x1511 | GpuBufferWrite | `perlin_gpu_buffer_write` | [GpuBufferWriteRequest](#gpubufferwriterequest) | - | client | Gpu | `@category(gpu)` `@hot` |
+| 0x1101 | SocketSend | `perlin_socket_send` | [SocketSendRequest](#socketsendrequest) | - | client, server | Sockets | Send data on a socket `@category(network)` `@hot` |
+| 0x1102 | SocketClose | `perlin_socket_close` | [SocketCloseRequest](#socketcloserequest) | - | client, server | Sockets | Close a socket `@category(network)` |
+| 0x1110 | ConnectionStats | `perlin_connection_stats` | - | [ConnectionStatsData](#connectionstatsdata) | client | - | Server address, round trip time and traffic of the connection `@category(network)` |
+| 0x1200 | AudioStreamOpen | `perlin_audio_stream_open` | [AudioStreamRequest](#audiostreamrequest) | `u32` | client | - | Open a stream of 16-bit PCM `@category(audio)` |
+| 0x1201 | AudioStreamWrite | `perlin_audio_stream_write` | [AudioStreamWriteRequest](#audiostreamwriterequest) | [AudioStreamStatus](#audiostreamstatus) | client | - | Add samples to a stream `@category(audio)` `@hot` |
+| 0x1202 | AudioStreamUpdate | `perlin_audio_stream_update` | [AudioStreamUpdateRequest](#audiostreamupdaterequest) | - | client | - | Change the volume or position of a stream `@category(audio)` |
+| 0x1203 | AudioStreamClose | `perlin_audio_stream_close` | [AudioStreamCloseRequest](#audiostreamcloserequest) | - | client | - | Close a stream `@category(audio)` |
+| 0x1204 | SoundStop | `perlin_sound_stop` | [SoundStopRequest](#soundstoprequest) | - | client | - | Stop a sound by name `@category(audio)` |
+| 0x1210 | MicList | `perlin_mic_list` | - | [MicListResponse](#miclistresponse) | client | Microphone | Input devices `@category(audio)` |
+| 0x1211 | MicStart | `perlin_mic_start` | [MicStartRequest](#micstartrequest) | - | client | Microphone | Start recording from the microphone `@category(audio)` |
+| 0x1212 | MicStop | `perlin_mic_stop` | - | - | client | Microphone | Stop recording `@category(audio)` |
+| 0x1213 | MicState | `perlin_mic_state` | - | [MicStateData](#micstatedata) | client | Microphone | Whether the microphone records, and from which device `@category(audio)` |
+| 0x1400 | PostEffect | `perlin_post_effect` | [PostEffectData](#posteffectdata) | - | client | - | Set brightness, contrast, saturation, tint, vignette, blur and similar effects of the picture `@category(render)` |
+| 0x1500 | GpuInfo | `perlin_gpu_info` | - | [GpuInfoData](#gpuinfodata) | client | - | Graphics API, adapter, formats and limits `@category(gpu)` |
+| 0x1501 | GpuPackLoad | `perlin_gpu_pack_load` | [GpuPackLoadRequest](#gpupackloadrequest) | [GpuPackInfo](#gpupackinfo) | client | Gpu | Load a pack of compiled shaders `@category(gpu)` |
+| 0x1510 | GpuBufferCreate | `perlin_gpu_buffer_create` | [GpuBufferRequest](#gpubufferrequest) | `u32` | client | Gpu | Create a buffer `@category(gpu)` |
+| 0x1511 | GpuBufferWrite | `perlin_gpu_buffer_write` | [GpuBufferWriteRequest](#gpubufferwriterequest) | - | client | Gpu | Write to a buffer `@category(gpu)` `@hot` |
 | 0x1512 | GpuBufferRead | `perlin_gpu_buffer_read` | [GpuBufferReadRequest](#gpubufferreadrequest) | - | client | Gpu | the contents arrive as a GpuReadback event `@category(gpu)` |
-| 0x1520 | GpuTextureCreate | `perlin_gpu_texture_create` | [GpuTextureRequest](#gputexturerequest) | `u32` | client | Gpu | `@category(gpu)` |
-| 0x1521 | GpuTextureWrite | `perlin_gpu_texture_write` | [GpuTextureWriteRequest](#gputexturewriterequest) | - | client | Gpu | `@category(gpu)` `@hot` |
-| 0x1530 | GpuSamplerCreate | `perlin_gpu_sampler_create` | [GpuSamplerRequest](#gpusamplerrequest) | `u32` | client | Gpu | `@category(gpu)` |
-| 0x1540 | GpuPipelineCreate | `perlin_gpu_pipeline_create` | [GpuPipelineRequest](#gpupipelinerequest) | `u32` | client | Gpu | `@category(gpu)` |
-| 0x1541 | GpuComputePipelineCreate | `perlin_gpu_compute_pipeline_create` | [GpuComputePipelineRequest](#gpucomputepipelinerequest) | `u32` | client | Gpu | `@category(gpu)` |
-| 0x1550 | GpuDestroy | `perlin_gpu_destroy` | [GpuDestroyRequest](#gpudestroyrequest) | - | client | Gpu | `@category(gpu)` |
-| 0x1560 | GpuSubmit | `perlin_gpu_submit` | [GpuSubmitRequest](#gpusubmitrequest) | - | client | Gpu | `@category(gpu)` `@hot` |
-| 0x1561 | GpuLayerClear | `perlin_gpu_layer_clear` | [GpuLayerClearRequest](#gpulayerclearrequest) | - | client | Gpu | `@category(gpu)` |
+| 0x1520 | GpuTextureCreate | `perlin_gpu_texture_create` | [GpuTextureRequest](#gputexturerequest) | `u32` | client | Gpu | Create a texture or a target that follows the window size `@category(gpu)` |
+| 0x1521 | GpuTextureWrite | `perlin_gpu_texture_write` | [GpuTextureWriteRequest](#gputexturewriterequest) | - | client | Gpu | Write a rectangle of a texture `@category(gpu)` `@hot` |
+| 0x1530 | GpuSamplerCreate | `perlin_gpu_sampler_create` | [GpuSamplerRequest](#gpusamplerrequest) | `u32` | client | Gpu | Create a sampler `@category(gpu)` |
+| 0x1540 | GpuPipelineCreate | `perlin_gpu_pipeline_create` | [GpuPipelineRequest](#gpupipelinerequest) | `u32` | client | Gpu | Create a graphics pipeline `@category(gpu)` |
+| 0x1541 | GpuComputePipelineCreate | `perlin_gpu_compute_pipeline_create` | [GpuComputePipelineRequest](#gpucomputepipelinerequest) | `u32` | client | Gpu | Create a compute pipeline `@category(gpu)` |
+| 0x1550 | GpuDestroy | `perlin_gpu_destroy` | [GpuDestroyRequest](#gpudestroyrequest) | - | client | Gpu | Free a resource `@category(gpu)` |
+| 0x1560 | GpuSubmit | `perlin_gpu_submit` | [GpuSubmitRequest](#gpusubmitrequest) | - | client | Gpu | Replace a layer with a stream of commands `@category(gpu)` `@hot` |
+| 0x1561 | GpuLayerClear | `perlin_gpu_layer_clear` | [GpuLayerClearRequest](#gpulayerclearrequest) | - | client | Gpu | Remove a layer `@category(gpu)` |
 | 0x1570 | GpuErrors | `perlin_gpu_errors` | - | [GpuErrorsResponse](#gpuerrorsresponse) | client | Gpu | problems the renderer found in this plugin's resources and streams, oldest first; reading clears them `@category(gpu)` |
 | 0x1600 | CameraDetach | `perlin_camera_detach` | [CameraDetachState](#cameradetachstate) | - | client | Control | freelook and freecam `@since(2)` `@category(camera)` |
 | 0x1601 | CameraDetachGet | `perlin_camera_detach_get` | - | [CameraDetachState](#cameradetachstate) | client | - | the detach in effect, mode Attached when none `@since(2)` `@category(camera)` |
-| 0x1610 | BlockRemapSet | `perlin_block_remap_set` | [BlockRemapData](#blockremapdata) | - | client | - | `@since(2)` `@category(render)` |
-| 0x1611 | BlockRemapClear | `perlin_block_remap_clear` | [BlockRemapClearRequest](#blockremapclearrequest) | - | client | - | `@since(2)` `@category(render)` |
-| 0x1612 | BlockRemapState | `perlin_block_remap_state` | - | [BlockRemapStateData](#blockremapstatedata) | client | - | `@since(2)` `@category(render)` |
-| 0x1620 | EntityBonePose | `perlin_entity_bone_pose` | [BonePoseData](#boneposedata) | - | client | - | `@since(2)` `@category(render)` `@hot` |
-| 0x1621 | EntityBonePoseClear | `perlin_entity_bone_pose_clear` | [EntityBonePoseClearRequest](#entityboneposeclearrequest) | - | client | - | `@since(2)` `@category(render)` |
-| 0x1622 | AnimationStyleSet | `perlin_animation_style_set` | [AnimationStyleData](#animationstyledata) | - | client | - | `@since(2)` `@category(render)` |
-| 0x1623 | HandState | `perlin_hand_state` | - | [HandStateData](#handstatedata) | client | - | `@since(2)` `@category(render)` `@hot` |
-| 0x7000 | Broadcast | `perlin_broadcast` | [TextMessage](#textmessage) | - | server | - | `@category(server)` |
-| 0x7001 | PlayerMessage | `perlin_player_message` | [PlayerText](#playertext) | - | server | - | `@category(server)` |
-| 0x7002 | Kick | `perlin_kick` | [PlayerText](#playertext) | - | server | Admin | `@category(server)` |
-| 0x7003 | OnlinePlayers | `perlin_online_players` | - | [OnlinePlayerList](#onlineplayerlist) | server | - | `@category(server)` |
-| 0x7004 | Teleport | `perlin_teleport` | [ServerTeleport](#serverteleport) | - | server | Players | `@category(players)` |
-| 0x7005 | SetBlock | `perlin_set_block` | [BlockWrite](#blockwrite) | - | server | World | `@category(world)` |
-| 0x7006 | BlockName | `perlin_block_name` | [BlockCoord](#blockcoord) | [TextMessage](#textmessage) | server | - | `@category(world)` |
-| 0x7007 | ServerInfo | `perlin_server_info` | - | [ServerStatus](#serverstatus) | server | - | `@category(server)` |
-| 0x7008 | GiveItem | `perlin_give_item` | [GiveItemRequest](#giveitemrequest) | [GiveItemResult](#giveitemresult) | server | Players | `@category(inventory)` |
-| 0x7010 | PlayerInfo | `perlin_player_info` | [PlayerInfoRequest](#playerinforequest) | [PlayerDetails](#playerdetails) | server | - | `@category(players)` |
-| 0x7011 | PlayerSetGameMode | `perlin_player_set_game_mode` | [PlayerSetGameModeRequest](#playersetgamemoderequest) | - | server | Players | `@category(players)` |
-| 0x7012 | PlayerSetHealth | `perlin_player_set_health` | [PlayerSetHealthRequest](#playersethealthrequest) | - | server | Players | `@category(players)` |
-| 0x7013 | PlayerDamage | `perlin_player_damage` | [PlayerDamageRequest](#playerdamagerequest) | `bool` | server | Players | `@category(players)` |
-| 0x7014 | PlayerKill | `perlin_player_kill` | [PlayerKillRequest](#playerkillrequest) | - | server | Players | `@category(players)` |
-| 0x7015 | PlayerSetFood | `perlin_player_set_food` | [PlayerSetFoodRequest](#playersetfoodrequest) | - | server | Players | `@category(players)` |
-| 0x7016 | PlayerAddExperience | `perlin_player_add_experience` | [PlayerAddExperienceRequest](#playeraddexperiencerequest) | - | server | Players | `@category(players)` |
-| 0x7017 | PlayerEffectAdd | `perlin_player_effect_add` | [PlayerEffectAddRequest](#playereffectaddrequest) | - | server | Players | `@category(players)` |
-| 0x7018 | PlayerEffectRemove | `perlin_player_effect_remove` | [PlayerEffectRemoveRequest](#playereffectremoverequest) | - | server | Players | `@category(players)` |
-| 0x7019 | PlayerInventory | `perlin_player_inventory` | [PlayerInventoryRequest](#playerinventoryrequest) | [ServerInventory](#serverinventory) | server | - | `@category(inventory)` |
-| 0x701A | PlayerSetSlot | `perlin_player_set_slot` | [PlayerSetSlotRequest](#playersetslotrequest) | - | server | Players | `@category(inventory)` |
-| 0x701B | PlayerClearInventory | `perlin_player_clear_inventory` | [PlayerClearInventoryRequest](#playerclearinventoryrequest) | - | server | Players | `@category(inventory)` |
-| 0x701C | PlayerSetVelocity | `perlin_player_set_velocity` | [PlayerSetVelocityRequest](#playersetvelocityrequest) | - | server | Players | `@category(players)` |
-| 0x701D | PlayerTransferDimension | `perlin_player_transfer_dimension` | [PlayerTransferDimensionRequest](#playertransferdimensionrequest) | - | server | Players | `@category(players)` |
-| 0x701E | PlayerTitle | `perlin_player_title` | [PlayerTitleRequest](#playertitlerequest) | - | server | - | `@category(players)` |
-| 0x701F | PlayerActionBar | `perlin_player_action_bar` | [PlayerActionBarRequest](#playeractionbarrequest) | - | server | - | `@category(players)` |
-| 0x7020 | PlayerSound | `perlin_player_sound` | [PlayerSoundRequest](#playersoundrequest) | - | server | - | `@category(players)` |
-| 0x7021 | PlayerTransfer | `perlin_player_transfer` | [PlayerTransferRequest](#playertransferrequest) | - | server | Admin | `@category(players)` |
-| 0x7022 | PlayerSetOperator | `perlin_player_set_operator` | [PlayerSetOperatorRequest](#playersetoperatorrequest) | - | server | Admin | `@category(players)` |
+| 0x1610 | BlockRemapSet | `perlin_block_remap_set` | [BlockRemapData](#blockremapdata) | - | client | - | Draw blocks as other blocks, or hide them `@since(2)` `@category(render)` |
+| 0x1611 | BlockRemapClear | `perlin_block_remap_clear` | [BlockRemapClearRequest](#blockremapclearrequest) | - | client | - | Remove a set of block rules `@since(2)` `@category(render)` |
+| 0x1612 | BlockRemapState | `perlin_block_remap_state` | - | [BlockRemapStateData](#blockremapstatedata) | client | - | How many block states are hidden or replaced `@since(2)` `@category(render)` |
+| 0x1620 | EntityBonePose | `perlin_entity_bone_pose` | [BonePoseData](#boneposedata) | - | client | - | Rotate, move and scale bones of an entity for some ticks `@since(2)` `@category(render)` `@hot` |
+| 0x1621 | EntityBonePoseClear | `perlin_entity_bone_pose_clear` | [EntityBonePoseClearRequest](#entityboneposeclearrequest) | - | client | - | Remove a bone pose `@since(2)` `@category(render)` |
+| 0x1622 | AnimationStyleSet | `perlin_animation_style_set` | [AnimationStyleData](#animationstyledata) | - | client | - | Choose the Java or Bedrock animations `@since(2)` `@category(render)` |
+| 0x1623 | HandState | `perlin_hand_state` | - | [HandStateData](#handstatedata) | client | - | Swing, raise and use progress of the hands and what they hold `@since(2)` `@category(render)` `@hot` |
+| 0x7000 | Broadcast | `perlin_broadcast` | [TextMessage](#textmessage) | - | server | - | Send a message to every player `@category(server)` |
+| 0x7001 | PlayerMessage | `perlin_player_message` | [PlayerText](#playertext) | - | server | - | Send a message to one player `@category(server)` |
+| 0x7002 | Kick | `perlin_kick` | [PlayerText](#playertext) | - | server | Admin | Disconnect a player with a reason `@category(server)` |
+| 0x7003 | OnlinePlayers | `perlin_online_players` | - | [OnlinePlayerList](#onlineplayerlist) | server | - | Players that are online `@category(server)` |
+| 0x7004 | Teleport | `perlin_teleport` | [ServerTeleport](#serverteleport) | - | server | Players | Move a player `@category(players)` |
+| 0x7005 | SetBlock | `perlin_set_block` | [BlockWrite](#blockwrite) | - | server | World | Set a block in the overworld by name `@category(world)` |
+| 0x7006 | BlockName | `perlin_block_name` | [BlockCoord](#blockcoord) | [TextMessage](#textmessage) | server | - | Name of the block at a position `@category(world)` |
+| 0x7007 | ServerInfo | `perlin_server_info` | - | [ServerStatus](#serverstatus) | server | - | Name, players, player limit and tick of the server `@category(server)` |
+| 0x7008 | GiveItem | `perlin_give_item` | [GiveItemRequest](#giveitemrequest) | [GiveItemResult](#giveitemresult) | server | Players | Give items to a player; returns what did not fit `@category(inventory)` |
+| 0x7010 | PlayerInfo | `perlin_player_info` | [PlayerInfoRequest](#playerinforequest) | [PlayerDetails](#playerdetails) | server | - | Identity, position, health and game mode of a player `@category(players)` |
+| 0x7011 | PlayerSetGameMode | `perlin_player_set_game_mode` | [PlayerSetGameModeRequest](#playersetgamemoderequest) | - | server | Players | Change the game mode of a player `@category(players)` |
+| 0x7012 | PlayerSetHealth | `perlin_player_set_health` | [PlayerSetHealthRequest](#playersethealthrequest) | - | server | Players | Set the health of a player `@category(players)` |
+| 0x7013 | PlayerDamage | `perlin_player_damage` | [PlayerDamageRequest](#playerdamagerequest) | `bool` | server | Players | Hurt a player `@category(players)` |
+| 0x7014 | PlayerKill | `perlin_player_kill` | [PlayerKillRequest](#playerkillrequest) | - | server | Players | Kill a player `@category(players)` |
+| 0x7015 | PlayerSetFood | `perlin_player_set_food` | [PlayerSetFoodRequest](#playersetfoodrequest) | - | server | Players | Set hunger and saturation `@category(players)` |
+| 0x7016 | PlayerAddExperience | `perlin_player_add_experience` | [PlayerAddExperienceRequest](#playeraddexperiencerequest) | - | server | Players | Give experience points or levels `@category(players)` |
+| 0x7017 | PlayerEffectAdd | `perlin_player_effect_add` | [PlayerEffectAddRequest](#playereffectaddrequest) | - | server | Players | Give a status effect `@category(players)` |
+| 0x7018 | PlayerEffectRemove | `perlin_player_effect_remove` | [PlayerEffectRemoveRequest](#playereffectremoverequest) | - | server | Players | Remove a status effect `@category(players)` |
+| 0x7019 | PlayerInventory | `perlin_player_inventory` | [PlayerInventoryRequest](#playerinventoryrequest) | [ServerInventory](#serverinventory) | server | - | Inventory, armor and offhand of a player `@category(inventory)` |
+| 0x701A | PlayerSetSlot | `perlin_player_set_slot` | [PlayerSetSlotRequest](#playersetslotrequest) | - | server | Players | Put an item into a slot of a player `@category(inventory)` |
+| 0x701B | PlayerClearInventory | `perlin_player_clear_inventory` | [PlayerClearInventoryRequest](#playerclearinventoryrequest) | - | server | Players | Empty the inventory of a player `@category(inventory)` |
+| 0x701C | PlayerSetVelocity | `perlin_player_set_velocity` | [PlayerSetVelocityRequest](#playersetvelocityrequest) | - | server | Players | Set the velocity of a player `@category(players)` |
+| 0x701D | PlayerTransferDimension | `perlin_player_transfer_dimension` | [PlayerTransferDimensionRequest](#playertransferdimensionrequest) | - | server | Players | Move a player to another dimension `@category(players)` |
+| 0x701E | PlayerTitle | `perlin_player_title` | [PlayerTitleRequest](#playertitlerequest) | - | server | - | Show a title to a player `@category(players)` |
+| 0x701F | PlayerActionBar | `perlin_player_action_bar` | [PlayerActionBarRequest](#playeractionbarrequest) | - | server | - | Show an action bar text to a player `@category(players)` |
+| 0x7020 | PlayerSound | `perlin_player_sound` | [PlayerSoundRequest](#playersoundrequest) | - | server | - | Play a sound for a player `@category(players)` |
+| 0x7021 | PlayerTransfer | `perlin_player_transfer` | [PlayerTransferRequest](#playertransferrequest) | - | server | Admin | Send a player to another server `@category(players)` |
+| 0x7022 | PlayerSetOperator | `perlin_player_set_operator` | [PlayerSetOperatorRequest](#playersetoperatorrequest) | - | server | Admin | Make a player an operator or take it away `@category(players)` |
 | 0x7023 | PlayerForm | `perlin_player_form` | [PlayerFormRequest](#playerformrequest) | `u32` | server | - | form id; the answer arrives as FormResponse `@category(ui)` |
-| 0x7024 | PlayerRunCommand | `perlin_player_run_command` | [PlayerRunCommandRequest](#playerruncommandrequest) | - | server | Admin | `@category(players)` |
-| 0x7025 | PlayerSetSpawn | `perlin_player_set_spawn` | [PlayerSetSpawnRequest](#playersetspawnrequest) | - | server | Players | `@category(players)` |
-| 0x7026 | PlayerByName | `perlin_player_by_name` | [PlayerByNameRequest](#playerbynamerequest) | `u64` | server | - | `@category(players)` |
-| 0x7040 | BlockState | `perlin_block_state` | [BlockStateRequest](#blockstaterequest) | [BlockInfo](#blockinfo) | server | - | `@category(world)` |
-| 0x7041 | BlockStateSet | `perlin_block_state_set` | [BlockStateSetRequest](#blockstatesetrequest) | - | server | World | `@category(world)` |
-| 0x7042 | Fill | `perlin_fill` | [FillRequest](#fillrequest) | `u32` | server | World | `@category(world)` |
-| 0x7043 | TimeGet | `perlin_time_get` | - | [TimeGetResponse](#timegetresponse) | server | - | `@category(world)` |
-| 0x7044 | TimeSet | `perlin_time_set` | [TimeSetRequest](#timesetrequest) | - | server | World | `@category(world)` |
-| 0x7045 | WeatherSet | `perlin_weather_set` | [WeatherSetRequest](#weathersetrequest) | - | server | World | `@category(world)` |
-| 0x7046 | GameRuleGet | `perlin_game_rule_get` | [GameRuleGetRequest](#gamerulegetrequest) | `i32` | server | - | `@category(world)` |
-| 0x7047 | GameRuleSet | `perlin_game_rule_set` | [GameRuleSetRequest](#gamerulesetrequest) | - | server | Admin | `@category(world)` |
-| 0x7048 | DifficultySet | `perlin_difficulty_set` | [DifficultySetRequest](#difficultysetrequest) | - | server | Admin | `@category(world)` |
-| 0x7049 | Explode | `perlin_explode` | [ExplodeRequest](#exploderequest) | - | server | World | `@category(world)` |
-| 0x704A | HighestBlock | `perlin_highest_block` | [HighestBlockRequest](#highestblockrequest) | `i32` | server | - | `@category(world)` |
-| 0x704B | ParticleAt | `perlin_particle_at` | [ParticleAtRequest](#particleatrequest) | - | server | - | `@category(world)` |
-| 0x704C | DropItem | `perlin_drop_item` | [DropItemRequest](#dropitemrequest) | - | server | World | `@category(world)` |
-| 0x704D | WorldSpawnGet | `perlin_world_spawn_get` | - | [BlockCoord](#blockcoord) | server | - | `@category(world)` |
-| 0x704E | WorldSpawnSet | `perlin_world_spawn_set` | [BlockCoord](#blockcoord) | - | server | Admin | `@category(world)` |
-| 0x7060 | EntitySpawn | `perlin_entity_spawn` | [EntitySpawnRequest](#entityspawnrequest) | `u64` | server | World | `@category(entity)` |
-| 0x7061 | EntityList | `perlin_entity_list` | [EntityListRequest](#entitylistrequest) | [EntityListResponse](#entitylistresponse) | server | - | `@category(entity)` |
-| 0x7062 | EntityRemove | `perlin_entity_remove` | [EntityRemoveRequest](#entityremoverequest) | - | server | World | `@category(entity)` |
-| 0x7063 | EntityDamage | `perlin_entity_damage` | [EntityDamageRequest](#entitydamagerequest) | `bool` | server | World | `@category(entity)` |
-| 0x7064 | EntityTeleport | `perlin_entity_teleport` | [EntityTeleportRequest](#entityteleportrequest) | - | server | World | `@category(entity)` |
-| 0x7065 | EntitySetVelocity | `perlin_entity_set_velocity` | [EntitySetVelocityRequest](#entitysetvelocityrequest) | - | server | World | `@category(entity)` |
-| 0x7066 | EntityInfo | `perlin_entity_info` | [EntityInfoRequest](#entityinforequest) | [ServerEntity](#serverentity) | server | - | `@category(entity)` |
-| 0x7067 | EntitySetHealth | `perlin_entity_set_health` | [EntitySetHealthRequest](#entitysethealthrequest) | - | server | World | `@category(entity)` |
-| 0x7080 | RunCommand | `perlin_run_command` | [RunCommandRequest](#runcommandrequest) | `rest_text` | server | Admin | `@category(server)` |
-| 0x7081 | MotdSet | `perlin_motd_set` | [MotdSetRequest](#motdsetrequest) | - | server | Admin | `@category(server)` |
-| 0x7082 | LootTableOverride | `perlin_loot_table_override` | [LootTableOverrideRequest](#loottableoverriderequest) | - | server | World | `@category(loot)` |
-| 0x7083 | LootTableGet | `perlin_loot_table_get` | [LootTableGetRequest](#loottablegetrequest) | `rest_text` | server | - | `@category(loot)` |
+| 0x7024 | PlayerRunCommand | `perlin_player_run_command` | [PlayerRunCommandRequest](#playerruncommandrequest) | - | server | Admin | Run a command as a player `@category(players)` |
+| 0x7025 | PlayerSetSpawn | `perlin_player_set_spawn` | [PlayerSetSpawnRequest](#playersetspawnrequest) | - | server | Players | Set the spawn point of a player `@category(players)` |
+| 0x7026 | PlayerByName | `perlin_player_by_name` | [PlayerByNameRequest](#playerbynamerequest) | `u64` | server | - | Id of a player by name `@category(players)` |
+| 0x7040 | BlockState | `perlin_block_state` | [BlockStateRequest](#blockstaterequest) | [BlockInfo](#blockinfo) | server | - | Name, states, biome and liquid of the block at a position `@category(world)` |
+| 0x7041 | BlockStateSet | `perlin_block_state_set` | [BlockStateSetRequest](#blockstatesetrequest) | - | server | World | Set a block by name and states `@category(world)` |
+| 0x7042 | Fill | `perlin_fill` | [FillRequest](#fillrequest) | `u32` | server | World | Fill a box with a block; returns how many changed `@category(world)` |
+| 0x7043 | TimeGet | `perlin_time_get` | - | [TimeGetResponse](#timegetresponse) | server | - | World time and day `@category(world)` |
+| 0x7044 | TimeSet | `perlin_time_set` | [TimeSetRequest](#timesetrequest) | - | server | World | Set the world time `@category(world)` |
+| 0x7045 | WeatherSet | `perlin_weather_set` | [WeatherSetRequest](#weathersetrequest) | - | server | World | Set the weather for some ticks `@category(world)` |
+| 0x7046 | GameRuleGet | `perlin_game_rule_get` | [GameRuleGetRequest](#gamerulegetrequest) | `i32` | server | - | Read a game rule `@category(world)` |
+| 0x7047 | GameRuleSet | `perlin_game_rule_set` | [GameRuleSetRequest](#gamerulesetrequest) | - | server | Admin | Change a game rule `@category(world)` |
+| 0x7048 | DifficultySet | `perlin_difficulty_set` | [DifficultySetRequest](#difficultysetrequest) | - | server | Admin | Change the difficulty `@category(world)` |
+| 0x7049 | Explode | `perlin_explode` | [ExplodeRequest](#exploderequest) | - | server | World | Create an explosion `@category(world)` |
+| 0x704A | HighestBlock | `perlin_highest_block` | [HighestBlockRequest](#highestblockrequest) | `i32` | server | - | Height of the highest block of a column `@category(world)` |
+| 0x704B | ParticleAt | `perlin_particle_at` | [ParticleAtRequest](#particleatrequest) | - | server | - | Show a particle at a position `@category(world)` |
+| 0x704C | DropItem | `perlin_drop_item` | [DropItemRequest](#dropitemrequest) | - | server | World | Drop an item in the world `@category(world)` |
+| 0x704D | WorldSpawnGet | `perlin_world_spawn_get` | - | [BlockCoord](#blockcoord) | server | - | World spawn point `@category(world)` |
+| 0x704E | WorldSpawnSet | `perlin_world_spawn_set` | [BlockCoord](#blockcoord) | - | server | Admin | Move the world spawn point `@category(world)` |
+| 0x7060 | EntitySpawn | `perlin_entity_spawn` | [EntitySpawnRequest](#entityspawnrequest) | `u64` | server | World | Spawn an entity in the overworld `@category(entity)` |
+| 0x7061 | EntityList | `perlin_entity_list` | [EntityListRequest](#entitylistrequest) | [EntityListResponse](#entitylistresponse) | server | - | Entities around a position `@category(entity)` |
+| 0x7062 | EntityRemove | `perlin_entity_remove` | [EntityRemoveRequest](#entityremoverequest) | - | server | World | Remove an entity `@category(entity)` |
+| 0x7063 | EntityDamage | `perlin_entity_damage` | [EntityDamageRequest](#entitydamagerequest) | `bool` | server | World | Hurt an entity `@category(entity)` |
+| 0x7064 | EntityTeleport | `perlin_entity_teleport` | [EntityTeleportRequest](#entityteleportrequest) | - | server | World | Move an entity `@category(entity)` |
+| 0x7065 | EntitySetVelocity | `perlin_entity_set_velocity` | [EntitySetVelocityRequest](#entitysetvelocityrequest) | - | server | World | Set the velocity of an entity `@category(entity)` |
+| 0x7066 | EntityInfo | `perlin_entity_info` | [EntityInfoRequest](#entityinforequest) | [ServerEntity](#serverentity) | server | - | Type, position and health of an entity `@category(entity)` |
+| 0x7067 | EntitySetHealth | `perlin_entity_set_health` | [EntitySetHealthRequest](#entitysethealthrequest) | - | server | World | Set the health of an entity `@category(entity)` |
+| 0x7080 | RunCommand | `perlin_run_command` | [RunCommandRequest](#runcommandrequest) | `rest_text` | server | Admin | Run a console command and return its output `@category(server)` |
+| 0x7081 | MotdSet | `perlin_motd_set` | [MotdSetRequest](#motdsetrequest) | - | server | Admin | Change the text in the server list `@category(server)` |
+| 0x7082 | LootTableOverride | `perlin_loot_table_override` | [LootTableOverrideRequest](#loottableoverriderequest) | - | server | World | Replace a loot table `@category(loot)` |
+| 0x7083 | LootTableGet | `perlin_loot_table_get` | [LootTableGetRequest](#loottablegetrequest) | `rest_text` | server | - | Read a loot table as JSON `@category(loot)` |
 | 0x7084 | EventAmend | `perlin_event_amend` | [EventAmendRequest](#eventamendrequest) | - | server | - | changes the event being handled: PlayerDamage amount, EntityDamage amount, PlayerChat message, Explosion power, ServerCommand line, PreLogin reason `@category(events)` |
-| 0x7100 | ContentEntityRegister | `perlin_content_entity_register` | [ContentEntity](#contententity) | - | server | World | `@since(3)` `@category(content)` |
-| 0x7101 | ContentItemRegister | `perlin_content_item_register` | [ContentItem](#contentitem) | - | server | World | `@since(3)` `@category(content)` |
-| 0x7102 | ContentBlockRegister | `perlin_content_block_register` | [ContentBlock](#contentblock) | - | server | World | `@since(3)` `@category(content)` |
-| 0x7103 | ContentBiomeRegister | `perlin_content_biome_register` | [ContentBiome](#contentbiome) | - | server | World | `@since(3)` `@category(content)` |
-| 0x7104 | ContentUnregister | `perlin_content_unregister` | [ContentUnregisterRequest](#contentunregisterrequest) | - | server | World | `@since(3)` `@category(content)` |
+| 0x7100 | ContentEntityRegister | `perlin_content_entity_register` | [ContentEntity](#contententity) | - | server | World | Register a custom entity `@since(3)` `@category(content)` |
+| 0x7101 | ContentItemRegister | `perlin_content_item_register` | [ContentItem](#contentitem) | - | server | World | Register a custom item `@since(3)` `@category(content)` |
+| 0x7102 | ContentBlockRegister | `perlin_content_block_register` | [ContentBlock](#contentblock) | - | server | World | Register a custom block `@since(3)` `@category(content)` |
+| 0x7103 | ContentBiomeRegister | `perlin_content_biome_register` | [ContentBiome](#contentbiome) | - | server | World | Register a custom biome `@since(3)` `@category(content)` |
+| 0x7104 | ContentUnregister | `perlin_content_unregister` | [ContentUnregisterRequest](#contentunregisterrequest) | - | server | World | Remove a registration of the plugin `@since(3)` `@category(content)` |
 | 0x7105 | ContentList | `perlin_content_list` | - | [ContentListResponse](#contentlistresponse) | client, server | - | server: everything registered; client: what the server announced `@since(3)` `@category(content)` |
 | 0x7106 | ModChannelSend | `perlin_mod_channel_send` | [ModChannelMessage](#modchannelmessage) | - | client, server | - | to the client mods of a player (server) or to the server mods (client), over the game connection `@since(3)` `@category(mods)` |
-| 0x8000 | ReplaySubmit | `perlin_replay_submit` | [ReplayActionData](#replayactiondata) | `u64` | client | Control, Files | `@since(4)` `@category(replay)` |
-| 0x8001 | ReplayResult | `perlin_replay_result` | [ReplayResultRequest](#replayresultrequest) | [ReplayCommandInfo](#replaycommandinfo) | client | Control, Files | `@since(4)` `@category(replay)` |
-| 0x8002 | ReplayStatus | `perlin_replay_status` | - | [ReplayStateInfo](#replaystateinfo) | client | Control, Files | `@since(4)` `@category(replay)` |
-| 0x8003 | ReplayTimelineGet | `perlin_replay_timeline_get` | - | [ReplayTimelineData](#replaytimelinedata) | client | Control, Files | `@since(4)` `@category(replay)` |
-| 0x8010 | LocalActorSpawn | `perlin_local_actor_spawn` | [LocalActorState](#localactorstate) | `u64` | client | Control | `@since(4)` `@category(actors)` |
-| 0x8011 | LocalActorUpdate | `perlin_local_actor_update` | [LocalActorEntry](#localactorentry) | - | client | Control | `@since(4)` `@category(actors)` |
-| 0x8012 | LocalActorGet | `perlin_local_actor_get` | [LocalActorGetRequest](#localactorgetrequest) | [LocalActorState](#localactorstate) | client | Control | `@since(4)` `@category(actors)` |
-| 0x8013 | LocalActorRemove | `perlin_local_actor_remove` | [LocalActorRemoveRequest](#localactorremoverequest) | - | client | Control | `@since(4)` `@category(actors)` |
-| 0x8014 | LocalActorList | `perlin_local_actor_list` | - | [LocalActorListResponse](#localactorlistresponse) | client | Control | `@since(4)` `@category(actors)` |
-| 0x8020 | ClientHeadless | `perlin_client_headless` | - | `bool` | client | - | `@since(4)` `@category(core)` |
+| 0x8000 | ReplaySubmit | `perlin_replay_submit` | [ReplayActionData](#replayactiondata) | `u64` | client | Control, Files | Queue a replay action, such as record, open, seek or export; returns a ticket `@since(4)` `@category(replay)` |
+| 0x8001 | ReplayResult | `perlin_replay_result` | [ReplayResultRequest](#replayresultrequest) | [ReplayCommandInfo](#replaycommandinfo) | client | Control, Files | Outcome of a replay action by ticket `@since(4)` `@category(replay)` |
+| 0x8002 | ReplayStatus | `perlin_replay_status` | - | [ReplayStateInfo](#replaystateinfo) | client | Control, Files | Recording and playback state `@since(4)` `@category(replay)` |
+| 0x8003 | ReplayTimelineGet | `perlin_replay_timeline_get` | - | [ReplayTimelineData](#replaytimelinedata) | client | Control, Files | Camera, speed and time keyframes `@since(4)` `@category(replay)` |
+| 0x8010 | LocalActorSpawn | `perlin_local_actor_spawn` | [LocalActorState](#localactorstate) | `u64` | client | Control | Spawn an actor that exists on this client only `@since(4)` `@category(actors)` |
+| 0x8011 | LocalActorUpdate | `perlin_local_actor_update` | [LocalActorEntry](#localactorentry) | - | client | Control | Replace the state of a local actor `@since(4)` `@category(actors)` |
+| 0x8012 | LocalActorGet | `perlin_local_actor_get` | [LocalActorGetRequest](#localactorgetrequest) | [LocalActorState](#localactorstate) | client | Control | State of a local actor `@since(4)` `@category(actors)` |
+| 0x8013 | LocalActorRemove | `perlin_local_actor_remove` | [LocalActorRemoveRequest](#localactorremoverequest) | - | client | Control | Remove a local actor `@since(4)` `@category(actors)` |
+| 0x8014 | LocalActorList | `perlin_local_actor_list` | - | [LocalActorListResponse](#localactorlistresponse) | client | Control | Local actors of the plugin `@since(4)` `@category(actors)` |
+| 0x8020 | ClientHeadless | `perlin_client_headless` | - | `bool` | client | - | Whether the client runs without a window `@since(4)` `@category(core)` |
 | 0x8100 | GfxLayerConfigure | `perlin_gfx_layer_configure` | [GfxLayerConfig](#gfxlayerconfig) | - | client | - | Change existing layer visibility, order, positive scale and translation without resending geometry; streaming opts into frame-ring meshes `@since(5)` `@category(gfx)` |
-| 0x8101 | GfxLayerGet | `perlin_gfx_layer_get` | [GfxLayerGetRequest](#gfxlayergetrequest) | [GfxLayerInfo](#gfxlayerinfo) | client | - | `@since(5)` `@category(gfx)` |
-| 0x8102 | GfxLayerList | `perlin_gfx_layer_list` | - | [GfxLayerListResponse](#gfxlayerlistresponse) | client | - | `@since(5)` `@category(gfx)` |
-| 0x8103 | GfxUsageGet | `perlin_gfx_usage_get` | - | [GfxUsage](#gfxusage) | client | - | `@since(5)` `@category(gfx)` |
-| 0x8104 | GfxLayerPatchVertices | `perlin_gfx_layer_patch_vertices` | [GfxLayerPatchVerticesRequest](#gfxlayerpatchverticesrequest) | - | client | - | `@since(5)` `@category(gfx)` `@hot` |
-| 0x8105 | GfxLayerPatchCommands | `perlin_gfx_layer_patch_commands` | [GfxLayerPatchCommandsRequest](#gfxlayerpatchcommandsrequest) | - | client | - | `@since(5)` `@category(gfx)` `@hot` |
+| 0x8101 | GfxLayerGet | `perlin_gfx_layer_get` | [GfxLayerGetRequest](#gfxlayergetrequest) | [GfxLayerInfo](#gfxlayerinfo) | client | - | Settings and size of a gfx layer `@since(5)` `@category(gfx)` |
+| 0x8102 | GfxLayerList | `perlin_gfx_layer_list` | - | [GfxLayerListResponse](#gfxlayerlistresponse) | client | - | Gfx layers of the plugin `@since(5)` `@category(gfx)` |
+| 0x8103 | GfxUsageGet | `perlin_gfx_usage_get` | - | [GfxUsage](#gfxusage) | client | - | Layers, textures and memory the plugin uses `@since(5)` `@category(gfx)` |
+| 0x8104 | GfxLayerPatchVertices | `perlin_gfx_layer_patch_vertices` | [GfxLayerPatchVerticesRequest](#gfxlayerpatchverticesrequest) | - | client | - | Replace some vertices of a layer `@since(5)` `@category(gfx)` `@hot` |
+| 0x8105 | GfxLayerPatchCommands | `perlin_gfx_layer_patch_commands` | [GfxLayerPatchCommandsRequest](#gfxlayerpatchcommandsrequest) | - | client | - | Replace some commands of a layer `@since(5)` `@category(gfx)` `@hot` |
 | 0x8110 | BatchRead | `perlin_batch_read` | [BatchReadRequest](#batchreadrequest) | [BatchReadResponse](#batchreadresponse) | client | - | At most 64 allowlisted read-only calls, 1 MiB request, 4 MiB response; each retains its own permission and status `@since(5)` `@category(core)` |
 | 0x8111 | BatchApply | `perlin_batch_apply` | [BatchApplyRequest](#batchapplyrequest) | [BatchApplyResponse](#batchapplyresponse) | client | - | At most 64 allowlisted void operations, 8 MiB request. Ordered, non-transactional, each retains its permission and status. No side effects if output buffer is too small `@since(5)` `@category(core)` |
-| 0x8112 | BatchSupported | `perlin_batch_supported` | - | [BatchSupportedResponse](#batchsupportedresponse) | client | - | `@since(5)` `@category(core)` |
+| 0x8112 | BatchSupported | `perlin_batch_supported` | - | [BatchSupportedResponse](#batchsupportedresponse) | client | - | Operations BatchRead and BatchApply accept `@since(5)` `@category(core)` |
 | 0x8120 | ResourceLayerList | `perlin_resource_layer_list` | - | [ResourceLayerSnapshot](#resourcelayersnapshot) | client | Files | Mounted local texture pack stack, in mount order; generation guards against stale layer indexes `@since(5)` `@category(resources)` |
 | 0x8121 | ResourceLayerRead | `perlin_resource_layer_read` | [ResourceLayerReadRequest](#resourcelayerreadrequest) | [ResourceLayerReadResponse](#resourcelayerreadresponse) | client | Files | Read up to 1 MiB from a mounted local texture pack, not arbitrary disk paths `@since(5)` `@category(resources)` |
 | 0x8122 | ResourceLayerFiles | `perlin_resource_layer_files` | [ResourceLayerFilesRequest](#resourcelayerfilesrequest) | [ResourceLayerFilesResponse](#resourcelayerfilesresponse) | client | Files | List direct children of a directory in a mounted local texture pack, up to 4096 results `@since(5)` `@category(resources)` |
 | 0x8130 | ClientExit | `perlin_client_exit` | - | - | client | Control | Request orderly process shutdown on the main thread, including headless sessions `@since(5)` `@category(core)` |
 | 0x8200 | ServicePublish | `perlin_service_publish` | [PluginService](#pluginservice) | - | client | - | Advertise a versioned local service; use directed ModSend on its channel. Registration is scoped to this loaded plugin instance `@since(4)` `@category(mods)` |
-| 0x8201 | ServiceRemove | `perlin_service_remove` | [ServiceRemoveRequest](#serviceremoverequest) | - | client | - | `@since(4)` `@category(mods)` |
-| 0x8202 | ServiceList | `perlin_service_list` | [ServiceListRequest](#servicelistrequest) | [ServiceListResponse](#servicelistresponse) | client | - | `@since(4)` `@category(mods)` |
+| 0x8201 | ServiceRemove | `perlin_service_remove` | [ServiceRemoveRequest](#serviceremoverequest) | - | client | - | Stop offering a service `@since(4)` `@category(mods)` |
+| 0x8202 | ServiceList | `perlin_service_list` | [ServiceListRequest](#servicelistrequest) | [ServiceListResponse](#servicelistresponse) | client | - | Services other plugins offer `@since(4)` `@category(mods)` |
 | 0x8203 | PluginProfileGet | `perlin_plugin_profile_get` | - | [PluginProfile](#pluginprofile) | client | - | This instance's completed event wall time and guest-to-host call counters, in nanoseconds `@since(4)` `@category(mods)` |
-| 0x8204 | PluginProfileReset | `perlin_plugin_profile_reset` | - | - | client | - | `@since(4)` `@category(mods)` |
+| 0x8204 | PluginProfileReset | `perlin_plugin_profile_reset` | - | - | client | - | Clear the counters of the profiler `@since(4)` `@category(mods)` |
 | 0x8205 | PluginReloadSelf | `perlin_plugin_reload_self` | - | - | client | Control | Queue own reload for the next manager scan; never unload inside a guest callback `@since(4)` `@category(mods)` |
 | 0x8206 | PluginProfileEnable | `perlin_plugin_profile_enable` | [PluginProfileEnableRequest](#pluginprofileenablerequest) | - | client | - | Enable opt-in profiling; disabled by default to minimize hot-path overhead `@since(4)` `@category(mods)` |
 | 0x8210 | RuntimeAssetsReplace | `perlin_runtime_assets_replace` | [RuntimeAssetsReplaceRequest](#runtimeassetsreplacerequest) | - | client | Files | Atomically replace the caller's highest-priority in-memory Bedrock asset layer; up to 8 MiB and 256 files. Empty removes the layer. Resource caches refresh on the main thread `@since(4)` `@category(resources)` |
-| 0x8211 | RuntimeAssetsList | `perlin_runtime_assets_list` | - | [RuntimeAssetsListResponse](#runtimeassetslistresponse) | client | Files | `@since(4)` `@category(resources)` |
+| 0x8211 | RuntimeAssetsList | `perlin_runtime_assets_list` | - | [RuntimeAssetsListResponse](#runtimeassetslistresponse) | client | Files | Paths of the plugin's in-memory pack files `@since(4)` `@category(resources)` |
 | 0x8220 | AudioVoiceStart | `perlin_audio_voice_start` | [AudioVoiceData](#audiovoicedata) | `u64` | client | - | Start owned, finite PCM16LE sample, up to 2 MiB. Supports looping, spatialization and category mixer routing `@since(4)` `@category(audio)` |
-| 0x8221 | AudioVoiceUpdate | `perlin_audio_voice_update` | [AudioVoiceControl](#audiovoicecontrol) | - | client | - | `@since(4)` `@category(audio)` |
-| 0x8222 | AudioVoiceSeek | `perlin_audio_voice_seek` | [AudioVoiceSeekRequest](#audiovoiceseekrequest) | - | client | - | `@since(4)` `@category(audio)` |
-| 0x8223 | AudioVoiceStop | `perlin_audio_voice_stop` | [AudioVoiceStopRequest](#audiovoicestoprequest) | - | client | - | `@since(4)` `@category(audio)` |
-| 0x8224 | AudioVoiceList | `perlin_audio_voice_list` | - | [AudioVoiceListResponse](#audiovoicelistresponse) | client | - | `@since(4)` `@category(audio)` |
+| 0x8221 | AudioVoiceUpdate | `perlin_audio_voice_update` | [AudioVoiceControl](#audiovoicecontrol) | - | client | - | Change volume, pitch, pause and position of a voice `@since(4)` `@category(audio)` |
+| 0x8222 | AudioVoiceSeek | `perlin_audio_voice_seek` | [AudioVoiceSeekRequest](#audiovoiceseekrequest) | - | client | - | Jump to a time of a voice `@since(4)` `@category(audio)` |
+| 0x8223 | AudioVoiceStop | `perlin_audio_voice_stop` | [AudioVoiceStopRequest](#audiovoicestoprequest) | - | client | - | Stop a voice `@since(4)` `@category(audio)` |
+| 0x8224 | AudioVoiceList | `perlin_audio_voice_list` | - | [AudioVoiceListResponse](#audiovoicelistresponse) | client | - | Voices of the plugin `@since(4)` `@category(audio)` |
 | 0x8225 | AudioMixerGet | `perlin_audio_mixer_get` | - | [AudioMixerGetResponse](#audiomixergetresponse) | client | - | Effective gains in AudioCategory order; includes plugin mixer multipliers `@since(4)` `@category(audio)` |
 | 0x8226 | AudioMixerSet | `perlin_audio_mixer_set` | [AudioMixerSetRequest](#audiomixersetrequest) | - | client | Control | Ten per-category gain multipliers from 0 to 1, multiplied with user settings and other plugins; empty clears own contribution `@since(4)` `@category(audio)` |
 | 0x8230 | ScreenReplace | `perlin_screen_replace` | [ScreenReplacement](#screenreplacement) | - | client | Control | Register replacement for an open native screen. Owner must cancel ScreenReplaceFrame each frame to suppress native update/render; Escape always falls back to native UI `@since(4)` `@category(ui)` |
-| 0x8231 | ScreenReplaceList | `perlin_screen_replace_list` | - | [ScreenReplaceListResponse](#screenreplacelistresponse) | client | - | `@since(4)` `@category(ui)` |
+| 0x8231 | ScreenReplaceList | `perlin_screen_replace_list` | - | [ScreenReplaceListResponse](#screenreplacelistresponse) | client | - | Screens the plugin replaces `@since(4)` `@category(ui)` |
 | 0x8232 | ScreenCloseCustom | `perlin_screen_close_custom` | - | - | client | - | Close only your own custom screen `@since(4)` `@category(ui)` |
 | 0x8240 | VirtualSectionSet | `perlin_virtual_section_set` | [VirtualSection](#virtualsection) | - | client | Control | Populate a client-only offline chunk section. 4096 indices in YZX order, optional 4096 liquid indices and biome bytes; runtime IDs use the active local palette. Never modifies a remote server `@since(4)` `@category(world)` |
 | 0x8241 | VirtualChunkRemove | `perlin_virtual_chunk_remove` | [VirtualChunkRemoveRequest](#virtualchunkremoverequest) | - | client | Control | Remove a plugin-owned offline chunk only `@since(4)` `@category(world)` |
-| 0x8250 | LocalActorMove | `perlin_local_actor_move` | [LocalActorTransform](#localactortransform) | - | client | Control | `@since(4)` `@category(actors)` `@hot` |
-| 0x8251 | LocalActorVariableSet | `perlin_local_actor_variable_set` | [LocalActorVariableSetRequest](#localactorvariablesetrequest) | - | client | Control | `@since(4)` `@category(actors)` |
-| 0x8252 | LocalActorVariableRemove | `perlin_local_actor_variable_remove` | [LocalActorVariableRemoveRequest](#localactorvariableremoverequest) | - | client | Control | `@since(4)` `@category(actors)` |
+| 0x8250 | LocalActorMove | `perlin_local_actor_move` | [LocalActorTransform](#localactortransform) | - | client | Control | Move a local actor `@since(4)` `@category(actors)` `@hot` |
+| 0x8251 | LocalActorVariableSet | `perlin_local_actor_variable_set` | [LocalActorVariableSetRequest](#localactorvariablesetrequest) | - | client | Control | Set an animation variable of a local actor `@since(4)` `@category(actors)` |
+| 0x8252 | LocalActorVariableRemove | `perlin_local_actor_variable_remove` | [LocalActorVariableRemoveRequest](#localactorvariableremoverequest) | - | client | Control | Remove an animation variable of a local actor `@since(4)` `@category(actors)` |
 | 0x8260 | PostEffectGet | `perlin_post_effect_get` | - | [PostEffectData](#posteffectdata) | client | - | Read the calling plugin's active world post effect or disabled defaults `@since(4)` `@category(render)` |
 | 0x8261 | PostEffectAvailable | `perlin_post_effect_available` | - | `bool` | client | - | True if the active renderer and shader chain support the built-in effect `@since(4)` `@category(render)` |
 | 0x8300 | ClientPerformanceGet | `perlin_client_performance_get` | - | [ClientPerformanceInfo](#clientperformanceinfo) | client | - | Read effective FPS cap and renderer plus configured graphics and pacing policy. Frame time is estimated from sampled FPS, not an individual GPU timestamp `@since(6)` `@category(core)` |
@@ -347,58 +347,58 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x8302 | MomentsSave | `perlin_moments_save` | - | - | client | Control, Files | Queue a moment save on the main thread. Requires user opt-in and a live buffer; does not enable capture or change settings. Success means queued, not written `@since(6)` `@category(replay)` |
 | 0x8303 | ServerTickMetricsGet | `perlin_server_tick_metrics_get` | - | [ServerTickMetrics](#servertickmetrics) | server | - | Read recent server tick processing durations and target rate. Zero samples means no timing data yet `@since(6)` `@category(server)` |
 | 0x8400 | ClientFullbrightSet | `perlin_client_fullbright_set` | [ClientFullbrightSetRequest](#clientfullbrightsetrequest) | - | client | Control | Force both light channels to 15 in terrain and actors and use a white lightmap; client visual only, not server lighting. Shadows and arbitrary shader-authored lighting remain independent. Released on plugin unload `@since(7)` `@category(render)` |
-| 0x8401 | ClientLightingGet | `perlin_client_lighting_get` | - | [ClientLightingStatus](#clientlightingstatus) | client | - | `@since(7)` `@category(render)` |
+| 0x8401 | ClientLightingGet | `perlin_client_lighting_get` | - | [ClientLightingStatus](#clientlightingstatus) | client | - | Fullbright state and light rules of the plugin `@since(7)` `@category(render)` |
 | 0x8402 | ClientBlockLightingReplace | `perlin_client_block_lighting_replace` | [ClientBlockLightingReplaceRequest](#clientblocklightingreplacerequest) | - | client | Control | Replace your exact-name block light rules atomically, including real client light propagation. Empty restores defaults. At most 256 per plugin; conflicts resolved by lexically first plugin name per field `@since(7)` `@category(render)` |
 | 0x8403 | ClientLightSampleAt | `perlin_client_light_sample_at` | [ClientLightSampleAtRequest](#clientlightsampleatrequest) | [ClientLightSample](#clientlightsample) | client | - | Read propagated static light in a loaded cell; excludes moving point lights; may return Unavailable during contention `@since(7)` `@category(world)` |
 | 0x8404 | ClientPointLightsReplace | `perlin_client_point_lights_replace` | [ClientPointLightsReplaceRequest](#clientpointlightsreplacerequest) | - | client | Control | Replace own position-specific moving lights in the current world and dimension. Up to 32 per plugin, nearest lights share the renderer budget. Local visual only; cleared on unload or world change `@since(7)` `@category(render)` |
-| 0x8405 | ClientPointLightsGet | `perlin_client_point_lights_get` | - | [ClientPointLightsGetResponse](#clientpointlightsgetresponse) | client | - | `@since(7)` `@category(render)` |
+| 0x8405 | ClientPointLightsGet | `perlin_client_point_lights_get` | - | [ClientPointLightsGetResponse](#clientpointlightsgetresponse) | client | - | Point lights of the plugin `@since(7)` `@category(render)` |
 | 0x8410 | ServerActorSpawn | `perlin_server_actor_spawn` | [ServerSpawnSpec](#serverspawnspec) | `u64` | server | World | Spawn a registered mob in a loaded chunk with initial pose and metadata before broadcasting; returns authoritative runtime ID. Spawn hooks can cancel `@since(7)` `@category(entity)` |
 | 0x8411 | ServerActorQuery | `perlin_server_actor_query` | [ServerActorQueryRequest](#serveractorqueryrequest) | [ServerActorQueryResponse](#serveractorqueryresponse) | server | - | Dimension-filtered living actors, including special actor kinds. Radius 0 means unbounded; limit 1..1024 `@since(7)` `@category(entity)` |
-| 0x8412 | ServerActorGet | `perlin_server_actor_get` | [ServerActorGetRequest](#serveractorgetrequest) | [ServerActorState](#serveractorstate) | server | - | `@since(7)` `@category(entity)` |
+| 0x8412 | ServerActorGet | `perlin_server_actor_get` | [ServerActorGetRequest](#serveractorgetrequest) | [ServerActorState](#serveractorstate) | server | - | Pose, velocity, name, age and health of a mob `@since(7)` `@category(entity)` |
 | 0x8413 | ServerActorPoseSet | `perlin_server_actor_pose_set` | [ServerActorPose](#serveractorpose) | - | server | World | Teleport and rotate an actor in its current dimension, clear old navigation, and synchronize motion. Target chunk must be loaded `@since(7)` `@category(entity)` |
 | 0x8414 | ServerActorAppearanceSet | `perlin_server_actor_appearance_set` | [ServerActorAppearance](#serveractorappearance) | - | server | World | Set a living mob's custom name, age and persistence, with metadata broadcast; empty name clears it `@since(7)` `@category(entity)` |
 | 0x8415 | ServerActorVitalsSet | `perlin_server_actor_vitals_set` | [ServerActorVitalsSetRequest](#serveractorvitalssetrequest) | - | server | World | Set authoritative health and maximum health for a living mob; health 0 kills normally. Max health in 1..2048 `@since(7)` `@category(entity)` |
 | 0x8416 | ServerProjectileSpawn | `perlin_server_projectile_spawn` | [ServerProjectileSpec](#serverprojectilespec) | `u64` | server | World | Spawn a native simulated projectile, optionally owned by an actor or player in the same dimension `@since(7)` `@category(entity)` |
 | 0x8417 | ServerFallingBlockSpawn | `perlin_server_falling_block_spawn` | [ServerFallingBlockSpawnRequest](#serverfallingblockspawnrequest) | `u64` | server | World | Spawn a falling block using the named default block state; can place the block on landing `@since(7)` `@category(entity)` |
-| 0x8418 | ServerCrystalSpawn | `perlin_server_crystal_spawn` | [ServerCrystalSpawnRequest](#servercrystalspawnrequest) | `u64` | server | World | `@since(7)` `@category(entity)` |
+| 0x8418 | ServerCrystalSpawn | `perlin_server_crystal_spawn` | [ServerCrystalSpawnRequest](#servercrystalspawnrequest) | `u64` | server | World | Spawn an end crystal `@since(7)` `@category(entity)` |
 | 0x8419 | ServerActorTypes | `perlin_server_actor_types` | - | [ServerActorTypesResponse](#serveractortypesresponse) | server | - | Enumerate registered spawnable mob identifiers including server content mods `@since(7)` `@category(entity)` |
 | 0x8500 | GpuBufferWriteBatch | `perlin_gpu_buffer_write_batch` | [GpuBufferWriteBatchRequest](#gpubufferwritebatchrequest) | - | client | Gpu | Validate every range and handle before queuing any writes in order. At most 256 writes and 8 MiB per call `@since(8)` `@category(gpu)` |
-| 0x8501 | GpuResourcesGet | `perlin_gpu_resources_get` | - | [GpuResourceUsage](#gpuresourceusage) | client | Gpu | `@since(8)` `@category(gpu)` |
-| 0x8502 | GpuLayersGet | `perlin_gpu_layers_get` | - | [GpuLayersGetResponse](#gpulayersgetresponse) | client | Gpu | `@since(8)` `@category(gpu)` |
+| 0x8501 | GpuResourcesGet | `perlin_gpu_resources_get` | - | [GpuResourceUsage](#gpuresourceusage) | client | Gpu | Resources and estimated memory of the plugin `@since(8)` `@category(gpu)` |
+| 0x8502 | GpuLayersGet | `perlin_gpu_layers_get` | - | [GpuLayersGetResponse](#gpulayersgetresponse) | client | Gpu | GPU layers of the plugin `@since(8)` `@category(gpu)` |
 | 0x8503 | GpuProfileEnable | `perlin_gpu_profile_enable` | [GpuProfileEnableRequest](#gpuprofileenablerequest) | - | client | Gpu | Enable or disable own layer CPU recording and supported GPU timestamp profiling. Resets counters; opt-in `@since(8)` `@category(gpu)` |
-| 0x8504 | GpuProfileGet | `perlin_gpu_profile_get` | - | [GpuProfileData](#gpuprofiledata) | client | Gpu | `@since(8)` `@category(gpu)` |
+| 0x8504 | GpuProfileGet | `perlin_gpu_profile_get` | - | [GpuProfileData](#gpuprofiledata) | client | Gpu | Counters and timings of the plugin's GPU layers `@since(8)` `@category(gpu)` |
 | 0x8510 | ReplayJobCancel | `perlin_replay_job_cancel` | [ReplayJobCancelRequest](#replayjobcancelrequest) | - | client | Control, Files | Cancel an owned queued replay action before execution. Use ExportCancel for running exports `@since(8)` `@category(replay)` |
 | 0x8511 | ReplayJobsGet | `perlin_replay_jobs_get` | - | [ReplayJobsGetResponse](#replayjobsgetresponse) | client | Control, Files | Recent owned queued and completed replay commands `@since(8)` `@category(replay)` |
-| 0x8520 | CustomScreenGet | `perlin_custom_screen_get` | - | [CustomScreenState](#customscreenstate) | client | - | `@since(8)` `@category(ui)` |
+| 0x8520 | CustomScreenGet | `perlin_custom_screen_get` | - | [CustomScreenState](#customscreenstate) | client | - | Whether a custom screen is open and who owns it `@since(8)` `@category(ui)` |
 | 0x8521 | CustomScreenButtonsReplace | `perlin_custom_screen_buttons_replace` | [CustomScreenButtonsReplaceRequest](#customscreenbuttonsreplacerequest) | - | client | Control | Atomically replace own Custom-screen native buttons; existing ScreenButton events. Empty clears; other screens unaffected `@since(8)` `@category(ui)` |
 | 0x8530 | ServerRegionRead | `perlin_server_region_read` | [ServerRegionSpec](#serverregionspec) | [ServerRegionSnapshot](#serverregionsnapshot) | server | - | Read a bounded palette-compressed region of loaded cells in YZX order; no chunk generation. At most 4096 cells `@since(8)` `@category(world)` |
 | 0x8531 | ServerBlocksApply | `perlin_server_blocks_apply` | [ServerBlocksApplyRequest](#serverblocksapplyrequest) | `u32` | server | World | Prevalidate all edits, exact states, loaded chunks, unique coordinates and optional expected hashes before applying normal block updates. Up to 1024 edits; not a rollback transaction for neighbor side effects `@since(8)` `@category(world)` |
-| 0x8540 | ServerActorTraitsGet | `perlin_server_actor_traits_get` | [ServerActorTraitsGetRequest](#serveractortraitsgetrequest) | [ServerActorTraits](#serveractortraits) | server | - | `@since(8)` `@category(entity)` |
+| 0x8540 | ServerActorTraitsGet | `perlin_server_actor_traits_get` | [ServerActorTraitsGetRequest](#serveractortraitsgetrequest) | [ServerActorTraits](#serveractortraits) | server | - | AI, attack damage and growth settings of a mob `@since(8)` `@category(entity)` |
 | 0x8541 | ServerActorTraitsSet | `perlin_server_actor_traits_set` | [ServerActorTraits](#serveractortraits) | - | server | World | Control native non-boss mob AI, attack damage and growth pause. Physics and environmental damage remain active; changes are live actor state `@since(8)` `@category(entity)` |
 | 0x8550 | ServerRecipeRegister | `perlin_server_recipe_register` | [ServerRecipeSpec](#serverrecipespec) | `u32` | server | World | Register a namespaced shaped (1..3 by 1..3) or shapeless (width and height zero) crafting recipe of existing items. Only before players join `@since(8)` `@category(content)` |
 | 0x8551 | ServerRecipeList | `perlin_server_recipe_list` | - | [ServerRecipeListResponse](#serverrecipelistresponse) | server | - | List the caller's plugin recipes `@since(8)` `@category(content)` |
 | 0x8552 | ServerRecipeRemove | `perlin_server_recipe_remove` | [ServerRecipeRemoveRequest](#serverreciperemoverequest) | - | server | World | Remove an owned recipe when no players are online; remaining network IDs stay stable `@since(8)` `@category(content)` |
-| 0x8553 | ServerContentOwned | `perlin_server_content_owned` | - | [ServerContentOwnedResponse](#servercontentownedresponse) | server | - | `@since(8)` `@category(content)` |
+| 0x8553 | ServerContentOwned | `perlin_server_content_owned` | - | [ServerContentOwnedResponse](#servercontentownedresponse) | server | - | Content the plugin registered `@since(8)` `@category(content)` |
 | 0x8560 | RemoteApiGet | `perlin_remote_api_get` | - | [RemoteApiInfo](#remoteapiinfo) | client | - | Advertised Perlite server capabilities for this connection. Not an authorization grant `@since(8)` `@category(mods)` |
 | 0x8561 | ServerClientApiGet | `perlin_server_client_api_get` | [ServerClientApiGetRequest](#serverclientapigetrequest) | [RemoteApiInfo](#remoteapiinfo) | server | - | Client-advertised capabilities; do not trust for authorization `@since(8)` `@category(mods)` |
 | 0x8600 | TimerSet | `perlin_timer_set` | [TimerSpec](#timerspec) | - | client, server | - | Create or replace own monotonic timer. Delay at most 7 days, repeating period 10 ms to 7 days or 0 for one shot. No guest callback from a worker `@since(9)` `@category(mods)` |
 | 0x8601 | TimerList | `perlin_timer_list` | - | [TimerListResponse](#timerlistresponse) | client, server | - | Read timer state and due occurrences without consuming them. Poll on Tick or Frame `@since(9)` `@category(mods)` |
 | 0x8602 | TimerAcknowledge | `perlin_timer_acknowledge` | [TimerAcknowledgeRequest](#timeracknowledgerequest) | - | client, server | - | Consume due occurrences; one-shot is removed. Repeat timers keep their original phase `@since(9)` `@category(mods)` |
-| 0x8603 | TimerCancel | `perlin_timer_cancel` | [TimerCancelRequest](#timercancelrequest) | - | client, server | - | `@since(9)` `@category(mods)` |
+| 0x8603 | TimerCancel | `perlin_timer_cancel` | [TimerCancelRequest](#timercancelrequest) | - | client, server | - | Cancel a timer `@since(9)` `@category(mods)` |
 | 0x8610 | DataJobSubmit | `perlin_data_job_submit` | [DataJobSpec](#datajobspec) | - | client, server | - | Run bounded zlib compression/decompression or CRC32 on a host worker. 4 MiB input, 8 MiB output, four retained jobs per plugin. Caller supplies a nonzero ID `@since(9)` `@category(mods)` |
-| 0x8611 | DataJobList | `perlin_data_job_list` | - | [DataJobListResponse](#datajoblistresponse) | client, server | - | `@since(9)` `@category(mods)` |
+| 0x8611 | DataJobList | `perlin_data_job_list` | - | [DataJobListResponse](#datajoblistresponse) | client, server | - | Data jobs of the plugin `@since(9)` `@category(mods)` |
 | 0x8612 | DataJobGet | `perlin_data_job_get` | [DataJobGetRequest](#datajobgetrequest) | [DataJobResult](#datajobresult) | client, server | - | Read own status or completed result without consuming it `@since(9)` `@category(mods)` |
 | 0x8613 | DataJobCancel | `perlin_data_job_cancel` | [DataJobCancelRequest](#datajobcancelrequest) | - | client, server | - | Cancel queued work immediately or discard the result of an executing bounded codec operation `@since(9)` `@category(mods)` |
 | 0x8614 | DataJobRelease | `perlin_data_job_release` | [DataJobReleaseRequest](#datajobreleaserequest) | - | client, server | - | Discard own job and result; running work cannot publish into a reused ID `@since(9)` `@category(mods)` |
 | 0x8620 | ClientRegionSnapshot | `perlin_client_region_snapshot` | [ServerRegionSpec](#serverregionspec) | [WorldVolumeSnapshot](#worldvolumesnapshot) | client | - | Consistent snapshot of loaded local cells in current dimension, exact primary and secondary states and biome IDs, YZX order. Unknown cells use 65535 indices. At most 4096 cells `@since(9)` `@category(world)` |
 | 0x8621 | ServerRegionSnapshotFull | `perlin_server_region_snapshot_full` | [ServerRegionSpec](#serverregionspec) | [WorldVolumeSnapshot](#worldvolumesnapshot) | server | - | Exact primary and secondary states plus per-cell biome IDs in loaded server region. At most 4096 cells, no generation `@since(9)` `@category(world)` |
 | 0x8630 | ServerActorNavigate | `perlin_server_actor_navigate` | [ServerNavigationGoal](#servernavigationgoal) | - | server | World | Temporarily override native mob AI destination using normal pathfinding, collision and environmental physics. 1..1200 ticks, speed multiplier 0.1..3; zero ticks cancels `@since(9)` `@category(entity)` |
-| 0x8631 | ServerActorNavigationGet | `perlin_server_actor_navigation_get` | [ServerActorNavigationGetRequest](#serveractornavigationgetrequest) | [ServerNavigationGoal](#servernavigationgoal) | server | - | `@since(9)` `@category(entity)` |
+| 0x8631 | ServerActorNavigationGet | `perlin_server_actor_navigation_get` | [ServerActorNavigationGetRequest](#serveractornavigationgetrequest) | [ServerNavigationGoal](#servernavigationgoal) | server | - | Destination a plugin gave to a mob `@since(9)` `@category(entity)` |
 | 0x8632 | ServerActorHeldItemSet | `perlin_server_actor_held_item_set` | [ServerActorHeldItemSetRequest](#serveractorhelditemsetrequest) | - | server | World | Set native mob main-hand item and synchronize viewers. Empty clears. Does not change its built-in attack behavior `@since(9)` `@category(entity)` |
-| 0x8633 | ServerActorHeldItemGet | `perlin_server_actor_held_item_get` | [ServerActorHeldItemGetRequest](#serveractorhelditemgetrequest) | [ServerActorHeldItemGetResponse](#serveractorhelditemgetresponse) | server | - | `@since(9)` `@category(entity)` |
-| 0x8634 | ServerActorEffectsGet | `perlin_server_actor_effects_get` | [ServerActorEffectsGetRequest](#serveractoreffectsgetrequest) | [ServerActorEffectsGetResponse](#serveractoreffectsgetresponse) | server | - | `@since(9)` `@category(entity)` |
+| 0x8633 | ServerActorHeldItemGet | `perlin_server_actor_held_item_get` | [ServerActorHeldItemGetRequest](#serveractorhelditemgetrequest) | [ServerActorHeldItemGetResponse](#serveractorhelditemgetresponse) | server | - | Item in the main hand of a mob `@since(9)` `@category(entity)` |
+| 0x8634 | ServerActorEffectsGet | `perlin_server_actor_effects_get` | [ServerActorEffectsGetRequest](#serveractoreffectsgetrequest) | [ServerActorEffectsGetResponse](#serveractoreffectsgetresponse) | server | - | Status effects of a mob `@since(9)` `@category(entity)` |
 | 0x8635 | ServerActorEffectSet | `perlin_server_actor_effect_set` | [ServerActorEffectSetRequest](#serveractoreffectsetrequest) | - | server | World | Set native simulated regeneration, poison or wither on a living mob; zero ticks removes. Does not introduce unsupported effect mechanics `@since(9)` `@category(entity)` |
-| 0x8636 | ServerActorEffectsClear | `perlin_server_actor_effects_clear` | [ServerActorEffectsClearRequest](#serveractoreffectsclearrequest) | - | server | World | `@since(9)` `@category(entity)` |
+| 0x8636 | ServerActorEffectsClear | `perlin_server_actor_effects_clear` | [ServerActorEffectsClearRequest](#serveractoreffectsclearrequest) | - | server | World | Remove the status effects of a mob `@since(9)` `@category(entity)` |
 | 0x9100 | AsyncFramesSet | `perlin_async_frames_set` | [AsyncFramesSetRequest](#asyncframessetrequest) | - | client | - | Run Frame without waiting on the rendering thread. Snapshot reads and retained UI/gfx submissions only. Missed frames accumulate dt. `@since(10)` `@category(mods)` |
 | 0x9101 | AsyncTaskSubmit | `perlin_async_task_submit` | [AsyncWork](#asyncwork) | - | client | - | Queue an AsyncTask callback for arbitrary guest computation. Up to 16 queued tasks per plugin, nonzero unique queued ID, 64 KiB input each. `@since(10)` `@category(mods)` |
 | 0x9102 | AsyncTaskCancel | `perlin_async_task_cancel` | [AsyncTaskCancelRequest](#asynctaskcancelrequest) | - | client | - | Remove a queued AsyncTask before it starts. `@since(10)` `@category(mods)` |
@@ -411,37 +411,37 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x9302 | ChunkFeatureRegister | `perlin_chunk_feature_register` | [ChunkFeature](#chunkfeature) | - | server | World | Place deterministic structures or veins in newly generated chunks. Up to 64 attempts and 256 blocks per feature. Empty replace matches any block `@since(10)` `@category(world)` |
 | 0x9303 | ContentDimensionRegister | `perlin_content_dimension_register` | [ContentDimension](#contentdimension) | [Dimension](#dimension) | server | World | Register the fourth world during startup. Layers stack from Y -64, up to 384 blocks, followed by air. One namespaced dimension per save `@since(10)` `@category(world)` |
 | 0x9400 | ClientSessionGet | `perlin_client_session_get` | - | [ClientSessionInfo](#clientsessioninfo) | client | - | Active protocol, server, gameplay, world border and pack download status `@since(17)` `@category(world)` |
-| 0x9401 | ClientWaypoints | `perlin_client_waypoints` | - | [ClientWaypointsResponse](#clientwaypointsresponse) | client | - | `@since(17)` `@category(world)` |
-| 0x9402 | ClientCommandResult | `perlin_client_command_result` | - | [ClientCommandResultResponse](#clientcommandresultresponse) | client | - | `@since(17)` `@category(world)` |
+| 0x9401 | ClientWaypoints | `perlin_client_waypoints` | - | [ClientWaypointsResponse](#clientwaypointsresponse) | client | - | Waypoints the server sent `@since(17)` `@category(world)` |
+| 0x9402 | ClientCommandResult | `perlin_client_command_result` | - | [ClientCommandResultResponse](#clientcommandresultresponse) | client | - | Output of the last command `@since(17)` `@category(world)` |
 | 0x9403 | ClientMapRead | `perlin_client_map_read` | [ClientMapReadRequest](#clientmapreadrequest) | [ClientMapReadResponse](#clientmapreadresponse) | client | - | Map item pixels in client storage order `@since(17)` `@category(world)` |
 | 0x9404 | ClientMapRequest | `perlin_client_map_request` | [ClientMapRequestRequest](#clientmaprequestrequest) | - | client | Control | Request missing Bedrock map data `@since(17)` `@category(world)` |
 | 0x9405 | ClientChunkStatus | `perlin_client_chunk_status` | [ClientChunkStatusRequest](#clientchunkstatusrequest) | [ClientChunkStatusResponse](#clientchunkstatusresponse) | client | - | Chunk coordinates and global chunk work status `@since(17)` `@category(world)` |
-| 0x9406 | ClientHeldState | `perlin_client_held_state` | [ClientHeldStateRequest](#clientheldstaterequest) | [ClientHeldStateResponse](#clientheldstateresponse) | client | - | `@since(17)` `@category(player)` |
+| 0x9406 | ClientHeldState | `perlin_client_held_state` | [ClientHeldStateRequest](#clientheldstaterequest) | [ClientHeldStateResponse](#clientheldstateresponse) | client | - | Cooldown and charge of the held item, and its level of one enchantment `@since(17)` `@category(player)` |
 | 0x9407 | ClientContainerGet | `perlin_client_container_get` | - | [ClientContainer](#clientcontainer) | client | - | Craft slots start at 41, output 45, workbench 47, horse 56, chest 73 `@since(17)` `@category(inventory)` |
 | 0x9408 | ClientRecipes | `perlin_client_recipes` | [ClientRecipesRequest](#clientrecipesrequest) | [ClientRecipesResponse](#clientrecipesresponse) | client | - | Crafting side 2 or 3 `@since(17)` `@category(inventory)` |
 | 0x9409 | ClientCreativeList | `perlin_client_creative_list` | [ClientCreativeListRequest](#clientcreativelistrequest) | [ClientCreativeListResponse](#clientcreativelistresponse) | client | - | Page size 1 to 256 `@since(17)` `@category(inventory)` |
-| 0x940A | ClientFillRecipe | `perlin_client_fill_recipe` | [ClientFillRecipeRequest](#clientfillreciperequest) | - | client | Control | `@since(17)` `@category(inventory)` |
-| 0x940B | ClientHotbarKey | `perlin_client_hotbar_key` | [ClientHotbarKeyRequest](#clienthotbarkeyrequest) | - | client | Control | `@since(17)` `@category(inventory)` |
+| 0x940A | ClientFillRecipe | `perlin_client_fill_recipe` | [ClientFillRecipeRequest](#clientfillreciperequest) | - | client | Control | Lay out a recipe in the crafting grid `@since(17)` `@category(inventory)` |
+| 0x940B | ClientHotbarKey | `perlin_client_hotbar_key` | [ClientHotbarKeyRequest](#clienthotbarkeyrequest) | - | client | Control | Swap a slot with a hotbar slot, like a number key `@since(17)` `@category(inventory)` |
 | 0x940C | ClientSwapOffhand | `perlin_client_swap_offhand` | [ClientSwapOffhandRequest](#clientswapoffhandrequest) | - | client | Control | Uses native inventory actions. Slot -1 on SwapOffhand means the selected item `@since(17)` `@category(inventory)` |
-| 0x940D | ClientSpread | `perlin_client_spread` | [ClientSpreadRequest](#clientspreadrequest) | - | client | Control | `@since(17)` `@category(inventory)` |
-| 0x940E | ClientDropSlot | `perlin_client_drop_slot` | [ClientDropSlotRequest](#clientdropslotrequest) | - | client | Control | `@since(17)` `@category(inventory)` |
-| 0x940F | ClientDropCursor | `perlin_client_drop_cursor` | [ClientDropCursorRequest](#clientdropcursorrequest) | - | client | Control | `@since(17)` `@category(inventory)` |
-| 0x9410 | ClientOpenMount | `perlin_client_open_mount` | - | - | client | Control | `@since(17)` `@category(inventory)` |
-| 0x9411 | ClientCreativeClone | `perlin_client_creative_clone` | [ClientCreativeCloneRequest](#clientcreativeclonerequest) | - | client | Control | `@since(17)` `@category(inventory)` |
-| 0x9412 | ClientCreativeTake | `perlin_client_creative_take` | [ClientCreativeTakeRequest](#clientcreativetakerequest) | - | client | Control | `@since(17)` `@category(inventory)` |
-| 0x9413 | ClientReleaseItem | `perlin_client_release_item` | - | - | client | Control | `@since(17)` `@category(action)` |
-| 0x9414 | ClientLeaveVehicle | `perlin_client_leave_vehicle` | - | - | client | Control | `@since(17)` `@category(action)` |
-| 0x9415 | ClientStopSleeping | `perlin_client_stop_sleeping` | - | - | client | Control | `@since(17)` `@category(action)` |
-| 0x9416 | ClientPickBlock | `perlin_client_pick_block` | [ClientPickBlockRequest](#clientpickblockrequest) | - | client | Control | `@since(17)` `@category(action)` |
-| 0x9417 | ClientPickEntity | `perlin_client_pick_entity` | [ClientPickEntityRequest](#clientpickentityrequest) | - | client | Control | `@since(17)` `@category(action)` |
-| 0x9418 | ClientOpenHeldBook | `perlin_client_open_held_book` | - | - | client | Control | `@since(17)` `@category(action)` |
-| 0x9419 | ClientSignWrite | `perlin_client_sign_write` | [ClientSignWriteRequest](#clientsignwriterequest) | - | client | Control | `@since(17)` `@category(action)` |
-| 0x941A | ClientBindings | `perlin_client_bindings` | - | [ClientBindingsResponse](#clientbindingsresponse) | client | - | `@since(17)` `@category(input)` |
+| 0x940D | ClientSpread | `perlin_client_spread` | [ClientSpreadRequest](#clientspreadrequest) | - | client | Control | Spread the cursor stack over slots, like dragging `@since(17)` `@category(inventory)` |
+| 0x940E | ClientDropSlot | `perlin_client_drop_slot` | [ClientDropSlotRequest](#clientdropslotrequest) | - | client | Control | Drop one item or the whole stack of a slot `@since(17)` `@category(inventory)` |
+| 0x940F | ClientDropCursor | `perlin_client_drop_cursor` | [ClientDropCursorRequest](#clientdropcursorrequest) | - | client | Control | Drop one item or the whole stack of the cursor `@since(17)` `@category(inventory)` |
+| 0x9410 | ClientOpenMount | `perlin_client_open_mount` | - | - | client | Control | Open the inventory of the ridden animal `@since(17)` `@category(inventory)` |
+| 0x9411 | ClientCreativeClone | `perlin_client_creative_clone` | [ClientCreativeCloneRequest](#clientcreativeclonerequest) | - | client | Control | Copy a stack to the cursor in creative mode `@since(17)` `@category(inventory)` |
+| 0x9412 | ClientCreativeTake | `perlin_client_creative_take` | [ClientCreativeTakeRequest](#clientcreativetakerequest) | - | client | Control | Take an entry of the creative inventory `@since(17)` `@category(inventory)` |
+| 0x9413 | ClientReleaseItem | `perlin_client_release_item` | - | - | client | Control | Let go of the item in use, such as a drawn bow `@since(17)` `@category(action)` |
+| 0x9414 | ClientLeaveVehicle | `perlin_client_leave_vehicle` | - | - | client | Control | Leave the vehicle `@since(17)` `@category(action)` |
+| 0x9415 | ClientStopSleeping | `perlin_client_stop_sleeping` | - | - | client | Control | Leave the bed `@since(17)` `@category(action)` |
+| 0x9416 | ClientPickBlock | `perlin_client_pick_block` | [ClientPickBlockRequest](#clientpickblockrequest) | - | client | Control | Pick a block, like the middle mouse button `@since(17)` `@category(action)` |
+| 0x9417 | ClientPickEntity | `perlin_client_pick_entity` | [ClientPickEntityRequest](#clientpickentityrequest) | - | client | Control | Pick an entity, like the middle mouse button `@since(17)` `@category(action)` |
+| 0x9418 | ClientOpenHeldBook | `perlin_client_open_held_book` | - | - | client | Control | Open the held book `@since(17)` `@category(action)` |
+| 0x9419 | ClientSignWrite | `perlin_client_sign_write` | [ClientSignWriteRequest](#clientsignwriterequest) | - | client | Control | Write a side of a sign `@since(17)` `@category(action)` |
+| 0x941A | ClientBindings | `perlin_client_bindings` | - | [ClientBindingsResponse](#clientbindingsresponse) | client | - | Every action with its bindings `@since(17)` `@category(input)` |
 | 0x941B | ClientBind | `perlin_client_bind` | [ClientBindRequest](#clientbindrequest) | - | client | Control | Persist a native binding. Empty clears the selected device slot `@since(17)` `@category(input)` |
-| 0x941C | ClientEmotes | `perlin_client_emotes` | - | [ClientEmotesResponse](#clientemotesresponse) | client | - | `@since(17)` `@category(player)` |
+| 0x941C | ClientEmotes | `perlin_client_emotes` | - | [ClientEmotesResponse](#clientemotesresponse) | client | - | Emotes of the player and the emote wheel `@since(17)` `@category(player)` |
 | 0x941D | ClientEmotePlay | `perlin_client_emote_play` | [ClientEmotePlayRequest](#clientemoteplayrequest) | - | client | Control | Start a catalog emote when supported `@since(17)` `@category(player)` |
 | 0x941E | ClientEmoteAssign | `perlin_client_emote_assign` | [ClientEmoteAssignRequest](#clientemoteassignrequest) | - | client | Control | Zero based wheel and slot. Empty clears the slot `@since(17)` `@category(player)` |
-| 0x941F | ClientAnimationGet | `perlin_client_animation_get` | - | [ClientAnimationGetResponse](#clientanimationgetresponse) | client | - | `@since(17)` `@category(render)` |
+| 0x941F | ClientAnimationGet | `perlin_client_animation_get` | - | [ClientAnimationGetResponse](#clientanimationgetresponse) | client | - | Animation set in use `@since(17)` `@category(render)` |
 | 0x9420 | ClientPackOptionsGet | `perlin_client_pack_options_get` | - | [ClientPackOptionsGetResponse](#clientpackoptionsgetresponse) | client | - | Active pack manifest options and selected subpacks `@since(17)` `@category(options)` |
 | 0x9421 | ClientSubpackSet | `perlin_client_subpack_set` | [ClientSubpackSetRequest](#clientsubpacksetrequest) | - | client | Control | Select a declared subpack by folder `@since(17)` `@category(options)` |
 | 0x9422 | ClientPackFieldSet | `perlin_client_pack_field_set` | [ClientPackFieldSetRequest](#clientpackfieldsetrequest) | - | client | Control | Write the field matching the manifest kind `@since(17)` `@category(options)` |
@@ -449,74 +449,74 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x9424 | ClientFormGet | `perlin_client_form_get` | - | [ClientFormState](#clientformstate) | client | Control | Inspect the active server form without reading typed input. Kind 0 simple, 1 modal, 2 custom. `@since(17)` `@category(ui)` |
 | 0x9425 | ClientFormChoose | `perlin_client_form_choose` | [ClientFormChooseRequest](#clientformchooserequest) | - | client | Control | Queue a selectable simple or modal row. Minus one closes a dismissible form. DDUI is read only. `@since(17)` `@category(ui)` |
 | 0x9426 | ClientBookGet | `perlin_client_book_get` | - | [ClientBookState](#clientbookstate) | client | Control | Read the displayed published book. Editable drafts are unavailable. `@since(17)` `@category(ui)` |
-| 0x9500 | TouchLayoutGet | `perlin_touch_layout_get` | - | [TouchLayoutGetResponse](#touchlayoutgetresponse) | client | - | `@since(18)` `@category(input)` |
+| 0x9500 | TouchLayoutGet | `perlin_touch_layout_get` | - | [TouchLayoutGetResponse](#touchlayoutgetresponse) | client | - | Position and size of the touch controls `@since(18)` `@category(input)` |
 | 0x9501 | TouchLayoutSet | `perlin_touch_layout_set` | [TouchLayoutSetRequest](#touchlayoutsetrequest) | - | client | Control | Replace layout atomically. Empty restores defaults `@since(18)` `@category(input)` |
 | 0x9502 | InventoryReceipts | `perlin_inventory_receipts` | [InventoryReceiptsRequest](#inventoryreceiptsrequest) | [InventoryReceiptsResponse](#inventoryreceiptsresponse) | client | - | Up to 128 recent wire acknowledgements in this session `@since(18)` `@category(inventory)` |
 | 0x9503 | RecipeInspect | `perlin_recipe_inspect` | [RecipeInspectRequest](#recipeinspectrequest) | [RecipeDetail](#recipedetail) | client | - | Native recipe index from ClientRecipes `@since(18)` `@category(inventory)` |
-| 0x9504 | FormValues | `perlin_form_values` | [FormValuesRequest](#formvaluesrequest) | [FormValuesResponse](#formvaluesresponse) | client | Control | `@since(18)` `@category(ui)` |
-| 0x9505 | FormEditField | `perlin_form_edit_field` | [FormEditFieldRequest](#formeditfieldrequest) | - | client | Control | `@since(18)` `@category(ui)` |
-| 0x9506 | FormSubmit | `perlin_form_submit` | [FormSubmitRequest](#formsubmitrequest) | - | client | Control | `@since(18)` `@category(ui)` |
-| 0x9507 | FormPress | `perlin_form_press` | [FormPressRequest](#formpressrequest) | - | client | Control | `@since(18)` `@category(ui)` |
-| 0x9508 | BookEditState | `perlin_book_edit_state` | - | [BookEditStateResponse](#bookeditstateresponse) | client | Control | `@since(18)` `@category(ui)` |
+| 0x9504 | FormValues | `perlin_form_values` | [FormValuesRequest](#formvaluesrequest) | [FormValuesResponse](#formvaluesresponse) | client | Control | Current values of the open form `@since(18)` `@category(ui)` |
+| 0x9505 | FormEditField | `perlin_form_edit_field` | [FormEditFieldRequest](#formeditfieldrequest) | - | client | Control | Change a field of the open form `@since(18)` `@category(ui)` |
+| 0x9506 | FormSubmit | `perlin_form_submit` | [FormSubmitRequest](#formsubmitrequest) | - | client | Control | Send the open form `@since(18)` `@category(ui)` |
+| 0x9507 | FormPress | `perlin_form_press` | [FormPressRequest](#formpressrequest) | - | client | Control | Press a button of the open form `@since(18)` `@category(ui)` |
+| 0x9508 | BookEditState | `perlin_book_edit_state` | - | [BookEditStateResponse](#bookeditstateresponse) | client | Control | Open book draft, its page and page limit `@since(18)` `@category(ui)` |
 | 0x9509 | BookPageSet | `perlin_book_page_set` | [BookPageSetRequest](#bookpagesetrequest) | - | client | Control | Set or append one page in the visible editor. Saving is separate `@since(18)` `@category(ui)` |
-| 0x950A | BookSave | `perlin_book_save` | [BookSaveRequest](#booksaverequest) | - | client | Control | `@since(18)` `@category(ui)` |
-| 0x950B | BookStep | `perlin_book_step` | [BookStepRequest](#booksteprequest) | - | client | Control | `@since(18)` `@category(ui)` |
+| 0x950A | BookSave | `perlin_book_save` | [BookSaveRequest](#booksaverequest) | - | client | Control | Save the book draft `@since(18)` `@category(ui)` |
+| 0x950B | BookStep | `perlin_book_step` | [BookStepRequest](#booksteprequest) | - | client | Control | Turn a page of the book draft `@since(18)` `@category(ui)` |
 | 0x950C | FrameTraceRead | `perlin_frame_trace_read` | [FrameTraceReadRequest](#frametracereadrequest) | [ClientTrace](#clienttrace) | client | - | Last 256 completed frames with exclusive stage timings when available `@since(18)` `@category(core)` |
-| 0x950D | BenchmarkStart | `perlin_benchmark_start` | [BenchmarkStartRequest](#benchmarkstartrequest) | - | client | Control | `@since(18)` `@category(core)` |
-| 0x950E | BenchmarkGet | `perlin_benchmark_get` | - | [BenchmarkState](#benchmarkstate) | client | - | `@since(18)` `@category(core)` |
-| 0x950F | LocalWorldStatus | `perlin_local_world_status` | - | [LocalWorldInfo](#localworldinfo) | client | - | `@since(18)` `@category(world)` |
+| 0x950D | BenchmarkStart | `perlin_benchmark_start` | [BenchmarkStartRequest](#benchmarkstartrequest) | - | client | Control | Start a benchmark scene `@since(18)` `@category(core)` |
+| 0x950E | BenchmarkGet | `perlin_benchmark_get` | - | [BenchmarkState](#benchmarkstate) | client | - | Progress and frame rates of the benchmark `@since(18)` `@category(core)` |
+| 0x950F | LocalWorldStatus | `perlin_local_world_status` | - | [LocalWorldInfo](#localworldinfo) | client | - | Whether a singleplayer world runs or starts `@since(18)` `@category(world)` |
 | 0x9510 | LocalWorldPause | `perlin_local_world_pause` | [LocalWorldPauseRequest](#localworldpauserequest) | - | client | Control | Lease a pause for up to 200 ticks. Zero releases the lease `@since(18)` `@category(world)` |
 | 0x9511 | LocalWorldCommand | `perlin_local_world_command` | [LocalWorldCommandRequest](#localworldcommandrequest) | - | client | Control | Run through the connected local player with normal server permissions `@since(18)` `@category(world)` |
-| 0x9512 | InstalledPacks | `perlin_installed_packs` | - | [InstalledPacksResponse](#installedpacksresponse) | client | Files | `@since(18)` `@category(resources)` |
-| 0x9513 | PackStackSet | `perlin_pack_stack_set` | [PackStackSetRequest](#packstacksetrequest) | - | client | Files, Control | `@since(18)` `@category(resources)` |
-| 0x9514 | ActorClips | `perlin_actor_clips` | [ActorClipsRequest](#actorclipsrequest) | [ActorClipsResponse](#actorclipsresponse) | client | - | `@since(18)` `@category(actors)` |
-| 0x9515 | ActorClipPlay | `perlin_actor_clip_play` | [ActorClipPlayRequest](#actorclipplayrequest) | - | client | Control | `@since(18)` `@category(actors)` |
-| 0x9516 | AudioDeviceGet | `perlin_audio_device_get` | - | [AudioDeviceGetResponse](#audiodevicegetresponse) | client | - | `@since(18)` `@category(audio)` |
-| 0x9517 | AudioPlaying | `perlin_audio_playing` | [AudioPlayingRequest](#audioplayingrequest) | [AudioPlayingResponse](#audioplayingresponse) | client | - | `@since(18)` `@category(audio)` |
+| 0x9512 | InstalledPacks | `perlin_installed_packs` | - | [InstalledPacksResponse](#installedpacksresponse) | client | Files | Installed resource packs `@since(18)` `@category(resources)` |
+| 0x9513 | PackStackSet | `perlin_pack_stack_set` | [PackStackSetRequest](#packstacksetrequest) | - | client | Files, Control | Replace the ordered list of active packs `@since(18)` `@category(resources)` |
+| 0x9514 | ActorClips | `perlin_actor_clips` | [ActorClipsRequest](#actorclipsrequest) | [ActorClipsResponse](#actorclipsresponse) | client | - | Animations the server plays on an actor `@since(18)` `@category(actors)` |
+| 0x9515 | ActorClipPlay | `perlin_actor_clip_play` | [ActorClipPlayRequest](#actorclipplayrequest) | - | client | Control | Play an animation on an actor, on this client `@since(18)` `@category(actors)` |
+| 0x9516 | AudioDeviceGet | `perlin_audio_device_get` | - | [AudioDeviceGetResponse](#audiodevicegetresponse) | client | - | State, sample rate and channels of the audio device `@since(18)` `@category(audio)` |
+| 0x9517 | AudioPlaying | `perlin_audio_playing` | [AudioPlayingRequest](#audioplayingrequest) | [AudioPlayingResponse](#audioplayingresponse) | client | - | Whether a sound plays `@since(18)` `@category(audio)` |
 | 0x9518 | AudioVoiceFade | `perlin_audio_voice_fade` | [AudioVoiceFadeRequest](#audiovoicefaderequest) | - | client | - | Fade one voice owned by the calling plugin `@since(18)` `@category(audio)` |
 | 0x9519 | AudioVoicePause | `perlin_audio_voice_pause` | [AudioVoicePauseRequest](#audiovoicepauserequest) | - | client | - | Pause or resume one voice owned by the calling plugin `@since(18)` `@category(audio)` |
 | 0x951A | WidgetTreeGet | `perlin_widget_tree_get` | [WidgetTreeGetRequest](#widgettreegetrequest) | [WidgetTreeGetResponse](#widgettreegetresponse) | client | Control | Page the rendered scene hierarchy without reading text inputs. Parent is an absolute index or -1. `@since(18)` `@category(ui)` |
 | 0x951B | MolangEvaluate | `perlin_molang_evaluate` | [MolangEvaluateRequest](#molangevaluaterequest) | [MolangEvaluateResponse](#molangevaluateresponse) | client | Control | Evaluate a numeric expression in a fresh scope and return named variable values. `@since(18)` `@category(actors)` |
 | 0x951C | GpuLayerOrder | `perlin_gpu_layer_order` | [GpuLayerOrderRequest](#gpulayerorderrequest) | - | client | Gpu | Atomically reorder up to 16 of the caller's layers in a single render stage. `@since(18)` `@category(gpu)` |
-| 0x9600 | GameRuntimeGet | `perlin_game_runtime_get` | - | [GameRuntimeGetResponse](#gameruntimegetresponse) | client | - | `@since(19)` `@category(core)` |
-| 0x9601 | FramePolicyGet | `perlin_frame_policy_get` | - | [FramePolicyGetResponse](#framepolicygetresponse) | client | - | `@since(19)` `@category(render)` |
-| 0x9602 | BenchmarkPresets | `perlin_benchmark_presets` | - | [BenchmarkPresetsResponse](#benchmarkpresetsresponse) | client | - | `@since(19)` `@category(core)` |
-| 0x9603 | GpuLayerVisibility | `perlin_gpu_layer_visibility` | [GpuLayerVisibilityRequest](#gpulayervisibilityrequest) | - | client | Gpu | `@since(19)` `@category(gpu)` |
-| 0x9604 | GpuHiddenLayers | `perlin_gpu_hidden_layers` | - | [GpuHiddenLayersResponse](#gpuhiddenlayersresponse) | client | Gpu | `@since(19)` `@category(gpu)` |
-| 0x9605 | GpuLayerMove | `perlin_gpu_layer_move` | [GpuLayerMoveRequest](#gpulayermoverequest) | - | client | Gpu | `@since(19)` `@category(gpu)` |
-| 0x9606 | PackStackGet | `perlin_pack_stack_get` | - | [PackStackGetResponse](#packstackgetresponse) | client | Files | `@since(19)` `@category(resources)` |
-| 0x9700 | ClientBindMany | `perlin_client_bind_many` | [ClientBindManyRequest](#clientbindmanyrequest) | - | client | Control | `@since(20)` `@category(input)` |
-| 0x9701 | ClientBoundActions | `perlin_client_bound_actions` | [ClientBoundActionsRequest](#clientboundactionsrequest) | [ClientBoundActionsResponse](#clientboundactionsresponse) | client | Control | `@since(20)` `@category(input)` |
-| 0x9702 | WidgetStylesSet | `perlin_widget_styles_set` | [WidgetStylesSetRequest](#widgetstylessetrequest) | - | client | Control | `@since(20)` `@category(ui)` |
-| 0x9703 | WidgetThemeGet | `perlin_widget_theme_get` | [WidgetThemeGetRequest](#widgetthemegetrequest) | [WidgetThemeGetResponse](#widgetthemegetresponse) | client | Control | `@since(20)` `@category(ui)` |
-| 0x9704 | BookDraftRead | `perlin_book_draft_read` | [BookDraftReadRequest](#bookdraftreadrequest) | [BookDraftReadResponse](#bookdraftreadresponse) | client | Control | `@since(20)` `@category(ui)` |
-| 0x9705 | BookSign | `perlin_book_sign` | [BookSignRequest](#booksignrequest) | - | client | Control | `@since(20)` `@category(ui)` |
-| 0x9706 | FormFieldOptions | `perlin_form_field_options` | [FormFieldOptionsRequest](#formfieldoptionsrequest) | [FormFieldOptionsResponse](#formfieldoptionsresponse) | client | Control | `@since(20)` `@category(ui)` |
-| 0x9707 | ActorVariablesSet | `perlin_actor_variables_set` | [ActorVariablesSetRequest](#actorvariablessetrequest) | - | client | Control | `@since(20)` `@category(actors)` |
-| 0x9708 | ActorVariablesGet | `perlin_actor_variables_get` | [ActorVariablesGetRequest](#actorvariablesgetrequest) | [ActorVariablesGetResponse](#actorvariablesgetresponse) | client | Control | `@since(20)` `@category(actors)` |
-| 0x9709 | ActorClipStop | `perlin_actor_clip_stop` | [ActorClipStopRequest](#actorclipstoprequest) | [ActorClipStopResponse](#actorclipstopresponse) | client | Control | `@since(20)` `@category(actors)` |
-| 0x970A | AudioVoiceInspect | `perlin_audio_voice_inspect` | [AudioVoiceInspectRequest](#audiovoiceinspectrequest) | [AudioVoiceInspectResponse](#audiovoiceinspectresponse) | client | - | `@since(20)` `@category(audio)` |
-| 0x970B | AudioListenerGet | `perlin_audio_listener_get` | - | [AudioListenerGetResponse](#audiolistenergetresponse) | client | - | `@since(20)` `@category(audio)` |
-| 0x970C | RecipeInventoryMatch | `perlin_recipe_inventory_match` | [RecipeInventoryMatchRequest](#recipeinventorymatchrequest) | [RecipeInventoryMatchResponse](#recipeinventorymatchresponse) | client | - | `@since(20)` `@category(inventory)` |
-| 0x970D | UpdateStatusGet | `perlin_update_status_get` | - | [UpdateStatusGetResponse](#updatestatusgetresponse) | client | - | `@since(20)` `@category(core)` |
-| 0x970E | UpdateChoicesGet | `perlin_update_choices_get` | - | [UpdateChoicesGetResponse](#updatechoicesgetresponse) | client | - | `@since(20)` `@category(core)` |
-| 0x970F | GpuFrameTrace | `perlin_gpu_frame_trace` | [GpuFrameTraceRequest](#gpuframetracerequest) | [GpuFrameTraceResponse](#gpuframetraceresponse) | client | - | `@since(20)` `@category(render)` |
-| 0x9710 | SceneStateGet | `perlin_scene_state_get` | - | [SceneStateGetResponse](#scenestategetresponse) | client | - | `@since(20)` `@category(world)` |
-| 0x9711 | RuntimeAssetsPatch | `perlin_runtime_assets_patch` | [RuntimeAssetsPatchRequest](#runtimeassetspatchrequest) | - | client | Files | `@since(20)` `@category(resources)` |
-| 0x9712 | RuntimeAssetRead | `perlin_runtime_asset_read` | [RuntimeAssetReadRequest](#runtimeassetreadrequest) | [RuntimeAssetReadResponse](#runtimeassetreadresponse) | client | Files | `@since(20)` `@category(resources)` |
-| 0x9713 | WorldClockGet | `perlin_world_clock_get` | - | [WorldClockGetResponse](#worldclockgetresponse) | client | - | `@since(20)` `@category(world)` |
-| 0x9800 | ClientAlternatesGet | `perlin_client_alternates_get` | [ClientAlternatesGetRequest](#clientalternatesgetrequest) | [ClientAlternatesGetResponse](#clientalternatesgetresponse) | client | Control | `@since(21)` `@category(input)` |
-| 0x9801 | ClientAlternatesSet | `perlin_client_alternates_set` | [ClientAlternatesSetRequest](#clientalternatessetrequest) | - | client | Control | `@since(21)` `@category(input)` |
-| 0x9802 | ClientMapList | `perlin_client_map_list` | - | [ClientMapListResponse](#clientmaplistresponse) | client | - | `@since(21)` `@category(world)` |
-| 0x9803 | ClientMapRegion | `perlin_client_map_region` | [ClientMapRegionRequest](#clientmapregionrequest) | [ClientMapRegionResponse](#clientmapregionresponse) | client | - | `@since(21)` `@category(world)` |
-| 0x9804 | ActorWatchSet | `perlin_actor_watch_set` | [ActorWatchSetRequest](#actorwatchsetrequest) | - | client | Control | `@since(21)` `@category(actors)` |
-| 0x9805 | ActorWatchGet | `perlin_actor_watch_get` | - | [ActorWatchGetResponse](#actorwatchgetresponse) | client | Control | `@since(21)` `@category(actors)` |
-| 0x9806 | MixerMonitorRead | `perlin_mixer_monitor_read` | [MixerMonitorReadRequest](#mixermonitorreadrequest) | [MixerMonitorReadResponse](#mixermonitorreadresponse) | client | Control | `@since(21)` `@category(audio)` |
-| 0x9807 | ClientEventTrace | `perlin_client_event_trace` | [ClientEventTraceRequest](#clienteventtracerequest) | [ClientEventTraceResponse](#clienteventtraceresponse) | client | Control | `@since(21)` `@category(core)` |
-| 0x9808 | FormFocus | `perlin_form_focus` | [FormFocusRequest](#formfocusrequest) | - | client | Control | `@since(21)` `@category(ui)` |
-| 0x9809 | FormFieldText | `perlin_form_field_text` | [FormFieldTextRequest](#formfieldtextrequest) | [FormFieldTextResponse](#formfieldtextresponse) | client | Control | `@since(21)` `@category(ui)` |
-| 0x980A | BookDraftReplace | `perlin_book_draft_replace` | [BookDraftReplaceRequest](#bookdraftreplacerequest) | - | client | Control | `@since(21)` `@category(ui)` |
-| 0x980B | ClientPackExport | `perlin_client_pack_export` | [ClientPackExportRequest](#clientpackexportrequest) | [ClientPackExportResponse](#clientpackexportresponse) | client | Files | `@since(21)` `@category(resources)` |
+| 0x9600 | GameRuntimeGet | `perlin_game_runtime_get` | - | [GameRuntimeGetResponse](#gameruntimegetresponse) | client | - | Phase of the client and Android power information `@since(19)` `@category(core)` |
+| 0x9601 | FramePolicyGet | `perlin_frame_policy_get` | - | [FramePolicyGetResponse](#framepolicygetresponse) | client | - | Frame limit, VSync and display rate in effect `@since(19)` `@category(render)` |
+| 0x9602 | BenchmarkPresets | `perlin_benchmark_presets` | - | [BenchmarkPresetsResponse](#benchmarkpresetsresponse) | client | - | Scenes BenchmarkStart accepts `@since(19)` `@category(core)` |
+| 0x9603 | GpuLayerVisibility | `perlin_gpu_layer_visibility` | [GpuLayerVisibilityRequest](#gpulayervisibilityrequest) | - | client | Gpu | Show or hide GPU layers without sending them again `@since(19)` `@category(gpu)` |
+| 0x9604 | GpuHiddenLayers | `perlin_gpu_hidden_layers` | - | [GpuHiddenLayersResponse](#gpuhiddenlayersresponse) | client | Gpu | Hidden GPU layers of the plugin `@since(19)` `@category(gpu)` |
+| 0x9605 | GpuLayerMove | `perlin_gpu_layer_move` | [GpuLayerMoveRequest](#gpulayermoverequest) | - | client | Gpu | Change the stage and order of a GPU layer `@since(19)` `@category(gpu)` |
+| 0x9606 | PackStackGet | `perlin_pack_stack_get` | - | [PackStackGetResponse](#packstackgetresponse) | client | Files | Active packs in order `@since(19)` `@category(resources)` |
+| 0x9700 | ClientBindMany | `perlin_client_bind_many` | [ClientBindManyRequest](#clientbindmanyrequest) | - | client | Control | Bind one input to several actions `@since(20)` `@category(input)` |
+| 0x9701 | ClientBoundActions | `perlin_client_bound_actions` | [ClientBoundActionsRequest](#clientboundactionsrequest) | [ClientBoundActionsResponse](#clientboundactionsresponse) | client | Control | Actions an input is bound to `@since(20)` `@category(input)` |
+| 0x9702 | WidgetStylesSet | `perlin_widget_styles_set` | [WidgetStylesSetRequest](#widgetstylessetrequest) | - | client | Control | Style widgets of the game by theme and id `@since(20)` `@category(ui)` |
+| 0x9703 | WidgetThemeGet | `perlin_widget_theme_get` | [WidgetThemeGetRequest](#widgetthemegetrequest) | [WidgetThemeGetResponse](#widgetthemegetresponse) | client | Control | Theme of the open screen or overlay `@since(20)` `@category(ui)` |
+| 0x9704 | BookDraftRead | `perlin_book_draft_read` | [BookDraftReadRequest](#bookdraftreadrequest) | [BookDraftReadResponse](#bookdraftreadresponse) | client | Control | Pages and title of the book draft `@since(20)` `@category(ui)` |
+| 0x9705 | BookSign | `perlin_book_sign` | [BookSignRequest](#booksignrequest) | - | client | Control | Sign the book draft `@since(20)` `@category(ui)` |
+| 0x9706 | FormFieldOptions | `perlin_form_field_options` | [FormFieldOptionsRequest](#formfieldoptionsrequest) | [FormFieldOptionsResponse](#formfieldoptionsresponse) | client | Control | Choices, visibility and placeholder of a form field `@since(20)` `@category(ui)` |
+| 0x9707 | ActorVariablesSet | `perlin_actor_variables_set` | [ActorVariablesSetRequest](#actorvariablessetrequest) | - | client | Control | Override numeric animation variables of an actor for some ticks `@since(20)` `@category(actors)` |
+| 0x9708 | ActorVariablesGet | `perlin_actor_variables_get` | [ActorVariablesGetRequest](#actorvariablesgetrequest) | [ActorVariablesGetResponse](#actorvariablesgetresponse) | client | Control | Overrides of an actor `@since(20)` `@category(actors)` |
+| 0x9709 | ActorClipStop | `perlin_actor_clip_stop` | [ActorClipStopRequest](#actorclipstoprequest) | [ActorClipStopResponse](#actorclipstopresponse) | client | Control | Stop an animation on an actor, on this client `@since(20)` `@category(actors)` |
+| 0x970A | AudioVoiceInspect | `perlin_audio_voice_inspect` | [AudioVoiceInspectRequest](#audiovoiceinspectrequest) | [AudioVoiceInspectResponse](#audiovoiceinspectresponse) | client | - | Position, duration and settings of a voice `@since(20)` `@category(audio)` |
+| 0x970B | AudioListenerGet | `perlin_audio_listener_get` | - | [AudioListenerGetResponse](#audiolistenergetresponse) | client | - | Position and yaw of the listener `@since(20)` `@category(audio)` |
+| 0x970C | RecipeInventoryMatch | `perlin_recipe_inventory_match` | [RecipeInventoryMatchRequest](#recipeinventorymatchrequest) | [RecipeInventoryMatchResponse](#recipeinventorymatchresponse) | client | - | Inventory slots that fit a cell of a recipe `@since(20)` `@category(inventory)` |
+| 0x970D | UpdateStatusGet | `perlin_update_status_get` | - | [UpdateStatusGetResponse](#updatestatusgetresponse) | client | - | State of the updater of the game `@since(20)` `@category(core)` |
+| 0x970E | UpdateChoicesGet | `perlin_update_choices_get` | - | [UpdateChoicesGetResponse](#updatechoicesgetresponse) | client | - | Releases the updater offers `@since(20)` `@category(core)` |
+| 0x970F | GpuFrameTrace | `perlin_gpu_frame_trace` | [GpuFrameTraceRequest](#gpuframetracerequest) | [GpuFrameTraceResponse](#gpuframetraceresponse) | client | - | GPU time of recent frames `@since(20)` `@category(render)` |
+| 0x9710 | SceneStateGet | `perlin_scene_state_get` | - | [SceneStateGetResponse](#scenestategetresponse) | client | - | Serial, connection, replay and pause state of the world `@since(20)` `@category(world)` |
+| 0x9711 | RuntimeAssetsPatch | `perlin_runtime_assets_patch` | [RuntimeAssetsPatchRequest](#runtimeassetspatchrequest) | - | client | Files | Add and remove single files of the plugin's in-memory pack `@since(20)` `@category(resources)` |
+| 0x9712 | RuntimeAssetRead | `perlin_runtime_asset_read` | [RuntimeAssetReadRequest](#runtimeassetreadrequest) | [RuntimeAssetReadResponse](#runtimeassetreadresponse) | client | Files | Read a file of the plugin's in-memory pack `@since(20)` `@category(resources)` |
+| 0x9713 | WorldClockGet | `perlin_world_clock_get` | - | [WorldClockGetResponse](#worldclockgetresponse) | client | - | Day, time, weather and transition state of the world `@since(20)` `@category(world)` |
+| 0x9800 | ClientAlternatesGet | `perlin_client_alternates_get` | [ClientAlternatesGetRequest](#clientalternatesgetrequest) | [ClientAlternatesGetResponse](#clientalternatesgetresponse) | client | Control | Extra bindings of an action `@since(21)` `@category(input)` |
+| 0x9801 | ClientAlternatesSet | `perlin_client_alternates_set` | [ClientAlternatesSetRequest](#clientalternatessetrequest) | - | client | Control | Replace the extra bindings of an action `@since(21)` `@category(input)` |
+| 0x9802 | ClientMapList | `perlin_client_map_list` | - | [ClientMapListResponse](#clientmaplistresponse) | client | - | Maps the client holds `@since(21)` `@category(world)` |
+| 0x9803 | ClientMapRegion | `perlin_client_map_region` | [ClientMapRegionRequest](#clientmapregionrequest) | [ClientMapRegionResponse](#clientmapregionresponse) | client | - | Pixels of a rectangle of a map `@since(21)` `@category(world)` |
+| 0x9804 | ActorWatchSet | `perlin_actor_watch_set` | [ActorWatchSetRequest](#actorwatchsetrequest) | - | client | Control | Choose an actor and the animation variables to watch `@since(21)` `@category(actors)` |
+| 0x9805 | ActorWatchGet | `perlin_actor_watch_get` | - | [ActorWatchGetResponse](#actorwatchgetresponse) | client | Control | Latest values of the watched variables `@since(21)` `@category(actors)` |
+| 0x9806 | MixerMonitorRead | `perlin_mixer_monitor_read` | [MixerMonitorReadRequest](#mixermonitorreadrequest) | [MixerMonitorReadResponse](#mixermonitorreadresponse) | client | Control | Recent mixed stereo output `@since(21)` `@category(audio)` |
+| 0x9807 | ClientEventTrace | `perlin_client_event_trace` | [ClientEventTraceRequest](#clienteventtracerequest) | [ClientEventTraceResponse](#clienteventtraceresponse) | client | Control | Recent events the plugin received `@since(21)` `@category(core)` |
+| 0x9808 | FormFocus | `perlin_form_focus` | [FormFocusRequest](#formfocusrequest) | - | client | Control | Focus a field of the open form `@since(21)` `@category(ui)` |
+| 0x9809 | FormFieldText | `perlin_form_field_text` | [FormFieldTextRequest](#formfieldtextrequest) | [FormFieldTextResponse](#formfieldtextresponse) | client | Control | Text of a form field `@since(21)` `@category(ui)` |
+| 0x980A | BookDraftReplace | `perlin_book_draft_replace` | [BookDraftReplaceRequest](#bookdraftreplacerequest) | - | client | Control | Replace the pages of the book draft `@since(21)` `@category(ui)` |
+| 0x980B | ClientPackExport | `perlin_client_pack_export` | [ClientPackExportRequest](#clientpackexportrequest) | [ClientPackExportResponse](#clientpackexportresponse) | client | Files | Export the plugin's in-memory pack as a zip file `@since(21)` `@category(resources)` |
 | 0x9900 | PostEffectSet | `perlin_post_effect_set` | [PostEffectSetRequest](#posteffectsetrequest) | [PostEffectSetResponse](#posteffectsetresponse) | client | Gpu | Register or update a custom post-processing shader pass `@since(22)` `@category(render)` |
 | 0x9901 | PostEffectRemove | `perlin_post_effect_remove` | [PostEffectRemoveRequest](#posteffectremoverequest) | - | client | Gpu | Remove a custom post-processing shader pass `@since(22)` `@category(render)` |
 | 0x9902 | PostEffectList | `perlin_post_effect_list` | - | [PostEffectListResponse](#posteffectlistresponse) | client | - | List active post-processing shader passes `@since(22)` `@category(render)` |
@@ -558,9 +558,9 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x9B02 | PacketInterceptAppend | `perlin_packet_intercept_append` | [PacketInterceptAppendRequest](#packetinterceptappendrequest) | - | client | Packets, Control | Inside PacketIntercept: deliver another packet of the same direction right before or after it `@since(26)` `@category(network)` |
 | 0x9B03 | PacketRuleSet | `perlin_packet_rule_set` | [PacketRuleSetRequest](#packetrulesetrequest) | - | client | Packets, Control | Create or replace a rule that runs in the client without a call per packet. At most 64 per plugin `@since(26)` `@category(network)` |
 | 0x9B04 | PacketRuleRemove | `perlin_packet_rule_remove` | [PacketRuleRemoveRequest](#packetruleremoverequest) | - | client | Packets, Control | Empty id removes all of this plugin. flush delivers queued packets, otherwise they are discarded `@since(26)` `@category(network)` |
-| 0x9B05 | PacketRuleList | `perlin_packet_rule_list` | - | [PacketRuleListResponse](#packetrulelistresponse) | client | Packets | `@since(26)` `@category(network)` |
-| 0x9B06 | PacketHeldList | `perlin_packet_held_list` | [PacketHeldListRequest](#packetheldlistrequest) | [PacketHeldListResponse](#packetheldlistresponse) | client | Packets, Control | `@since(26)` `@category(network)` |
-| 0x9B07 | PacketHeldRead | `perlin_packet_held_read` | [PacketHeldReadRequest](#packetheldreadrequest) | [PacketHeldReadResponse](#packetheldreadresponse) | client | Packets, Control | `@since(26)` `@category(network)` |
+| 0x9B05 | PacketRuleList | `perlin_packet_rule_list` | - | [PacketRuleListResponse](#packetrulelistresponse) | client | Packets | Packet rules of the plugin `@since(26)` `@category(network)` |
+| 0x9B06 | PacketHeldList | `perlin_packet_held_list` | [PacketHeldListRequest](#packetheldlistrequest) | [PacketHeldListResponse](#packetheldlistresponse) | client | Packets, Control | Packets a rule holds `@since(26)` `@category(network)` |
+| 0x9B07 | PacketHeldRead | `perlin_packet_held_read` | [PacketHeldReadRequest](#packetheldreadrequest) | [PacketHeldReadResponse](#packetheldreadresponse) | client | Packets, Control | Id and body of a held packet `@since(26)` `@category(network)` |
 | 0x9B08 | PacketHeldReplace | `perlin_packet_held_replace` | [PacketHeldReplaceRequest](#packetheldreplacerequest) | - | client | Packets, Control | Change a held packet. It stays in the queue `@since(26)` `@category(network)` |
 | 0x9B09 | PacketHeldRelease | `perlin_packet_held_release` | [PacketHeldReleaseRequest](#packetheldreleaserequest) | - | client | Packets, Control | Deliver or discard held packets in the given order; any token of the queue is allowed `@since(26)` `@category(network)` |
 | 0x9B0A | PacketHeldFlush | `perlin_packet_held_flush` | [PacketHeldFlushRequest](#packetheldflushrequest) | [PacketHeldFlushResponse](#packetheldflushresponse) | client | Packets, Control | Oldest first. count 0 means all; empty rule means every rule `@since(26)` `@category(network)` |
@@ -573,13 +573,13 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x9B21 | LocalFormClose | `perlin_local_form_close` | [LocalFormCloseRequest](#localformcloserequest) | - | client | - | Raises no LocalFormAnswer `@since(26)` `@category(ui)` |
 | 0x9B22 | FormButtonsGet | `perlin_form_buttons_get` | [FormButtonsGetRequest](#formbuttonsgetrequest) | [FormButtonsGetResponse](#formbuttonsgetresponse) | client | Control | Buttons of the open server form with their pictures; press one with ClientFormChoose `@since(26)` `@category(ui)` |
 | 0x9B23 | FormTextSet | `perlin_form_text_set` | [FormTextSetRequest](#formtextsetrequest) | - | client | Control | Change what the open server form shows. An empty title, body or list keeps the current one. The answer keeps the original indices `@since(26)` `@category(ui)` |
-| 0x9B30 | GamepadList | `perlin_gamepad_list` | - | [GamepadListResponse](#gamepadlistresponse) | client | - | `@since(26)` `@category(input)` |
-| 0x9B31 | GamepadRumble | `perlin_gamepad_rumble` | [GamepadRumbleRequest](#gamepadrumblerequest) | - | client | - | `@since(26)` `@category(input)` |
+| 0x9B30 | GamepadList | `perlin_gamepad_list` | - | [GamepadListResponse](#gamepadlistresponse) | client | - | Connected gamepads `@since(26)` `@category(input)` |
+| 0x9B31 | GamepadRumble | `perlin_gamepad_rumble` | [GamepadRumbleRequest](#gamepadrumblerequest) | - | client | - | Rumble a gamepad `@since(26)` `@category(input)` |
 | 0x9B32 | GamepadLight | `perlin_gamepad_light` | [GamepadLightRequest](#gamepadlightrequest) | - | client | - | The default colour returns when the plugin stops `@since(26)` `@category(input)` |
 | 0x9B33 | MotionSensorGet | `perlin_motion_sensor_get` | - | [MotionSensorGetResponse](#motionsensorgetresponse) | client | - | Radians per second and metres per second squared, from the gamepad in use or the device `@since(26)` `@category(input)` |
-| 0x9B34 | TouchPointsGet | `perlin_touch_points_get` | - | [TouchPointsGetResponse](#touchpointsgetresponse) | client | - | `@since(26)` `@category(input)` |
+| 0x9B34 | TouchPointsGet | `perlin_touch_points_get` | - | [TouchPointsGetResponse](#touchpointsgetresponse) | client | - | Fingers on the screen `@since(26)` `@category(input)` |
 | 0x9B35 | KeyboardShow | `perlin_keyboard_show` | [KeyboardShowRequest](#keyboardshowrequest) | - | client | - | On-screen keyboard and text input for a field of the plugin at this framebuffer rectangle. The plugin must hold the keyboard, and text arrives as its text input `@since(26)` `@category(input)` |
-| 0x9B36 | KeyboardStateGet | `perlin_keyboard_state_get` | - | [KeyboardStateGetResponse](#keyboardstategetresponse) | client | - | `@since(26)` `@category(input)` |
+| 0x9B36 | KeyboardStateGet | `perlin_keyboard_state_get` | - | [KeyboardStateGetResponse](#keyboardstategetresponse) | client | - | State and height of the on-screen keyboard `@since(26)` `@category(input)` |
 | 0x9B37 | ActionConsume | `perlin_action_consume` | [ActionConsumeRequest](#actionconsumerequest) | - | client | Control | Keep an action from the game while the lease lasts, in play and in screens; 0 ends it `@since(26)` `@category(input)` |
 | 0x9B38 | ActionPress | `perlin_action_press` | [ActionPressRequest](#actionpressrequest) | - | client | Control | Hold a native action by name for a number of ticks `@since(26)` `@category(input)` |
 | 0x9B39 | MoveInputSet | `perlin_move_input_set` | [MoveInputSetRequest](#moveinputsetrequest) | - | client | Control | Replace the movement input before the movement step. Collision and speed rules stay those of the server `@since(26)` `@category(input)` |
@@ -587,97 +587,97 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x9B3B | ScreenMovementSet | `perlin_screen_movement_set` | [ScreenMovementSetRequest](#screenmovementsetrequest) | - | client | Control | Movement keys keep working while one of these screens is open and no text field has the focus `@since(26)` `@category(input)` |
 | 0x9B3C | CursorSet | `perlin_cursor_set` | [CursorSetRequest](#cursorsetrequest) | - | client | Control | arrow, text, hand, move, resize_h, resize_v, wait; empty gives it back to the game `@since(26)` `@category(input)` |
 | 0x9B3D | PointerMove | `perlin_pointer_move` | [PointerMoveRequest](#pointermoverequest) | - | client | Control | Framebuffer pixels, while a screen is open `@since(26)` `@category(input)` |
-| 0x9B40 | PointerSlotGet | `perlin_pointer_slot_get` | - | [PointerSlot](#pointerslot) | client | - | `@since(26)` `@category(inventory)` |
+| 0x9B40 | PointerSlotGet | `perlin_pointer_slot_get` | - | [PointerSlot](#pointerslot) | client | - | Slot under the pointer `@since(26)` `@category(inventory)` |
 | 0x9B41 | SlotRectsGet | `perlin_slot_rects_get` | - | [SlotRectsGetResponse](#slotrectsgetresponse) | client | - | Every item slot of the open screen `@since(26)` `@category(inventory)` |
-| 0x9B42 | ItemDetailsGet | `perlin_item_details_get` | [ItemDetailsGetRequest](#itemdetailsgetrequest) | [ItemDetails](#itemdetails) | client | - | `@since(26)` `@category(inventory)` |
+| 0x9B42 | ItemDetailsGet | `perlin_item_details_get` | [ItemDetailsGetRequest](#itemdetailsgetrequest) | [ItemDetails](#itemdetails) | client | - | Everything known about the item of a slot `@since(26)` `@category(inventory)` |
 | 0x9B43 | ItemNbtGet | `perlin_item_nbt_get` | [ItemNbtGetRequest](#itemnbtgetrequest) | [ItemNbtGetResponse](#itemnbtgetresponse) | client | - | Raw tag as network little endian NBT, or as JSON text `@since(26)` `@category(inventory)` |
-| 0x9B44 | ActorItemDetails | `perlin_actor_item_details` | [ActorItemDetailsRequest](#actoritemdetailsrequest) | [ItemDetails](#itemdetails) | client | - | `@since(26)` `@category(entity)` |
-| 0x9B45 | ItemTraitsGet | `perlin_item_traits_get` | [ItemTraitsGetRequest](#itemtraitsgetrequest) | [ItemTraits](#itemtraits) | client | - | `@since(26)` `@category(inventory)` |
-| 0x9B46 | BlockEntityDetailsGet | `perlin_block_entity_details_get` | [BlockEntityDetailsGetRequest](#blockentitydetailsgetrequest) | [BlockEntityDetails](#blockentitydetails) | client | - | `@since(26)` `@category(world)` |
+| 0x9B44 | ActorItemDetails | `perlin_actor_item_details` | [ActorItemDetailsRequest](#actoritemdetailsrequest) | [ItemDetails](#itemdetails) | client | - | Everything known about an item an actor wears or holds `@since(26)` `@category(entity)` |
+| 0x9B45 | ItemTraitsGet | `perlin_item_traits_get` | [ItemTraitsGetRequest](#itemtraitsgetrequest) | [ItemTraits](#itemtraits) | client | - | Tool, armor, attack, use and food values of an item `@since(26)` `@category(inventory)` |
+| 0x9B46 | BlockEntityDetailsGet | `perlin_block_entity_details_get` | [BlockEntityDetailsGetRequest](#blockentitydetailsgetrequest) | [BlockEntityDetails](#blockentitydetails) | client | - | Contents, texts and state of a block entity `@since(26)` `@category(world)` |
 | 0x9B47 | LastContainerGet | `perlin_last_container_get` | [LastContainerGetRequest](#lastcontainergetrequest) | [EventContainerContent](#eventcontainercontent) | client | - | Contents of the container, or of the ender chest, opened last in this session `@since(26)` `@category(inventory)` |
 | 0x9B48 | SlotMoveMany | `perlin_slot_move_many` | [SlotMoveManyRequest](#slotmovemanyrequest) | [SlotMoveManyResponse](#slotmovemanyresponse) | client | Control | Queue swaps between slot addresses through native inventory actions `@since(26)` `@category(inventory)` |
 | 0x9B49 | SlotLockSet | `perlin_slot_lock_set` | [SlotLockSetRequest](#slotlocksetrequest) | - | client | Control | The player cannot move, drop or swap these slots. Replaces the previous list `@since(26)` `@category(inventory)` |
-| 0x9B4A | RecipeBookSet | `perlin_recipe_book_set` | [RecipeBookSetRequest](#recipebooksetrequest) | - | client | Control | `@since(26)` `@category(inventory)` |
-| 0x9B4B | RecipeBookGet | `perlin_recipe_book_get` | - | [RecipeBookGetResponse](#recipebookgetresponse) | client | - | `@since(26)` `@category(inventory)` |
-| 0x9B50 | TooltipStyleSet | `perlin_tooltip_style_set` | [TooltipStyleSetRequest](#tooltipstylesetrequest) | - | client | - | `@since(26)` `@category(ui)` |
+| 0x9B4A | RecipeBookSet | `perlin_recipe_book_set` | [RecipeBookSetRequest](#recipebooksetrequest) | - | client | Control | Open or filter the recipe book `@since(26)` `@category(inventory)` |
+| 0x9B4B | RecipeBookGet | `perlin_recipe_book_get` | - | [RecipeBookGetResponse](#recipebookgetresponse) | client | - | State of the recipe book `@since(26)` `@category(inventory)` |
+| 0x9B50 | TooltipStyleSet | `perlin_tooltip_style_set` | [TooltipStyleSetRequest](#tooltipstylesetrequest) | - | client | - | Style the tooltips `@since(26)` `@category(ui)` |
 | 0x9B51 | TooltipReplace | `perlin_tooltip_replace` | [TooltipReplaceRequest](#tooltipreplacerequest) | - | client | - | Inside the Tooltip event: replace every line `@since(26)` `@category(ui)` |
 | 0x9B52 | TooltipItems | `perlin_tooltip_items` | [TooltipItemsRequest](#tooltipitemsrequest) | - | client | - | Inside the Tooltip event: draw a slot grid under the text, such as a shulker box preview `@since(26)` `@category(ui)` |
 | 0x9B53 | TooltipImageAdd | `perlin_tooltip_image_add` | [TooltipImageAddRequest](#tooltipimageaddrequest) | - | client | - | Inside the Tooltip event `@since(26)` `@category(ui)` |
-| 0x9B54 | TooltipRectGet | `perlin_tooltip_rect_get` | - | [TooltipRectGetResponse](#tooltiprectgetresponse) | client | - | `@since(26)` `@category(ui)` |
+| 0x9B54 | TooltipRectGet | `perlin_tooltip_rect_get` | - | [TooltipRectGetResponse](#tooltiprectgetresponse) | client | - | Position and size of the tooltip on screen `@since(26)` `@category(ui)` |
 | 0x9B60 | ChatShow | `perlin_chat_show` | [ChatShowRequest](#chatshowrequest) | [ChatShowResponse](#chatshowresponse) | client | - | Local line of up to 64 parts that can be clicked and hovered `@since(26)` `@category(chat)` |
 | 0x9B61 | ChatLinesGet | `perlin_chat_lines_get` | [ChatLinesGetRequest](#chatlinesgetrequest) | [ChatLinesGetResponse](#chatlinesgetresponse) | client | - | Newest first, with stable ids `@since(26)` `@category(chat)` |
 | 0x9B62 | ChatLineEdit | `perlin_chat_line_edit` | [ChatLineEditRequest](#chatlineeditrequest) | - | client | Control | Change a shown line in place `@since(26)` `@category(chat)` |
 | 0x9B63 | ChatLineRemove | `perlin_chat_line_remove` | [ChatLineRemoveRequest](#chatlineremoverequest) | - | client | Control | Empty clears the chat `@since(26)` `@category(chat)` |
 | 0x9B64 | ChatLineStylesSet | `perlin_chat_line_styles_set` | [ChatLineStylesSetRequest](#chatlinestylessetrequest) | - | client | - | Move, fade and scale single lines, for entrance animations. Replaces the previous list `@since(26)` `@category(chat)` `@hot` |
-| 0x9B65 | ChatInputGet | `perlin_chat_input_get` | - | [ChatInputGetResponse](#chatinputgetresponse) | client | Control | `@since(26)` `@category(chat)` |
+| 0x9B65 | ChatInputGet | `perlin_chat_input_get` | - | [ChatInputGetResponse](#chatinputgetresponse) | client | Control | Text, caret and selection of the chat input `@since(26)` `@category(chat)` |
 | 0x9B66 | ChatInputSet | `perlin_chat_input_set` | [ChatInputSetRequest](#chatinputsetrequest) | - | client | Control | With open the chat screen opens. The text is not sent. caret counts bytes `@since(26)` `@category(chat)` |
-| 0x9B67 | ChatViewGet | `perlin_chat_view_get` | - | [ChatView](#chatview) | client | - | `@since(26)` `@category(chat)` |
-| 0x9B68 | ChatScrollSet | `perlin_chat_scroll_set` | [ChatScrollSetRequest](#chatscrollsetrequest) | - | client | - | `@since(26)` `@category(chat)` |
+| 0x9B67 | ChatViewGet | `perlin_chat_view_get` | - | [ChatView](#chatview) | client | - | Position, size and scroll of the chat `@since(26)` `@category(chat)` |
+| 0x9B68 | ChatScrollSet | `perlin_chat_scroll_set` | [ChatScrollSetRequest](#chatscrollsetrequest) | - | client | - | Scroll the chat `@since(26)` `@category(chat)` |
 | 0x9B69 | ChatSuggestionsSet | `perlin_chat_suggestions_set` | [ChatSuggestionsSetRequest](#chatsuggestionssetrequest) | - | client | - | Offer completions for the text after replaceFrom while the chat is open `@since(26)` `@category(chat)` |
 | 0x9B70 | CommandArguments | `perlin_command_arguments` | [CommandArgumentsRequest](#commandargumentsrequest) | - | client | - | Arguments of a command this plugin registered, for highlighting and completion `@since(26)` `@category(chat)` |
-| 0x9B71 | CommandSuggestReply | `perlin_command_suggest_reply` | [CommandSuggestReplyRequest](#commandsuggestreplyrequest) | - | client | - | `@since(26)` `@category(chat)` |
+| 0x9B71 | CommandSuggestReply | `perlin_command_suggest_reply` | [CommandSuggestReplyRequest](#commandsuggestreplyrequest) | - | client | - | Answer a CommandSuggest event `@since(26)` `@category(chat)` |
 | 0x9B80 | HudControlsSet | `perlin_hud_controls_set` | [HudControlsSetRequest](#hudcontrolssetrequest) | - | client | - | Replaces this plugin's list. Covers boss bars, scoreboard, titles, and controls added by packs. Changing both boss_bars and its JSON control covers every boss bar `@since(26)` `@category(ui)` |
 | 0x9B81 | HudControlsGet | `perlin_hud_controls_get` | - | [HudControlsGetResponse](#hudcontrolsgetresponse) | client | - | The first call starts the collection and answers Unavailable; ask again some ticks later `@since(26)` `@category(ui)` |
 | 0x9B82 | HotbarViewSet | `perlin_hotbar_view_set` | [HotbarViewSetRequest](#hotbarviewsetrequest) | - | client | - | Presentation only; the selected slot of the game stays `@since(26)` `@category(ui)` |
-| 0x9B83 | HudBarSet | `perlin_hud_bar_set` | [HudBarSetRequest](#hudbarsetrequest) | - | client | - | `@since(26)` `@category(ui)` |
+| 0x9B83 | HudBarSet | `perlin_hud_bar_set` | [HudBarSetRequest](#hudbarsetrequest) | - | client | - | Style a bar of the HUD `@since(26)` `@category(ui)` |
 | 0x9B84 | HudTextSet | `perlin_hud_text_set` | [HudTextSetRequest](#hudtextsetrequest) | - | client | - | Replace the text of a HUD label. Empty restores it `@since(26)` `@category(ui)` |
-| 0x9B85 | ScoreboardStyleSet | `perlin_scoreboard_style_set` | [ScoreboardStyleSetRequest](#scoreboardstylesetrequest) | - | client | - | `@since(26)` `@category(ui)` |
-| 0x9B86 | ActionBarSet | `perlin_action_bar_set` | [ActionBarSetRequest](#actionbarsetrequest) | - | client | - | `@since(26)` `@category(ui)` |
+| 0x9B85 | ScoreboardStyleSet | `perlin_scoreboard_style_set` | [ScoreboardStyleSetRequest](#scoreboardstylesetrequest) | - | client | - | Style the sidebar `@since(26)` `@category(ui)` |
+| 0x9B86 | ActionBarSet | `perlin_action_bar_set` | [ActionBarSetRequest](#actionbarsetrequest) | - | client | - | Show an action bar text on this client `@since(26)` `@category(ui)` |
 | 0x9B87 | BossbarAdd | `perlin_bossbar_add` | [BossbarAddRequest](#bossbaraddrequest) | - | client | - | Local boss bar. Create or replace. notches is 0, 6, 10, 12 or 20 `@since(26)` `@category(ui)` |
-| 0x9B88 | BossbarDrop | `perlin_bossbar_drop` | [BossbarDropRequest](#bossbardroprequest) | - | client | - | `@since(26)` `@category(ui)` |
-| 0x9B90 | LayerBlendSet | `perlin_layer_blend_set` | [LayerBlendSetRequest](#layerblendsetrequest) | - | client | - | `@since(26)` `@category(gfx)` |
+| 0x9B88 | BossbarDrop | `perlin_bossbar_drop` | [BossbarDropRequest](#bossbardroprequest) | - | client | - | Remove a boss bar of the plugin `@since(26)` `@category(ui)` |
+| 0x9B90 | LayerBlendSet | `perlin_layer_blend_set` | [LayerBlendSetRequest](#layerblendsetrequest) | - | client | - | Choose how a layer mixes with the picture `@since(26)` `@category(gfx)` |
 | 0x9B91 | LayerClipSet | `perlin_layer_clip_set` | [LayerClipSetRequest](#layerclipsetrequest) | - | client | - | Rounded clip of a gfx or ui layer. Zero width removes it `@since(26)` `@category(gfx)` |
 | 0x9B92 | LayerTransformSet | `perlin_layer_transform_set` | [LayerTransformSetRequest](#layertransformsetrequest) | - | client | - | Move, scale, turn or fade a retained layer without sending it again `@since(26)` `@category(gfx)` `@hot` |
 | 0x9B93 | LayerBlurSet | `perlin_layer_blur_set` | [LayerBlurSetRequest](#layerblursetrequest) | - | client | - | Blur what lies below the layer inside these rectangles, before the layer is drawn. Regions are framebuffer pixels, also for a ui layer `@since(26)` `@category(gfx)` `@hot` |
 | 0x9B94 | GameTextDraw | `perlin_game_text_draw` | [GameTextDrawRequest](#gametextdrawrequest) | - | client | - | Text with formatting codes in the font of the game, in GUI pixels. An empty list clears it `@since(26)` `@category(gfx)` `@hot` |
-| 0x9B95 | GameTextMeasure | `perlin_game_text_measure` | [GameTextMeasureRequest](#gametextmeasurerequest) | [GameTextMeasureResponse](#gametextmeasureresponse) | client | - | `@since(26)` `@category(gfx)` |
+| 0x9B95 | GameTextMeasure | `perlin_game_text_measure` | [GameTextMeasureRequest](#gametextmeasurerequest) | [GameTextMeasureResponse](#gametextmeasureresponse) | client | - | Size of texts in the font of the game `@since(26)` `@category(gfx)` |
 | 0x9B96 | FontLoad | `perlin_font_load` | [FontLoadRequest](#fontloadrequest) | - | client | - | Font file of the plugin for GameTextRun `@since(26)` `@category(gfx)` |
-| 0x9B97 | FontGlyphsGet | `perlin_font_glyphs_get` | [FontGlyphsGetRequest](#fontglyphsgetrequest) | [FontGlyphsGetResponse](#fontglyphsgetresponse) | client | - | `@since(26)` `@category(gfx)` |
+| 0x9B97 | FontGlyphsGet | `perlin_font_glyphs_get` | [FontGlyphsGetRequest](#fontglyphsgetrequest) | [FontGlyphsGetResponse](#fontglyphsgetresponse) | client | - | Glyphs and line height of a font `@since(26)` `@category(gfx)` |
 | 0x9B98 | PackTextureUse | `perlin_pack_texture_use` | [PackTextureUseRequest](#packtextureuserequest) | [PackTextureUseResponse](#packtextureuseresponse) | client | - | Texture of the active packs as a gfx texture. It follows pack changes `@since(26)` `@category(gfx)` |
 | 0x9B99 | ItemIconsDraw | `perlin_item_icons_draw` | [ItemIconsDrawRequest](#itemiconsdrawrequest) | - | client | - | Items as the game draws them, 3D blocks and glint included, in GUI pixels. An empty list clears them `@since(26)` `@category(gfx)` `@hot` |
 | 0x9B9A | DollSet | `perlin_doll_set` | [DollSetRequest](#dollsetrequest) | - | client | - | Draw an actor into a rectangle of the screen. At most 16 per plugin `@since(26)` `@category(render)` `@hot` |
-| 0x9B9B | DollClear | `perlin_doll_clear` | [DollClearRequest](#dollclearrequest) | - | client | - | `@since(26)` `@category(render)` |
+| 0x9B9B | DollClear | `perlin_doll_clear` | [DollClearRequest](#dollclearrequest) | - | client | - | Remove a player doll `@since(26)` `@category(render)` |
 | 0x9B9C | NativeDollSet | `perlin_native_doll_set` | [NativeDollSetRequest](#nativedollsetrequest) | - | client | - | The paper doll of the HUD `@since(26)` `@category(ui)` |
 | 0x9B9D | FrameCapture | `perlin_frame_capture` | [FrameCaptureRequest](#framecapturerequest) | - | client | Gpu | Copy a coming frame; the FrameCaptured event brings it. Zero size keeps the framebuffer size `@since(26)` `@category(gfx)` |
 | 0x9BA0 | ScreenTransitionSet | `perlin_screen_transition_set` | [ScreenTransitionSetRequest](#screentransitionsetrequest) | - | client | Control | Entrance and exit animation of native screens. Zero times remove it `@since(26)` `@category(ui)` |
 | 0x9BA1 | ScreenViewSet | `perlin_screen_view_set` | [ScreenViewSetRequest](#screenviewsetrequest) | - | client | Control | Opacity and placement of the open screen, player model and items included `@since(26)` `@category(ui)` `@hot` |
 | 0x9BA2 | ScreenWidgetsGet | `perlin_screen_widgets_get` | - | [ScreenWidgetsGetResponse](#screenwidgetsgetresponse) | client | Control | Interactive widgets of the open screen; typed text is left out `@since(26)` `@category(ui)` |
-| 0x9BA3 | ScreenWidgetPress | `perlin_screen_widget_press` | [ScreenWidgetPressRequest](#screenwidgetpressrequest) | - | client | Control | `@since(26)` `@category(ui)` |
+| 0x9BA3 | ScreenWidgetPress | `perlin_screen_widget_press` | [ScreenWidgetPressRequest](#screenwidgetpressrequest) | - | client | Control | Press a widget of the open screen `@since(26)` `@category(ui)` |
 | 0x9BA4 | ScreenClose | `perlin_screen_close` | - | - | client | Control | Close the open native screen the way Escape does `@since(26)` `@category(ui)` |
 | 0x9BA5 | ScreenRouteOpen | `perlin_screen_route_open` | [ScreenRouteOpenRequest](#screenrouteopenrequest) | [ScreenRouteOpenResponse](#screenrouteopenresponse) | client | Control | servers, worlds, settings, settings/video, packs, skins, mods and other pages from ScreenRoutes `@since(26)` `@category(ui)` |
-| 0x9BA6 | ScreenRoutes | `perlin_screen_routes` | - | [ScreenRoutesResponse](#screenroutesresponse) | client | - | `@since(26)` `@category(ui)` |
+| 0x9BA6 | ScreenRoutes | `perlin_screen_routes` | - | [ScreenRoutesResponse](#screenroutesresponse) | client | - | Screens that are open `@since(26)` `@category(ui)` |
 | 0x9BA7 | WindowDrag | `perlin_window_drag` | [WindowDragRequest](#windowdragrequest) | - | client | - | Area of a plugin screen that drags the window with this id; releases and touch are followed by the client. Zero width removes it `@since(26)` `@category(ui)` |
-| 0x9BA8 | WindowDragGet | `perlin_window_drag_get` | [WindowDragGetRequest](#windowdraggetrequest) | [WindowDragGetResponse](#windowdraggetresponse) | client | - | `@since(26)` `@category(ui)` |
+| 0x9BA8 | WindowDragGet | `perlin_window_drag_get` | [WindowDragGetRequest](#windowdraggetrequest) | [WindowDragGetResponse](#windowdraggetresponse) | client | - | Movement of a window drag `@since(26)` `@category(ui)` |
 | 0x9BA9 | JsonUiPatch | `perlin_json_ui_patch` | [JsonUiPatchRequest](#jsonuipatchrequest) | - | client | Control | Lay a JSON UI definition over the active packs, with the rules of pack UI files. Empty json removes it `@since(26)` `@category(ui)` |
 | 0x9BAA | JsonUiBindingSet | `perlin_json_ui_binding_set` | [JsonUiBindingSetRequest](#jsonuibindingsetrequest) | - | client | Control | Value for a binding name used by JsonUiPatch `@since(26)` `@category(ui)` `@hot` |
 | 0x9BB0 | SkyStyleSet | `perlin_sky_style_set` | [SkyStyleSetRequest](#skystylesetrequest) | - | client | - | Only the chosen fields change `@since(26)` `@category(render)` |
-| 0x9BB1 | LiquidStyleSet | `perlin_liquid_style_set` | [LiquidStyleSetRequest](#liquidstylesetrequest) | - | client | - | `@since(26)` `@category(render)` |
-| 0x9BB2 | FoliageStyleSet | `perlin_foliage_style_set` | [FoliageStyleSetRequest](#foliagestylesetrequest) | - | client | - | `@since(26)` `@category(render)` |
-| 0x9BB3 | AmbientDustSet | `perlin_ambient_dust_set` | [AmbientDustSetRequest](#ambientdustsetrequest) | - | client | - | `@since(26)` `@category(render)` |
+| 0x9BB1 | LiquidStyleSet | `perlin_liquid_style_set` | [LiquidStyleSetRequest](#liquidstylesetrequest) | - | client | - | Style water or lava `@since(26)` `@category(render)` |
+| 0x9BB2 | FoliageStyleSet | `perlin_foliage_style_set` | [FoliageStyleSetRequest](#foliagestylesetrequest) | - | client | - | Style leaves and plants `@since(26)` `@category(render)` |
+| 0x9BB3 | AmbientDustSet | `perlin_ambient_dust_set` | [AmbientDustSetRequest](#ambientdustsetrequest) | - | client | - | Add drifting particles around the player `@since(26)` `@category(render)` |
 | 0x9BB4 | FogStateGet | `perlin_fog_state_get` | - | [FogState](#fogstate) | client | - | Fog of the last frame before overrides of plugins `@since(26)` `@category(render)` |
 | 0x9BB5 | FogDensitySet | `perlin_fog_density_set` | [FogDensitySetRequest](#fogdensitysetrequest) | - | client | - | Multiply the fog of the game; height adds ground fog up to that level, 0 adds none `@since(26)` `@category(render)` |
-| 0x9BB6 | ColorGradeSet | `perlin_color_grade_set` | [ColorGradeSetRequest](#colorgradesetrequest) | - | client | - | `@since(26)` `@category(render)` |
+| 0x9BB6 | ColorGradeSet | `perlin_color_grade_set` | [ColorGradeSetRequest](#colorgradesetrequest) | - | client | - | Grade the colours of the world `@since(26)` `@category(render)` |
 | 0x9BB7 | BlockTintSet | `perlin_block_tint_set` | [BlockTintSetRequest](#blocktintsetrequest) | - | client | - | Colour multiplied with blocks by name, custom blocks included. Replaces the previous list `@since(26)` `@category(render)` |
-| 0x9BB8 | LightmapSet | `perlin_lightmap_set` | [LightmapSetRequest](#lightmapsetrequest) | - | client | - | `@since(26)` `@category(render)` |
+| 0x9BB8 | LightmapSet | `perlin_lightmap_set` | [LightmapSetRequest](#lightmapsetrequest) | - | client | - | Replace the lightmap `@since(26)` `@category(render)` |
 | 0x9BC0 | RenderSwitchesSet | `perlin_render_switches_set` | [RenderSwitchesSetRequest](#renderswitchessetrequest) | - | client | - | Something is drawn only when no plugin turned it off. The defaults clear it `@since(26)` `@category(render)` |
 | 0x9BC1 | RenderLimitsSet | `perlin_render_limits_set` | [RenderLimitsSetRequest](#renderlimitssetrequest) | - | client | - | The defaults clear it `@since(26)` `@category(render)` |
 | 0x9BC2 | ParticleFilterSet | `perlin_particle_filter_set` | [ParticleFilterSetRequest](#particlefiltersetrequest) | - | client | - | Particle effects by name; * is the default for the rest and for bursts without a name `@since(26)` `@category(render)` |
 | 0x9BC3 | ActorFilterSet | `perlin_actor_filter_set` | [ActorFilterSetRequest](#actorfiltersetrequest) | - | client | - | Not drawn; they still exist and can be hit `@since(26)` `@category(render)` |
-| 0x9BC4 | HandAxesSet | `perlin_hand_axes_set` | [HandAxesSetRequest](#handaxessetrequest) | - | client | - | `@since(26)` `@category(render)` |
+| 0x9BC4 | HandAxesSet | `perlin_hand_axes_set` | [HandAxesSetRequest](#handaxessetrequest) | - | client | - | Move and rotate the hands axis by axis `@since(26)` `@category(render)` |
 | 0x9BC5 | HandUsePoseSet | `perlin_hand_use_pose_set` | [HandUsePoseSetRequest](#handuseposesetrequest) | - | client | - | Pose of a used item in first and third person. active holds the pose without using the item `@since(26)` `@category(render)` |
 | 0x9BC6 | GlintStyleSet | `perlin_glint_style_set` | [GlintStyleSetRequest](#glintstylesetrequest) | - | client | - | Separate glint colours for the world, the UI and armor `@since(26)` `@category(render)` |
-| 0x9BC7 | ActorMaterialSet | `perlin_actor_material_set` | [ActorMaterialSetRequest](#actormaterialsetrequest) | - | client | - | `@since(26)` `@category(render)` |
-| 0x9BC8 | ActorMaterialClear | `perlin_actor_material_clear` | [ActorMaterialClearRequest](#actormaterialclearrequest) | - | client | - | `@since(26)` `@category(render)` |
-| 0x9BC9 | NameTagSet | `perlin_name_tag_set` | [NameTagSetRequest](#nametagsetrequest) | - | client | - | `@since(26)` `@category(render)` |
-| 0x9BCA | WorldTextSet | `perlin_world_text_set` | [WorldTextSetRequest](#worldtextsetrequest) | - | client | - | `@since(26)` `@category(render)` `@hot` |
-| 0x9BCB | WorldItemSet | `perlin_world_item_set` | [WorldItemSetRequest](#worlditemsetrequest) | - | client | - | `@since(26)` `@category(render)` `@hot` |
+| 0x9BC7 | ActorMaterialSet | `perlin_actor_material_set` | [ActorMaterialSetRequest](#actormaterialsetrequest) | - | client | - | Outline, tint, retexture or fade an actor `@since(26)` `@category(render)` |
+| 0x9BC8 | ActorMaterialClear | `perlin_actor_material_clear` | [ActorMaterialClearRequest](#actormaterialclearrequest) | - | client | - | Remove an actor material `@since(26)` `@category(render)` |
+| 0x9BC9 | NameTagSet | `perlin_name_tag_set` | [NameTagSetRequest](#nametagsetrequest) | - | client | - | Change or hide a name tag `@since(26)` `@category(render)` |
+| 0x9BCA | WorldTextSet | `perlin_world_text_set` | [WorldTextSetRequest](#worldtextsetrequest) | - | client | - | Draw text in the world `@since(26)` `@category(render)` `@hot` |
+| 0x9BCB | WorldItemSet | `perlin_world_item_set` | [WorldItemSetRequest](#worlditemsetrequest) | - | client | - | Draw an item in the world `@since(26)` `@category(render)` `@hot` |
 | 0x9BCC | WorldPieceClear | `perlin_world_piece_clear` | [WorldPieceClearRequest](#worldpiececlearrequest) | - | client | - | Remove a WorldText or WorldItem. Empty removes all of this plugin `@since(26)` `@category(render)` |
 | 0x9BCD | GhostBlocksSet | `perlin_ghost_blocks_set` | [GhostBlocksSetRequest](#ghostblockssetrequest) | - | client | - | Translucent block models without collision, for schematics and placement previews. Empty removes them `@since(26)` `@category(render)` |
 | 0x9BCE | BlockHighlightSet | `perlin_block_highlight_set` | [BlockHighlightSetRequest](#blockhighlightsetrequest) | - | client | - | Outline loaded blocks by name; the client keeps the list current. Empty names removes it `@since(26)` `@category(render)` |
 | 0x9BCF | ItemPhysicsTune | `perlin_item_physics_tune` | [ItemPhysicsTuneRequest](#itemphysicstunerequest) | - | client | - | Added to ItemPhysicsOverride `@since(26)` `@category(render)` |
-| 0x9BD0 | ActorCapeSet | `perlin_actor_cape_set` | [ActorCapeSetRequest](#actorcapesetrequest) | - | client | - | `@since(26)` `@category(render)` |
-| 0x9BD1 | ActorArmorSet | `perlin_actor_armor_set` | [ActorArmorSetRequest](#actorarmorsetrequest) | - | client | - | `@since(26)` `@category(render)` |
-| 0x9BD2 | CullViewGet | `perlin_cull_view_get` | - | [CullView](#cullview) | client | - | `@since(27)` `@category(render)` `@hot` |
+| 0x9BD0 | ActorCapeSet | `perlin_actor_cape_set` | [ActorCapeSetRequest](#actorcapesetrequest) | - | client | - | Show a cape or elytra texture on a player `@since(26)` `@category(render)` |
+| 0x9BD1 | ActorArmorSet | `perlin_actor_armor_set` | [ActorArmorSetRequest](#actorarmorsetrequest) | - | client | - | Hide or fade worn armor `@since(26)` `@category(render)` |
+| 0x9BD2 | CullViewGet | `perlin_cull_view_get` | - | [CullView](#cullview) | client | - | Camera position, frustum planes and render distance `@since(27)` `@category(render)` `@hot` |
 | 0x9BD3 | CullActorsGet | `perlin_cull_actors_get` | [CullActorsGetRequest](#cullactorsgetrequest) | [CullActorsGetResponse](#cullactorsgetresponse) | client | - | Nearest first, without the local player `@since(27)` `@category(render)` `@hot` |
 | 0x9BD4 | CullBoxesTest | `perlin_cull_boxes_test` | [CullBoxesTestRequest](#cullboxestestrequest) | [CullBoxesTestResponse](#cullboxestestresponse) | client | - | Occlusion asks whether full opaque blocks hide every tested point of the box from the camera. A box around the camera is visible `@since(27)` `@category(render)` `@hot` |
 | 0x9BD5 | CullActorsSet | `perlin_cull_actors_set` | [CullActorsSetRequest](#cullactorssetrequest) | - | client | - | Leave actors out of the picture, shadows included. They still move, are heard and can be hit. Replaces the previous list `@since(27)` `@category(render)` `@hot` |
@@ -685,161 +685,161 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x9BD7 | CullBlockEntitiesSet | `perlin_cull_block_entities_set` | [CullBlockEntitiesSetRequest](#cullblockentitiessetrequest) | - | client | - | Replaces the previous list `@since(27)` `@category(render)` |
 | 0x9BD8 | CullSectionsGet | `perlin_cull_sections_get` | [CullSectionsGetRequest](#cullsectionsgetrequest) | [CullSectionsGetResponse](#cullsectionsgetresponse) | client | - | Meshed terrain sections, nearest first `@since(27)` `@category(render)` |
 | 0x9BD9 | CullSectionsSet | `perlin_cull_sections_set` | [CullSectionsSetRequest](#cullsectionssetrequest) | - | client | - | Leave terrain sections out of the picture. Collision and actors stay. Replaces the previous list `@since(27)` `@category(render)` |
-| 0x9BDA | CullStatsGet | `perlin_cull_stats_get` | - | [CullStats](#cullstats) | client | - | `@since(27)` `@category(render)` `@hot` |
-| 0x9BE0 | ActorDetailsGet | `perlin_actor_details_get` | [ActorDetailsGetRequest](#actordetailsgetrequest) | [ActorDetails](#actordetails) | client | - | `@since(26)` `@category(entity)` |
+| 0x9BDA | CullStatsGet | `perlin_cull_stats_get` | - | [CullStats](#cullstats) | client | - | How many actors, block entities and sections are drawn and hidden `@since(27)` `@category(render)` `@hot` |
+| 0x9BE0 | ActorDetailsGet | `perlin_actor_details_get` | [ActorDetailsGetRequest](#actordetailsgetrequest) | [ActorDetails](#actordetails) | client | - | Health, effects, size, vehicle and state of an actor `@since(26)` `@category(entity)` |
 | 0x9BE1 | ActorHistoryGet | `perlin_actor_history_get` | [ActorHistoryGetRequest](#actorhistorygetrequest) | [ActorHistoryGetResponse](#actorhistorygetresponse) | client | - | Positions the server sent, newest first, before interpolation `@since(26)` `@category(entity)` |
 | 0x9BE2 | ActorHurtShow | `perlin_actor_hurt_show` | [ActorHurtShowRequest](#actorhurtshowrequest) | - | client | - | Play the hurt flash. Nothing is sent and health stays `@since(26)` `@category(entity)` |
 | 0x9BE3 | ActorCritShow | `perlin_actor_crit_show` | [ActorCritShowRequest](#actorcritshowrequest) | - | client | - | Particles of a critical or enchanted hit `@since(26)` `@category(entity)` |
 | 0x9BE4 | HurtFlashTune | `perlin_hurt_flash_tune` | [HurtFlashTuneRequest](#hurtflashtunerequest) | - | client | - | Zero duration restores the default `@since(26)` `@category(render)` |
 | 0x9BE5 | SoundStartingEdit | `perlin_sound_starting_edit` | [SoundStartingEditRequest](#soundstartingeditrequest) | - | client | - | Inside SoundStarting: change this one sound. An empty name keeps it `@since(26)` `@category(audio)` |
-| 0x9BF0 | MovementRulesGet | `perlin_movement_rules_get` | - | [MovementRules](#movementrules) | client | - | `@since(26)` `@category(player)` |
-| 0x9BF1 | MovementRulesSet | `perlin_movement_rules_set` | [MovementRulesSetRequest](#movementrulessetrequest) | - | client | Control | `@since(26)` `@category(player)` |
+| 0x9BF0 | MovementRulesGet | `perlin_movement_rules_get` | - | [MovementRules](#movementrules) | client | - | Speeds, gravity and other values of the movement prediction `@since(26)` `@category(player)` |
+| 0x9BF1 | MovementRulesSet | `perlin_movement_rules_set` | [MovementRulesSetRequest](#movementrulessetrequest) | - | client | Control | Change values of the movement prediction for some ticks `@since(26)` `@category(player)` |
 | 0x9BF2 | MovementPredict | `perlin_movement_predict` | [MovementPredictRequest](#movementpredictrequest) | [MovementPredictResponse](#movementpredictresponse) | client | - | Simulate the coming steps without moving the player `@since(26)` `@category(player)` |
 | 0x9BF3 | TrajectoryPredict | `perlin_trajectory_predict` | [TrajectoryPredictRequest](#trajectorypredictrequest) | [TrajectoryPredictResponse](#trajectorypredictresponse) | client | - | Path of a projectile thrown now with this item `@since(26)` `@category(world)` |
-| 0x9BF4 | InteractionStateGet | `perlin_interaction_state_get` | - | [InteractionStateGetResponse](#interactionstategetresponse) | client | - | `@since(26)` `@category(player)` |
-| 0x9BF5 | ItemCooldownGet | `perlin_item_cooldown_get` | [ItemCooldownGetRequest](#itemcooldowngetrequest) | [ItemCooldownGetResponse](#itemcooldowngetresponse) | client | - | `@since(26)` `@category(player)` |
+| 0x9BF4 | InteractionStateGet | `perlin_interaction_state_get` | - | [InteractionStateGetResponse](#interactionstategetresponse) | client | - | Cooldowns, reach and item use of the player `@since(26)` `@category(player)` |
+| 0x9BF5 | ItemCooldownGet | `perlin_item_cooldown_get` | [ItemCooldownGetRequest](#itemcooldowngetrequest) | [ItemCooldownGetResponse](#itemcooldowngetresponse) | client | - | Cooldown of an item `@since(26)` `@category(player)` |
 | 0x9C00 | PackDetailsGet | `perlin_pack_details_get` | [PackDetailsGetRequest](#packdetailsgetrequest) | [PackDetailsGetResponse](#packdetailsgetresponse) | client | - | Active packs, highest first, or everything installed `@since(26)` `@category(resources)` |
-| 0x9C01 | PackIconGet | `perlin_pack_icon_get` | [PackIconGetRequest](#packicongetrequest) | [PixelImage](#pixelimage) | client | - | `@since(26)` `@category(resources)` |
+| 0x9C01 | PackIconGet | `perlin_pack_icon_get` | [PackIconGetRequest](#packicongetrequest) | [PixelImage](#pixelimage) | client | - | Icon of a resource pack `@since(26)` `@category(resources)` |
 | 0x9C02 | PackFileRead | `perlin_pack_file_read` | [PackFileReadRequest](#packfilereadrequest) | [PackFileReadResponse](#packfilereadresponse) | client | Files | File as resolved through the active stack `@since(26)` `@category(resources)` |
 | 0x9C03 | PackScreenOpen | `perlin_pack_screen_open` | [PackScreenOpenRequest](#packscreenopenrequest) | - | client | - | Settings of a pack, also inside a world `@since(26)` `@category(resources)` |
-| 0x9C04 | OptionInfoGet | `perlin_option_info_get` | - | [OptionInfoGetResponse](#optioninfogetresponse) | client | - | `@since(26)` `@category(options)` |
+| 0x9C04 | OptionInfoGet | `perlin_option_info_get` | - | [OptionInfoGetResponse](#optioninfogetresponse) | client | - | Every option with its type, range and value `@since(26)` `@category(options)` |
 | 0x9C05 | OptionOverride | `perlin_option_override` | [OptionOverrideRequest](#optionoverriderequest) | - | client | Control | Use another value without saving it. Empty value ends it. Covers volumes, skins3d and FOV `@since(26)` `@category(options)` |
-| 0x9C06 | ServerListGet | `perlin_server_list_get` | - | [ServerListGetResponse](#serverlistgetresponse) | client | Control | `@since(26)` `@category(network)` |
-| 0x9C07 | ServerListSet | `perlin_server_list_set` | [ServerListSetRequest](#serverlistsetrequest) | [ServerListSetResponse](#serverlistsetresponse) | client | Control | `@since(26)` `@category(network)` |
-| 0x9C08 | SkinDetailsGet | `perlin_skin_details_get` | [SkinDetailsGetRequest](#skindetailsgetrequest) | [SkinDetails](#skindetails) | client | - | `@since(26)` `@category(entity)` |
-| 0x9C09 | SkinImageGet | `perlin_skin_image_get` | [SkinImageGetRequest](#skinimagegetrequest) | [PixelImage](#pixelimage) | client | - | `@since(26)` `@category(entity)` |
+| 0x9C06 | ServerListGet | `perlin_server_list_get` | - | [ServerListGetResponse](#serverlistgetresponse) | client | Control | Saved servers `@since(26)` `@category(network)` |
+| 0x9C07 | ServerListSet | `perlin_server_list_set` | [ServerListSetRequest](#serverlistsetrequest) | [ServerListSetResponse](#serverlistsetresponse) | client | Control | Add, change or remove a saved server `@since(26)` `@category(network)` |
+| 0x9C08 | SkinDetailsGet | `perlin_skin_details_get` | [SkinDetailsGetRequest](#skindetailsgetrequest) | [SkinDetails](#skindetails) | client | - | Model, cape and size of a player's skin `@since(26)` `@category(entity)` |
+| 0x9C09 | SkinImageGet | `perlin_skin_image_get` | [SkinImageGetRequest](#skinimagegetrequest) | [PixelImage](#pixelimage) | client | - | Pixels of a skin or cape `@since(26)` `@category(entity)` |
 | 0x9C0A | TabListStyleSet | `perlin_tab_list_style_set` | [TabListStyleSetRequest](#tabliststylesetrequest) | - | client | - | Empty text and 0 columns keep what the server sent. faces false hides the faces `@since(26)` `@category(ui)` |
-| 0x9C10 | SystemInfoGet | `perlin_system_info_get` | - | [SystemInfo](#systeminfo) | client | - | `@since(26)` `@category(core)` |
+| 0x9C10 | SystemInfoGet | `perlin_system_info_get` | - | [SystemInfo](#systeminfo) | client | - | System, processor, memory and graphics load `@since(26)` `@category(core)` |
 | 0x9C11 | MediaStateGet | `perlin_media_state_get` | - | [MediaState](#mediastate) | client | Control | Player of the operating system. Needs Control because it tells what the user listens to `@since(26)` `@category(audio)` |
-| 0x9C12 | MediaCoverGet | `perlin_media_cover_get` | [MediaCoverGetRequest](#mediacovergetrequest) | [PixelImage](#pixelimage) | client | Control | `@since(26)` `@category(audio)` |
-| 0x9C13 | MediaControl | `perlin_media_control` | [MediaControlRequest](#mediacontrolrequest) | - | client | Control | `@since(26)` `@category(audio)` |
-| 0x9C14 | NarratorSay | `perlin_narrator_say` | [NarratorSayRequest](#narratorsayrequest) | - | client | - | `@since(26)` `@category(audio)` |
+| 0x9C12 | MediaCoverGet | `perlin_media_cover_get` | [MediaCoverGetRequest](#mediacovergetrequest) | [PixelImage](#pixelimage) | client | Control | Cover of the music playing on the system `@since(26)` `@category(audio)` |
+| 0x9C13 | MediaControl | `perlin_media_control` | [MediaControlRequest](#mediacontrolrequest) | - | client | Control | Play, pause, skip or seek the music of the system `@since(26)` `@category(audio)` |
+| 0x9C14 | NarratorSay | `perlin_narrator_say` | [NarratorSayRequest](#narratorsayrequest) | - | client | - | Say a text with the narrator `@since(26)` `@category(audio)` |
 | 0x9C15 | NotificationShow | `perlin_notification_show` | [NotificationShowRequest](#notificationshowrequest) | - | client | Control | Desktop notification, only while the window is not focused `@since(26)` `@category(ui)` |
 | 0x9C16 | MusicControl | `perlin_music_control` | [MusicControlRequest](#musiccontrolrequest) | - | client | Control | Play a music definition of the game. Empty stops the music; hold keeps the game from starting its own `@since(26)` `@category(audio)` |
-| 0x9C17 | MusicStateGet | `perlin_music_state_get` | - | [MusicStateGetResponse](#musicstategetresponse) | client | - | `@since(26)` `@category(audio)` |
-| 0x9D00 | ChunkWorkGet | `perlin_chunk_work_get` | - | [ChunkWork](#chunkwork) | client | - | `@since(28)` `@category(render)` `@hot` |
+| 0x9C17 | MusicStateGet | `perlin_music_state_get` | - | [MusicStateGetResponse](#musicstategetresponse) | client | - | Music of the game playing now `@since(26)` `@category(audio)` |
+| 0x9D00 | ChunkWorkGet | `perlin_chunk_work_get` | - | [ChunkWork](#chunkwork) | client | - | Chunk columns waiting, being meshed and being uploaded `@since(28)` `@category(render)` `@hot` |
 | 0x9D01 | ChunkTuneSet | `perlin_chunk_tune_set` | [ChunkTuneSetRequest](#chunktunesetrequest) | - | client | Control | Pace of meshing and uploads. Shown columns around the player are never held back, so block changes there appear at once. The defaults clear it `@since(28)` `@category(render)` |
 | 0x9D02 | ChunkRebuild | `perlin_chunk_rebuild` | [ChunkRebuildRequest](#chunkrebuildrequest) | - | client | Control | Queue a new mesh for loaded columns in view distance; others are ignored. The old mesh stays until the new one is ready `@since(28)` `@category(render)` |
 | 0x9D03 | ActorRatesSet | `perlin_actor_rates_set` | [ActorRatesSetRequest](#actorratessetrequest) | - | client | - | Build the poses of actors less often. They still move smoothly. The lowest matching rate counts, the local player is left alone. Replaces the previous list `@since(28)` `@category(render)` |
-| 0x9D04 | ActorWorkGet | `perlin_actor_work_get` | - | [ActorWork](#actorwork) | client | - | `@since(28)` `@category(render)` `@hot` |
+| 0x9D04 | ActorWorkGet | `perlin_actor_work_get` | - | [ActorWork](#actorwork) | client | - | How many actor poses were built or kept `@since(28)` `@category(render)` `@hot` |
 | 0x9D05 | MemoryTrim | `perlin_memory_trim` | [MemoryTrimRequest](#memorytrimrequest) | - | client | Control | Return free memory to the system. Takes some milliseconds, so use it on a loading screen. At most once in 10 seconds, else Unavailable `@since(28)` `@category(core)` |
 
 ## Events
 
 | Id | Event | Payload | Hosts | Notes |
 |---|---|---|---|---|
-| 1 | Load | - | client, server | `@internal` |
-| 2 | Unload | - | client, server | `@internal` |
-| 3 | Tick | [EventTick](#eventtick) | client, server | `@hot` |
-| 4 | Frame | [EventFrame](#eventframe) | client | `@hot` |
-| 5 | ChatReceived | [EventChat](#eventchat) | client | `@cancellable` |
-| 6 | ChatSending | [EventText](#eventtext) | client | `@cancellable` |
-| 7 | Connected | [EventConnection](#eventconnection) | client |  |
-| 8 | Disconnected | [EventConnection](#eventconnection) | client |  |
-| 9 | Key | [EventKey](#eventkey) | client |  |
-| 10 | Command | [EventCommand](#eventcommand) | client, server | `@internal` |
-| 11 | Damage | [EventDamage](#eventdamage) | client |  |
-| 12 | Death | [EventText](#eventtext) | client |  |
-| 13 | Respawned | - | client |  |
-| 14 | DimensionChanged | [EventDimension](#eventdimension) | client |  |
-| 15 | ScreenChanged | [EventScreen](#eventscreen) | client |  |
-| 16 | SlotChanged | [EventSlot](#eventslot) | client |  |
-| 17 | EntityAdded | [EventEntity](#evententity) | client |  |
-| 18 | EntityRemoved | [EventEntity](#evententity) | client |  |
-| 19 | Sound | [EventSound](#eventsound) | client | `@cancellable` |
-| 20 | HttpResponse | [EventHttp](#eventhttp) | client, server | `@internal` |
-| 21 | Packet | [EventPacket](#eventpacket) | client | `@cancellable` `@hot` |
-| 22 | Title | [EventTitle](#eventtitle) | client | `@cancellable` |
-| 23 | SettingChanged | [EventSettingChanged](#eventsettingchanged) | client |  |
-| 24 | Look | [EventLook](#eventlook) | client | `@hot` `@cancellable` |
-| 25 | MouseMove | [EventMouseMove](#eventmousemove) | client | `@hot` |
-| 26 | MouseButton | [EventMouseButton](#eventmousebutton) | client | `@cancellable` |
-| 27 | MouseWheel | [EventMouseWheel](#eventmousewheel) | client | `@cancellable` |
-| 28 | KeyRaw | [EventKeyRaw](#eventkeyraw) | client | `@cancellable` |
-| 29 | TextInput | [EventText](#eventtext) | client | `@cancellable` |
-| 30 | ScreenRender | [EventScreenRender](#eventscreenrender) | client | `@hot` |
-| 31 | SlotClick | [EventSlotClick](#eventslotclick) | client | `@cancellable` |
-| 32 | Interact | [EventInteract](#eventinteract) | client | `@cancellable` |
-| 33 | ChunkLoaded | [EventChunk](#eventchunk) | client |  |
-| 34 | ChunkUnloaded | [EventChunk](#eventchunk) | client |  |
-| 35 | BlockChanged | [EventBlockChanged](#eventblockchanged) | client, server |  |
-| 36 | ResourcesReloaded | - | client |  |
-| 37 | LevelLoaded | [EventLevel](#eventlevel) | client |  |
-| 38 | LevelUnloaded | - | client |  |
-| 39 | ModsLoaded | - | client, server |  |
-| 40 | ClientStopping | - | client |  |
-| 41 | Toast | [EventToast](#eventtoast) | client | `@cancellable` |
-| 42 | ModMessage | [EventModMessage](#eventmodmessage) | client, server |  |
-| 43 | Tooltip | [EventTooltip](#eventtooltip) | client |  |
-| 44 | ScreenButton | [EventScreenButton](#eventscreenbutton) | client |  |
-| 45 | WindowFocus | [EventWindow](#eventwindow) | client |  |
-| 46 | ServerPing | [EventServerPing](#eventserverping) | client |  |
-| 47 | PlayerJoin | [EventPlayer](#eventplayer) | server |  |
-| 48 | PlayerQuit | [EventPlayer](#eventplayer) | server |  |
-| 49 | PlayerChat | [EventPlayerChat](#eventplayerchat) | server | `@cancellable` |
-| 50 | BlockBreak | [EventPlayerBlock](#eventplayerblock) | server | `@cancellable` |
-| 51 | BlockPlace | [EventPlayerBlock](#eventplayerblock) | server | `@cancellable` |
-| 52 | PlayerDamage | [EventServerDamage](#eventserverdamage) | server | `@cancellable` |
-| 53 | PlayerDeath | [EventServerDeath](#eventserverdeath) | server |  |
-| 54 | PlayerRespawn | [EventPlayer](#eventplayer) | server |  |
-| 55 | PlayerUseBlock | [EventPlayerUse](#eventplayeruse) | server | `@cancellable` |
-| 56 | PlayerAttack | [EventPlayerAttack](#eventplayerattack) | server | `@cancellable` |
-| 57 | EntityDamage | [EventEntityDamage](#evententitydamage) | server | `@cancellable` |
-| 58 | EntityDeath | [EventEntityDeath](#evententitydeath) | server |  |
-| 59 | EntitySpawn | [EventEntitySpawn](#evententityspawn) | server | `@cancellable` |
-| 60 | ItemConsume | [EventItem](#eventitem) | server | `@cancellable` |
-| 61 | GameModeChange | [EventGameModeChange](#eventgamemodechange) | server |  |
-| 62 | FormResponse | [EventFormResponse](#eventformresponse) | server |  |
-| 63 | PlayerMove | [EventPlayerMove](#eventplayermove) | server | `@hot` |
-| 64 | Explosion | [EventExplosion](#eventexplosion) | server | `@cancellable` |
-| 65 | ItemDrop | [EventItem](#eventitem) | server | `@cancellable` |
-| 66 | ItemPickup | [EventItem](#eventitem) | server | `@cancellable` |
-| 67 | ContainerOpen | [EventContainer](#eventcontainer) | server | `@cancellable` |
-| 68 | DimensionChange | [EventPlayerDimension](#eventplayerdimension) | server |  |
-| 69 | ServerCommand | [EventServerCommand](#eventservercommand) | server | `@cancellable` |
-| 70 | PreLogin | [EventPreLogin](#eventprelogin) | server | `@cancellable` |
-| 71 | SocketOpen | [EventSocketOpen](#eventsocketopen) | client, server | `@category(network)` |
-| 72 | SocketData | [EventSocketData](#eventsocketdata) | client, server | `@category(network)` `@hot` |
-| 73 | SocketClose | [EventSocketClose](#eventsocketclose) | client, server | `@category(network)` |
-| 74 | MicData | [EventMicData](#eventmicdata) | client | `@category(audio)` `@hot` |
-| 75 | GpuReadback | [EventGpuReadback](#eventgpureadback) | client | `@category(gpu)` |
+| 1 | Load | - | client, server | Raised once after the module started; register commands, keys and layers here `@internal` |
+| 2 | Unload | - | client, server | Raised before the plugin is stopped or reloaded `@internal` |
+| 3 | Tick | [EventTick](#eventtick) | client, server | Raised 20 times per second `@hot` |
+| 4 | Frame | [EventFrame](#eventframe) | client | Raised before each frame `@hot` |
+| 5 | ChatReceived | [EventChat](#eventchat) | client | A chat line arrived; cancel to hide it `@cancellable` |
+| 6 | ChatSending | [EventText](#eventtext) | client | The player sends a message; cancel to keep it from the server `@cancellable` |
+| 7 | Connected | [EventConnection](#eventconnection) | client | The client joined a server |
+| 8 | Disconnected | [EventConnection](#eventconnection) | client | The client left a server, with the reason |
+| 9 | Key | [EventKey](#eventkey) | client | A key bind of the plugin was pressed or released |
+| 10 | Command | [EventCommand](#eventcommand) | client, server | A command of the plugin was run `@internal` |
+| 11 | Damage | [EventDamage](#eventdamage) | client | The player was hurt |
+| 12 | Death | [EventText](#eventtext) | client | The player died |
+| 13 | Respawned | - | client | The player respawned |
+| 14 | DimensionChanged | [EventDimension](#eventdimension) | client | The player changed dimension |
+| 15 | ScreenChanged | [EventScreen](#eventscreen) | client | Another screen opened or closed |
+| 16 | SlotChanged | [EventSlot](#eventslot) | client | Another hotbar slot was selected, or its item changed |
+| 17 | EntityAdded | [EventEntity](#evententity) | client | An entity appeared |
+| 18 | EntityRemoved | [EventEntity](#evententity) | client | An entity disappeared; only the id is filled |
+| 19 | Sound | [EventSound](#eventsound) | client | A sound is about to play; cancel to silence it `@cancellable` |
+| 20 | HttpResponse | [EventHttp](#eventhttp) | client, server | Answer to an HTTP request `@internal` |
+| 21 | Packet | [EventPacket](#eventpacket) | client | A packet was received or sent `@cancellable` `@hot` |
+| 22 | Title | [EventTitle](#eventtitle) | client | A title, subtitle or action bar arrived `@cancellable` |
+| 23 | SettingChanged | [EventSettingChanged](#eventsettingchanged) | client | A setting of the plugin changed |
+| 24 | Look | [EventLook](#eventlook) | client | The mouse turns the view, with movement state `@hot` `@cancellable` |
+| 25 | MouseMove | [EventMouseMove](#eventmousemove) | client | The mouse moved during a grab `@hot` |
+| 26 | MouseButton | [EventMouseButton](#eventmousebutton) | client | A mouse button was pressed or released `@cancellable` |
+| 27 | MouseWheel | [EventMouseWheel](#eventmousewheel) | client | The wheel turned during a grab `@cancellable` |
+| 28 | KeyRaw | [EventKeyRaw](#eventkeyraw) | client | A key was pressed or released during a grab `@cancellable` |
+| 29 | TextInput | [EventText](#eventtext) | client | Text was typed during a grab `@cancellable` |
+| 30 | ScreenRender | [EventScreenRender](#eventscreenrender) | client | Raised every frame while a screen is open `@hot` |
+| 31 | SlotClick | [EventSlotClick](#eventslotclick) | client | A slot is clicked `@cancellable` |
+| 32 | Interact | [EventInteract](#eventinteract) | client | The player starts breaking, attacks, interacts or uses an item; cancel to stop it `@cancellable` |
+| 33 | ChunkLoaded | [EventChunk](#eventchunk) | client | A chunk arrived |
+| 34 | ChunkUnloaded | [EventChunk](#eventchunk) | client | A chunk was dropped |
+| 35 | BlockChanged | [EventBlockChanged](#eventblockchanged) | client, server | A block changed |
+| 36 | ResourcesReloaded | - | client | The resource packs were loaded again |
+| 37 | LevelLoaded | [EventLevel](#eventlevel) | client | A world was entered |
+| 38 | LevelUnloaded | - | client | A world was left |
+| 39 | ModsLoaded | - | client, server | Every mod is loaded |
+| 40 | ClientStopping | - | client | The game is closing |
+| 41 | Toast | [EventToast](#eventtoast) | client | A toast is about to show `@cancellable` |
+| 42 | ModMessage | [EventModMessage](#eventmodmessage) | client, server | A message of another mod |
+| 43 | Tooltip | [EventTooltip](#eventtooltip) | client | A tooltip is being built; add lines with TooltipAppend |
+| 44 | ScreenButton | [EventScreenButton](#eventscreenbutton) | client | A button of the plugin was pressed |
+| 45 | WindowFocus | [EventWindow](#eventwindow) | client | The window gained or lost focus |
+| 46 | ServerPing | [EventServerPing](#eventserverping) | client | Answer to a server ping |
+| 47 | PlayerJoin | [EventPlayer](#eventplayer) | server | A player joined |
+| 48 | PlayerQuit | [EventPlayer](#eventplayer) | server | A player left |
+| 49 | PlayerChat | [EventPlayerChat](#eventplayerchat) | server | A player sent a message `@cancellable` |
+| 50 | BlockBreak | [EventPlayerBlock](#eventplayerblock) | server | A player breaks a block `@cancellable` |
+| 51 | BlockPlace | [EventPlayerBlock](#eventplayerblock) | server | A player places a block `@cancellable` |
+| 52 | PlayerDamage | [EventServerDamage](#eventserverdamage) | server | A player is hurt; EventAmend changes the amount `@cancellable` |
+| 53 | PlayerDeath | [EventServerDeath](#eventserverdeath) | server | A player died |
+| 54 | PlayerRespawn | [EventPlayer](#eventplayer) | server | A player respawned |
+| 55 | PlayerUseBlock | [EventPlayerUse](#eventplayeruse) | server | A player uses a block `@cancellable` |
+| 56 | PlayerAttack | [EventPlayerAttack](#eventplayerattack) | server | A player attacks an entity `@cancellable` |
+| 57 | EntityDamage | [EventEntityDamage](#evententitydamage) | server | An entity is hurt `@cancellable` |
+| 58 | EntityDeath | [EventEntityDeath](#evententitydeath) | server | An entity died |
+| 59 | EntitySpawn | [EventEntitySpawn](#evententityspawn) | server | An entity is about to spawn `@cancellable` |
+| 60 | ItemConsume | [EventItem](#eventitem) | server | A player eats or drinks an item `@cancellable` |
+| 61 | GameModeChange | [EventGameModeChange](#eventgamemodechange) | server | The game mode of a player changed |
+| 62 | FormResponse | [EventFormResponse](#eventformresponse) | server | A player answered or closed a form |
+| 63 | PlayerMove | [EventPlayerMove](#eventplayermove) | server | A player moved `@hot` |
+| 64 | Explosion | [EventExplosion](#eventexplosion) | server | Something explodes; EventAmend changes the power `@cancellable` |
+| 65 | ItemDrop | [EventItem](#eventitem) | server | A player drops an item `@cancellable` |
+| 66 | ItemPickup | [EventItem](#eventitem) | server | A player picks up an item `@cancellable` |
+| 67 | ContainerOpen | [EventContainer](#eventcontainer) | server | A player opens a container `@cancellable` |
+| 68 | DimensionChange | [EventPlayerDimension](#eventplayerdimension) | server | A player changed dimension |
+| 69 | ServerCommand | [EventServerCommand](#eventservercommand) | server | A command is about to run `@cancellable` |
+| 70 | PreLogin | [EventPreLogin](#eventprelogin) | server | A player tries to join; cancel to refuse `@cancellable` |
+| 71 | SocketOpen | [EventSocketOpen](#eventsocketopen) | client, server | A socket is connected `@category(network)` |
+| 72 | SocketData | [EventSocketData](#eventsocketdata) | client, server | Data arrived on a socket `@category(network)` `@hot` |
+| 73 | SocketClose | [EventSocketClose](#eventsocketclose) | client, server | A socket closed or failed to connect `@category(network)` |
+| 74 | MicData | [EventMicData](#eventmicdata) | client | Samples of the microphone `@category(audio)` `@hot` |
+| 75 | GpuReadback | [EventGpuReadback](#eventgpureadback) | client | Bytes of a GpuBufferRead `@category(gpu)` |
 | 76 | GpuReset | [EventGpuReset](#eventgpureset) | client | the renderer was recreated; every pack, buffer, texture, sampler and pipeline id is void `@category(gpu)` |
 | 77 | ChunkGenerated | [EventChunkGenerated](#eventchunkgenerated) | server | a new chunk is ready; blocks set now become part of it `@since(3)` `@category(world)` |
-| 78 | ModChannel | [EventModChannel](#eventmodchannel) | client, server | `@since(3)` `@category(mods)` |
+| 78 | ModChannel | [EventModChannel](#eventmodchannel) | client, server | A message of the other side of the connection on a mod channel `@since(3)` `@category(mods)` |
 | 79 | ContentAnnounced | [EventContentAnnounced](#eventcontentannounced) | client | the server sent its content list; ContentList has it `@since(3)` `@category(content)` |
-| 80 | ScreenReplaceFrame | [EventScreenReplace](#eventscreenreplace) | client | `@since(4)` `@cancellable` `@hot` `@category(ui)` |
-| 81 | GamepadInput | [EventGamepadInput](#eventgamepadinput) | client | `@since(26)` `@cancellable` `@hot` `@category(input)` |
-| 82 | TouchInput | [EventTouchInput](#eventtouchinput) | client | `@since(26)` `@cancellable` `@hot` `@category(input)` |
+| 80 | ScreenReplaceFrame | [EventScreenReplace](#eventscreenreplace) | client | Frame of a screen the plugin replaces; cancel once the replacement is drawn `@since(4)` `@cancellable` `@hot` `@category(ui)` |
+| 81 | GamepadInput | [EventGamepadInput](#eventgamepadinput) | client | A button or stick of a gamepad changed `@since(26)` `@cancellable` `@hot` `@category(input)` |
+| 82 | TouchInput | [EventTouchInput](#eventtouchinput) | client | A finger touched, moved or left the screen `@since(26)` `@cancellable` `@hot` `@category(input)` |
 | 83 | ContainerContent | [EventContainerContent](#eventcontainercontent) | client | Contents of an opened container arrived `@since(26)` `@category(inventory)` |
-| 84 | ChatLineAdded | [EventChatLine](#eventchatline) | client | `@since(26)` `@category(chat)` |
+| 84 | ChatLineAdded | [EventChatLine](#eventchatline) | client | A line was added to the chat `@since(26)` `@category(chat)` |
 | 85 | ChatClicked | [EventChatClicked](#eventchatclicked) | client | A Plugin part of this plugin was clicked `@since(26)` `@category(chat)` |
-| 86 | ChatInputChanged | [EventChatInput](#eventchatinput) | client | `@since(26)` `@category(chat)` |
-| 87 | CommandSuggest | [EventCommandSuggest](#eventcommandsuggest) | client | `@since(26)` `@category(chat)` |
-| 88 | FrameCaptured | [EventFrameCaptured](#eventframecaptured) | client | `@since(26)` `@category(gfx)` |
+| 86 | ChatInputChanged | [EventChatInput](#eventchatinput) | client | The text of the chat input changed `@since(26)` `@category(chat)` |
+| 87 | CommandSuggest | [EventCommandSuggest](#eventcommandsuggest) | client | The game asks for completions of an argument; answer with CommandSuggestReply `@since(26)` `@category(chat)` |
+| 88 | FrameCaptured | [EventFrameCaptured](#eventframecaptured) | client | Pixels of a captured frame `@since(26)` `@category(gfx)` |
 | 89 | ScreenTransitioned | [EventScreenTransition](#eventscreentransition) | client | A screen starts to open or close `@since(26)` `@category(ui)` |
 | 90 | ActorHurt | [EventActorHurt](#eventactorhurt) | client | Cancel to leave out flash and limb jolt; health is not touched `@since(26)` `@cancellable` `@category(entity)` |
 | 91 | ActorEffectStart | [EventActorEffect](#eventactoreffect) | client | Particles or a level event are about to show `@since(26)` `@cancellable` `@hot` `@category(render)` |
-| 92 | SoundStarting | [EventSoundStarting](#eventsoundstarting) | client | `@since(26)` `@cancellable` `@hot` `@category(audio)` |
+| 92 | SoundStarting | [EventSoundStarting](#eventsoundstarting) | client | A sound is about to start; cancel to silence it `@since(26)` `@cancellable` `@hot` `@category(audio)` |
 | 93 | LocalAttack | [EventLocalAttack](#eventlocalattack) | client | The local player attacked, after the attack was submitted `@since(26)` `@category(entity)` |
-| 94 | PotionChanged | [EventPotion](#eventpotion) | client | `@since(26)` `@category(entity)` |
-| 95 | TotemUsed | [EventTotem](#eventtotem) | client | `@since(26)` `@category(entity)` |
+| 94 | PotionChanged | [EventPotion](#eventpotion) | client | A status effect was added to or removed from an actor `@since(26)` `@category(entity)` |
+| 95 | TotemUsed | [EventTotem](#eventtotem) | client | An actor used a totem of undying `@since(26)` `@category(entity)` |
 | 96 | LocalBlockBroken | [EventLocalBlock](#eventlocalblock) | client | The server may still put it back `@since(26)` `@category(world)` |
-| 97 | LocalBlockPlaced | [EventLocalBlock](#eventlocalblock) | client | `@since(26)` `@category(world)` |
-| 98 | EquipmentChanged | [EventEquipment](#eventequipment) | client | `@since(26)` `@category(entity)` |
-| 99 | PlayerListed | [EventPlayerListed](#eventplayerlisted) | client | `@since(26)` `@category(entity)` |
-| 100 | BossbarChanged | [EventBossbar](#eventbossbar) | client | `@since(26)` `@category(ui)` |
-| 101 | ScoreboardChanged | [EventScoreboard](#eventscoreboard) | client | `@since(26)` `@category(ui)` |
-| 102 | ServerCorrection | [EventCorrection](#eventcorrection) | client | `@since(26)` `@category(player)` |
-| 103 | KnockbackReceived | [EventKnockback](#eventknockback) | client | `@since(26)` `@category(player)` |
-| 104 | OptionChanged | [EventOptionChanged](#eventoptionchanged) | client | `@since(26)` `@category(options)` |
+| 97 | LocalBlockPlaced | [EventLocalBlock](#eventlocalblock) | client | The player placed a block `@since(26)` `@category(world)` |
+| 98 | EquipmentChanged | [EventEquipment](#eventequipment) | client | An actor changed armor or held item `@since(26)` `@category(entity)` |
+| 99 | PlayerListed | [EventPlayerListed](#eventplayerlisted) | client | A player was added to or removed from the player list `@since(26)` `@category(entity)` |
+| 100 | BossbarChanged | [EventBossbar](#eventbossbar) | client | A boss bar changed or was removed `@since(26)` `@category(ui)` |
+| 101 | ScoreboardChanged | [EventScoreboard](#eventscoreboard) | client | The sidebar shows another objective or title `@since(26)` `@category(ui)` |
+| 102 | ServerCorrection | [EventCorrection](#eventcorrection) | client | The server corrected the position of the player `@since(26)` `@category(player)` |
+| 103 | KnockbackReceived | [EventKnockback](#eventknockback) | client | The server pushed the player `@since(26)` `@category(player)` |
+| 104 | OptionChanged | [EventOptionChanged](#eventoptionchanged) | client | An option of the game changed `@since(26)` `@category(options)` |
 | 105 | MediaChanged | [MediaState](#mediastate) | client | Only for plugins with Control `@since(26)` `@category(audio)` |
 | 110 | BeforeHandTick | [EventTick](#eventtick) | client | Before local hand simulation reads the view model settings. `@since(10)` `@category(render)` `@hot` |
 | 111 | AfterHandTick | [EventTick](#eventtick) | client | After hand simulation. HandState now reports the latest pose. `@since(10)` `@category(render)` `@hot` |
 | 116 | AsyncTask | [AsyncWork](#asyncwork) | client | Deferred guest work on the plugin worker, serialized with other callbacks. Same host restrictions as asynchronous Frame. `@since(10)` `@category(mods)` |
 | 117 | ItemUse | [EventItemUse](#eventitemuse) | server | Validated item use in air or on a block before the default behavior `@since(10)` `@category(content)` `@cancellable` |
 | 118 | ContentActors | [EventContentActors](#eventcontentactors) | server | Snapshots of living mod actors every four ticks, dispatched in batches of at most 128. Use actor traits and navigation to implement behavior `@since(10)` `@category(entity)` |
-| 119 | PluginBusMessage | [EventPluginBusMessage](#eventpluginbusmessage) | client, server | `@since(22)` `@category(core)` |
-| 120 | ProjectileHit | [EventProjectileHit](#eventprojectilehit) | server | `@since(23)` `@category(world)` |
+| 119 | PluginBusMessage | [EventPluginBusMessage](#eventpluginbusmessage) | client, server | A message on a topic the plugin subscribed to `@since(22)` `@category(core)` |
+| 120 | ProjectileHit | [EventProjectileHit](#eventprojectilehit) | server | A custom projectile hit a block or an entity `@since(23)` `@category(world)` |
 | 121 | PacketIntercept | [EventPacketIntercept](#eventpacketintercept) | client | Raised synchronously before a chosen packet is delivered. Cancel drops it. Keep the handler short `@since(26)` `@cancellable` `@hot` `@category(network)` |
 | 122 | PacketRuleHit | [EventPacketRuleHit](#eventpacketrulehit) | client | Raised on the plugin pump, at most once per rule and tick `@since(26)` `@hot` `@category(network)` |
 | 123 | LocalFormAnswer | [EventLocalForm](#eventlocalform) | client | Only for the plugin that opened the form `@since(26)` `@category(ui)` |

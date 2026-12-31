@@ -92,16 +92,16 @@ struct EventModChannel @since(3) {
     body: bytes;
 }
 
-op ContentEntityRegister = 0x7100 @since(3) @hosts(server) @permission(World) @category(content) ContentEntity;
-op ContentItemRegister = 0x7101 @since(3) @hosts(server) @permission(World) @category(content) ContentItem;
-op ContentBlockRegister = 0x7102 @since(3) @hosts(server) @permission(World) @category(content) ContentBlock;
-op ContentBiomeRegister = 0x7103 @since(3) @hosts(server) @permission(World) @category(content) ContentBiome;
-op ContentUnregister = 0x7104 @since(3) @hosts(server) @permission(World) @category(content) (kind: string, id: string);
+op ContentEntityRegister = 0x7100 @since(3) @hosts(server) @permission(World) @category(content) ContentEntity @doc("Register a custom entity");
+op ContentItemRegister = 0x7101 @since(3) @hosts(server) @permission(World) @category(content) ContentItem @doc("Register a custom item");
+op ContentBlockRegister = 0x7102 @since(3) @hosts(server) @permission(World) @category(content) ContentBlock @doc("Register a custom block");
+op ContentBiomeRegister = 0x7103 @since(3) @hosts(server) @permission(World) @category(content) ContentBiome @doc("Register a custom biome");
+op ContentUnregister = 0x7104 @since(3) @hosts(server) @permission(World) @category(content) (kind: string, id: string) @doc("Remove a registration of the plugin");
 op ContentList = 0x7105 @since(3) @hosts(client, server) @category(content) -> (entries: list<ContentEntry>) @doc("server: everything registered; client: what the server announced");
 op ModChannelSend = 0x7106 @since(3) @hosts(client, server) @category(mods) ModChannelMessage @doc("to the client mods of a player (server) or to the server mods (client), over the game connection");
 
 event ChunkGenerated = 77 @since(3) @hosts(server) @category(world) EventChunkGenerated @doc("a new chunk is ready; blocks set now become part of it");
-event ModChannel = 78 @since(3) @hosts(client, server) @category(mods) EventModChannel;
+event ModChannel = 78 @since(3) @hosts(client, server) @category(mods) EventModChannel @doc("A message of the other side of the connection on a mod channel");
 struct EventContentAnnounced @since(3) { count: u32 = 0 @doc("entries in ContentList"); }
 
 event ContentAnnounced = 79 @since(3) @hosts(client) @category(content) @doc("the server sent its content list; ContentList has it") EventContentAnnounced;

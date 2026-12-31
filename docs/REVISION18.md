@@ -1,6 +1,6 @@
 # Revision 18 client operations
 
-Use the matching [schema](../api/99_rev18.papi) and [generated call reference](API.md). Read [coverage and remaining gaps](CLIENT-COVERAGE.md) for platform and authority limits.
+Use the matching [schema](../api/99_rev18.papi) and [generated call reference](API.md). Read [what plugins cannot do](CLIENT-COVERAGE.md) for the limits.
 
 | Operation | ID | Additional permission |
 | --- | --- | --- |
