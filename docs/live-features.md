@@ -88,4 +88,4 @@ perlin::live::slot_overlay("cooldown", 1, "", 0.4f, 0xFFFFFFFF, 0x66000000);
 
 ## Post effects
 
-`Op::PostEffect` sets brightness, contrast, saturation, gamma, a tint, vignette, blur, grayscale and invert of the picture. Ask `Op::PostEffectAvailable` first: Java shader packs and some graphics APIs cannot apply it. [Subsystem extensions](EXTENSIONS.md#rendering-and-resources) has an example. Since revision 22, `PostEffectSet` keeps several named passes in order, see [Revision 22](REVISION22.md).
+`Op::PostEffect` sets brightness, contrast, saturation, gamma, a tint, vignette, blur, grayscale and invert of the picture. Ask `Op::PostEffectAvailable` first: Java shader packs and some graphics APIs cannot apply it. [Subsystem extensions](EXTENSIONS.md#rendering-and-resources) has an example. Since revision 22, `PostEffectSet` keeps several named passes in order, see [Revision 22](revisions/REVISION22.md).

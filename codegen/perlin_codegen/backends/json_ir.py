@@ -1,6 +1,5 @@
 import json
 
-from ..model import TypeRef
 
 def ref(r):
     if r is None:
@@ -19,8 +18,8 @@ def lit(v):
 def tags(ts):
     return [{'name': t.name, 'args': list(t.args)} for t in ts]
 
-def generate(api):
-    doc = {
+def document(api):
+    return {
         'api': api.name,
         'version': api.version,
         'tags': [{'name': t.name, 'params': t.params, 'targets': t.targets, 'doc': t.doc()} for t in api.tags.values()],
@@ -36,4 +35,7 @@ def generate(api):
         'events': [{'name': e.name, 'id': e.id, 'payload': ref(e.payload), 'hosts': e.hosts, 'tags': tags(e.tags)}
                    for e in sorted(api.events, key=lambda e: e.id)],
     }
-    return {'api/perlin_api.json': json.dumps(doc, indent=1, default=str) + '\n'}
+
+
+def generate(api):
+    return {'api/perlin_api.json': json.dumps(document(api), indent=1, default=str) + '\n'}

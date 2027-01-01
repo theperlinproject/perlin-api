@@ -2,7 +2,7 @@
 
 ## Manifest
 
-The manifest is `manifest.json` in the folder of the mod, or `name.json` next to a loose `name.wasm`. It is optional and also holds the `settings`, see [Settings](settings.md):
+The manifest is `manifest.json` in the folder of the mod, or `name.json` next to a loose `name.wasm`, `name.lua` or `name.luau`. It is optional and also holds the `settings`, see [Settings](settings.md):
 
 ```json
 {
@@ -17,7 +17,7 @@ The manifest is `manifest.json` in the folder of the mod, or `name.json` next to
 }
 ```
 
-`pack_icon.png` or `icon.png` in the folder, or `name.png` next to a loose `.wasm`, is the icon in the Mods screen. `main` names the `.wasm` when there are several. `dependencies` lists mods that must load first, see [Revision 10](REVISION10.md#load-dependencies).
+`pack_icon.png` or `icon.png` in the folder, or `name.png` next to a loose `.wasm`, is the icon in the Mods screen. `main` names the `.wasm` when there are several. `dependencies` lists mods that must load first, see [Revision 10](revisions/REVISION10.md#load-dependencies).
 
 ### Auto-update (`update_url` / `update`)
 

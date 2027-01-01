@@ -1,0 +1,21 @@
+include_guard(GLOBAL)
+include(FetchContent)
+function(perlin_add_luau)
+    if(TARGET perlin_luau)
+        return()
+    endif()
+    set(LUAU_BUILD_CLI OFF CACHE BOOL "" FORCE)
+    set(LUAU_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+    set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+    FetchContent_Declare(perlin_luau_source
+        URL https://codeload.github.com/luau-lang/luau/tar.gz/refs/tags/0.692
+        URL_HASH SHA256=37405d66cf909bd2956ccec95c2239ff2d26ee57c13e7360d74cfd1954eb6981
+        SOURCE_SUBDIR no-cmake-project)
+    FetchContent_MakeAvailable(perlin_luau_source)
+    if(NOT TARGET Luau.VM)
+        add_subdirectory("${perlin_luau_source_SOURCE_DIR}" "${perlin_luau_source_BINARY_DIR}" EXCLUDE_FROM_ALL)
+    endif()
+    add_library(perlin_luau STATIC "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../host/LuauRuntime.cpp")
+    target_link_libraries(perlin_luau PUBLIC perlin::api PRIVATE Luau.VM Luau.Compiler)
+endfunction()
+perlin_add_luau()

@@ -1,0 +1,36 @@
+# ---- Packs, options, servers, skins ----
+struct PixelImage @since(26) @doc("RGBA, 8 bits each, top row first; empty when there is none") { width: i32; height: i32; rgba: bytes; }
+struct PackDetails @since(26) { id: string; name: string; description: string; version: string; uuid: string; subpack: string; active: bool; server: bool; icon: bool; bytes: u64; }
+struct ServerListEntry @since(26) { id: string @doc("empty adds a new one; changes with the address"); name: string; address: string; port: i32; java: bool; }
+struct OptionInfo @since(26) { key: string; label: string; kind: SettingKind; low: f64; high: f64; step: f64; choices: list<string>; value: string; fallback: string; }
+struct SkinDetails @since(26) { found: bool; slim: bool; cape: bool; persona: bool; width: i32; height: i32; geometry: string; }
+struct EventOptionChanged @since(26) { key: string; from: string; to: string; }
+op PackDetailsGet = 0x9C00 @since(26) @hosts(client) @category(resources) (installed: bool) -> (packs: list<PackDetails>) @doc("Active packs, highest first, or everything installed");
+op PackIconGet = 0x9C01 @since(26) @hosts(client) @category(resources) (id: string) -> PixelImage @doc("Icon of a resource pack");
+op PackFileRead = 0x9C02 @since(26) @hosts(client) @permission(Files) @category(resources) (path: string) -> (found: bool, pack: string, data: bytes) @doc("File as resolved through the active stack");
+op PackScreenOpen = 0x9C03 @since(26) @hosts(client) @category(resources) (pack: string) @doc("Settings of a pack, also inside a world");
+op OptionInfoGet = 0x9C04 @since(26) @hosts(client) @category(options) -> (options: list<OptionInfo>) @doc("Every option with its type, range and value");
+op OptionOverride = 0x9C05 @since(26) @hosts(client) @permission(Control) @category(options) (key: string, value: string, ticks: i32) @doc("Use another value without saving it. Empty value ends it. Covers volumes, skins3d and FOV");
+op ServerListGet = 0x9C06 @since(26) @hosts(client) @permission(Control) @category(network) -> (servers: list<ServerListEntry>) @doc("Saved servers");
+op ServerListSet = 0x9C07 @since(26) @hosts(client) @permission(Control) @category(network) (entry: ServerListEntry, remove: bool) -> (id: string) @doc("Add, change or remove a saved server");
+op SkinDetailsGet = 0x9C08 @since(26) @hosts(client) @category(entity) (actor: u64) -> SkinDetails @doc("Model, cape and size of a player's skin");
+op SkinImageGet = 0x9C09 @since(26) @hosts(client) @category(entity) (uuid: string @doc("of a listed player; empty is the local player"), part: string @doc("skin, cape, face or face_hat")) -> PixelImage @doc("Pixels of a skin or cape");
+op TabListStyleSet = 0x9C0A @since(26) @hosts(client) @category(ui) (header: string, footer: string, columns: i32, faces: bool, latencyNumbers: bool) @doc("Empty text and 0 columns keep what the server sent. faces false hides the faces");
+event OptionChanged = 104 @since(26) @hosts(client) @category(options) EventOptionChanged @doc("An option of the game changed");
+
+# ---- System, media, narration ----
+struct SystemInfo @since(26) {
+    os: string; cpu: string; cpuThreads: i32; cpuLoad: f32 @doc("0 to 1; negative when unknown"); processCpuLoad: f32; processMemory: u64 @unit(bytes); usedMemory: u64 @unit(bytes); totalMemory: u64 @unit(bytes);
+    gpu: string; gpuMemory: u64 @unit(bytes); gpuMemoryUsed: u64 @unit(bytes); gpuLoad: f32; uptimeSeconds: u64; sessionSeconds: u64; utcOffsetMinutes: i32; battery: i32 = -1; charging: bool; locale: string;
+}
+struct MediaState @since(26) { available: bool; player: string; title: string; artist: string; album: string; playing: bool; positionMs: u64; durationMs: u64; hasCover: bool; }
+enum MediaAction: u8 @since(26) { Play = 0; Pause = 1; Toggle = 2; Next = 3; Previous = 4; Seek = 5; }
+op SystemInfoGet = 0x9C10 @since(26) @hosts(client) @category(core) -> SystemInfo @doc("System, processor, memory and graphics load");
+op MediaStateGet = 0x9C11 @since(26) @hosts(client) @permission(Control) @category(audio) -> MediaState @doc("Player of the operating system. Needs Control because it tells what the user listens to");
+op MediaCoverGet = 0x9C12 @since(26) @hosts(client) @permission(Control) @category(audio) (size: i32 @max(512)) -> PixelImage @doc("Cover of the music playing on the system");
+op MediaControl = 0x9C13 @since(26) @hosts(client) @permission(Control) @category(audio) (action: MediaAction, positionMs: u64) @doc("Play, pause, skip or seek the music of the system");
+op NarratorSay = 0x9C14 @since(26) @hosts(client) @category(audio) (text: string, interrupt: bool) @doc("Say a text with the narrator");
+op NotificationShow = 0x9C15 @since(26) @hosts(client) @permission(Control) @category(ui) (title: string, body: string) @doc("Desktop notification, only while the window is not focused");
+op MusicControl = 0x9C16 @since(26) @hosts(client) @permission(Control) @category(audio) (track: string, fadeMs: u32, hold: bool) @doc("Play a music definition of the game. Empty stops the music; hold keeps the game from starting its own");
+op MusicStateGet = 0x9C17 @since(26) @hosts(client) @category(audio) -> (playing: bool, track: string, positionMs: u64, durationMs: u64) @doc("Music of the game playing now");
+event MediaChanged = 105 @since(26) @hosts(client) @category(audio) MediaState @doc("Only for plugins with Control");

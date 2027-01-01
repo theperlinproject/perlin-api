@@ -1,4 +1,4 @@
-import os
+from pathlib import Path
 import re
 
 from .model import (Alias, Api, Const, Enum, Event, Field, Member, Op, SchemaError, Struct, Tag, TagDecl,
@@ -188,6 +188,8 @@ class Parser:
         ref = self.type_ref()
         self.take('punct', '=')
         value = self.literal()
+        if value.kind == 'ident' and value.value == 'schema_version':
+            value = Literal('int', self.api.version, str(self.api.version))
         tags = self.tags()
         self.take('punct', ';')
         c = Const('const', name, tags, line, self.path, ref, value)
@@ -283,13 +285,14 @@ class Parser:
 
 def load(directory):
     api = Api()
-    files = sorted(f for f in os.listdir(directory) if f.endswith('.papi'))
+    directory = Path(directory)
+    # Preserve declaration order when a feature moves between folders.
+    files = sorted(directory.rglob('*.papi'), key=lambda p: (p.name, p.as_posix()))
     if not files:
         raise SchemaError(f'no .papi files in {directory}')
-    for f in files:
-        path = os.path.join(directory, f)
-        with open(path, encoding='utf-8') as fh:
-            text = fh.read()
+    for path in files:
+        f = path.relative_to(directory).as_posix()
+        text = path.read_text(encoding='utf-8')
         Parser(tokenize(text, f), f, api).parse()
     from .validate import validate
     validate(api)

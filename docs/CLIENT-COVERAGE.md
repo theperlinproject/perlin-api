@@ -1,6 +1,6 @@
 # What plugins cannot do
 
-The API covers nearly everything the client shows and does; [Operations by area](OPERATIONS.md) lists it. This page lists what stays closed, so you do not search for it. Some limits exist for safety, some follow from the game, and some are simply not built.
+The API covers nearly everything the client shows and does; [Operations by area](README.md#reference) lists it. This page lists what stays closed, so you do not search for it. Some limits exist for safety, some follow from the game, and some are simply not built.
 
 ## Closed on purpose
 
@@ -32,7 +32,7 @@ The API covers nearly everything the client shows and does; [Operations by area]
 | Rewriting an installed pack archive | `RuntimeAssetsReplace` and `JsonUiPatch` lay files over the active packs; `ClientPackExport` saves them as a zip file |
 | Editing animation controllers | Clips, bone poses and numeric variables |
 | Custom blocks with states or their own collision shape | A custom block has one state and takes its shape from its base |
-| More than one custom dimension in a save | One, see [Revision 10](REVISION10.md#actors-and-generation) |
+| More than one custom dimension in a save | One, see [Revision 10](revisions/REVISION10.md#actors-and-generation) |
 | New goals for mob AI | Turn AI off with the traits and steer the mob from `Tick` |
 | Threads inside a plugin | [Background tasks](background.md) and data jobs |
 | A debugger for plugins | The log, `ClientEventTrace`, the [profiler](EXTENSIONS.md#services-and-development) and F3+M |

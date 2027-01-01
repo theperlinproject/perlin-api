@@ -1,0 +1,68 @@
+# ---- Sky, fog, water, weather and post effects ----
+struct SkyStyle @since(26) {
+    fields: SkyFields; sky: u32; horizon: u32; sunset: u32; sun: u32; moon: u32; stars: f32 = 1; moonPhase: i32 = -1; sunSize: f32 = 1; moonSize: f32 = 1; celestialAngle: f32 @doc("degrees from noon");
+    cloudColor: u32; cloudHeight: f32; cloudOpacity: f32 = 1; cloudSpeed: f32 = 1; cloudThickness: f32 = 1;
+}
+flags SkyField: u32 @since(26) {
+    Sky = 0; Horizon = 1; Sunset = 2; Sun = 3; Moon = 4; Stars = 5; MoonPhase = 6; SunSize = 7; MoonSize = 8; CelestialAngle = 9;
+    CloudColor = 10; CloudHeight = 11; CloudOpacity = 12; CloudSpeed = 13; CloudThickness = 14;
+}
+alias SkyFields = flagset<SkyField>;
+struct LiquidStyle @since(26) { color: u32; customColor: bool; opacity: f32 = 1; fogColor: u32; customFog: bool; fogStart: f32 = -1; fogEnd: f32 = -1; clear: bool @doc("no overlay while the eye is inside"); }
+struct FoliageStyle @since(26) { grass: u32; foliage: u32; customGrass: bool; customFoliage: bool; snow: f32 @doc("snow cover on leaves and grass, 0 to 1"); sway: f32 = 1; }
+struct AmbientDust @since(26) { ash: f32; whiteAsh: f32; crimsonSpores: f32; warpedSpores: f32; blossom: f32; }
+struct FogState @since(26) { medium: i32 @doc("0 air, 1 water, 2 lava, 3 powder snow"); color: u32; start: f32; end: f32; density: f32; }
+struct ColorGrade @since(26) {
+    hue: f32 @unit(degrees); hueSpeed: f32 @doc("degrees per second"); saturation: f32 = 1; brightness: f32 = 1; contrast: f32 = 1; gamma: f32 = 1; temperature: f32; tint: u32 = 0xFFFFFFFF;
+    vignette: f32; vignetteColor: u32; vignetteSoftness: f32 = 0.5; bloom: f32; sharpen: f32; grain: f32; chromatic: f32; pixelate: f32; motionBlur: f32; includeUi: bool @doc("needs includeHand"); includeHand: bool = true;
+}
+op SkyStyleSet = 0x9BB0 @since(26) @hosts(client) @category(render) (style: SkyStyle, ticks: i32) @doc("Only the chosen fields change");
+op LiquidStyleSet = 0x9BB1 @since(26) @hosts(client) @category(render) (lava: bool, style: LiquidStyle, ticks: i32) @doc("Style water or lava");
+op FoliageStyleSet = 0x9BB2 @since(26) @hosts(client) @category(render) (style: FoliageStyle, ticks: i32) @doc("Style leaves and plants");
+op AmbientDustSet = 0x9BB3 @since(26) @hosts(client) @category(render) (dust: AmbientDust, ticks: i32) @doc("Add drifting particles around the player");
+op FogStateGet = 0x9BB4 @since(26) @hosts(client) @category(render) -> FogState @doc("Fog of the last frame before overrides of plugins");
+op FogDensitySet = 0x9BB5 @since(26) @hosts(client) @category(render) (factor: f32, height: f32, ticks: i32) @doc("Multiply the fog of the game; height adds ground fog up to that level, 0 adds none");
+op ColorGradeSet = 0x9BB6 @since(26) @hosts(client) @category(render) (grade: ColorGrade, ticks: i32) @doc("Grade the colours of the world");
+op BlockTintSet = 0x9BB7 @since(26) @hosts(client) @category(render) (tints: list<pair<string, u32>> @max(1024)) @doc("Colour multiplied with blocks by name, custom blocks included. Replaces the previous list");
+op LightmapSet = 0x9BB8 @since(26) @hosts(client) @category(render) (rgba: bytes @doc("16 by 16 RGBA: block light across, sky light down; empty restores it"), ticks: i32) @doc("Replace the lightmap");
+
+# ---- What is rendered ----
+struct RenderSwitches @since(26) @doc("false leaves it out of the picture. A game ignores switches for things it does not draw") {
+    blockEntities: bool = true; particles: bool = true; vignette: bool = true; clouds: bool = true; sky: bool = true; weather: bool = true; entityShadows: bool = true; nameTags: bool = true;
+    fireOverlay: bool = true; pumpkinOverlay: bool = true; liquidOverlay: bool = true; portalOverlay: bool = true; totemEffect: bool = true; hand: bool = true; enchantGlint: bool = true; armor: bool = true;
+    itemFrames: bool = true; signsText: bool = true; beaconBeams: bool = true; breakParticles: bool = true; droppedItems: bool = true; arrowsInPlayers: bool = true;
+}
+struct RenderLimits @since(26) @doc("negative keeps the option of the player. particles is 0 to 200 percent, fireHeight 1 is usual") {
+    entityDistance: f32 = -1; blockEntityDistance: f32 = -1; nameTagDistance: f32 = -1; particles: i32 = -1; textureFps: f32 = -1 @doc("rate of animated textures, 0 stops them"); fireHeight: f32 = -1; overlayAlpha: f32 = -1;
+}
+struct HandAxes @since(26) {
+    scaleX: f32 = 1; scaleY: f32 = 1; scaleZ: f32 = 1; offX: f32 = 1 @doc("scale of the off hand item"); offY: f32 = 1; offZ: f32 = 1; swingSpeed: f32 = 1; swingAngle: f32 = 1; equip: bool = true; bob: f32 = 1; sway: f32 = 1;
+}
+enum HandUsePose: u8 @since(26) { Default = 0; SwordBlock = 1; Eat = 2; Bow = 3; None = 4; }
+struct GlintStyle @since(26) { color: u32 @doc("0 keeps the colour of the game"); uiColor: u32; armorColor: u32; speed: f32 = 1; scale: f32 = 1; strength: f32 = 1; texture: string; }
+struct ActorMaterial @since(26) {
+    actor: u64 @doc("0 is the local player"); type: string @doc("every actor of this type when set"); overlay: u32; overlayAmount: f32; outline: bool; outlineColor: u32; outlineWidth: f32 = 1; throughWalls: bool;
+    alpha: f32 = 1; fullbright: bool; wireframe: bool; texture: u32 @doc("gfx texture id, 0 keeps it"); ticks: i32;
+}
+struct NameTagStyle @since(26) { actor: u64; text: string; hidden: bool; self: bool @doc("show the own tag in third person"); scale: f32 = 1; background: u32; customBackground: bool; dy: f32; ticks: i32; }
+struct WorldText @since(26) { id: string @max(64); text: string; x: f64; y: f64; z: f64; actor: u64 @doc("coordinates are an offset when set"); scale: f32 = 1; color: u32 = 0xFFFFFFFF; background: u32; billboard: bool = true; yaw: f32; pitch: f32; throughWalls: bool; maxDistance: f32; ticks: i32; }
+struct WorldItem @since(26) { id: string @max(64); item: Item; x: f64; y: f64; z: f64; yaw: f32; pitch: f32; roll: f32; scale: f32 = 1; light: i32 = -1; ticks: i32; }
+struct GhostBlock @since(26) { x: i32; y: i32; z: i32; name: string; color: u32 = 0x80FFFFFF; }
+op RenderSwitchesSet = 0x9BC0 @since(26) @hosts(client) @category(render) (switches: RenderSwitches) @doc("Something is drawn only when no plugin turned it off. The defaults clear it");
+op RenderLimitsSet = 0x9BC1 @since(26) @hosts(client) @category(render) (limits: RenderLimits) @doc("The defaults clear it");
+op ParticleFilterSet = 0x9BC2 @since(26) @hosts(client) @category(render) (hidden: list<string>, multipliers: list<pair<string, f32>>) @doc("Particle effects by name; * is the default for the rest and for bursts without a name");
+op ActorFilterSet = 0x9BC3 @since(26) @hosts(client) @category(render) (hiddenTypes: list<string>, hiddenActors: list<u64>) @doc("Not drawn; they still exist and can be hit");
+op HandAxesSet = 0x9BC4 @since(26) @hosts(client) @category(render) (axes: HandAxes, ticks: i32) @doc("Move and rotate the hands axis by axis");
+op HandUsePoseSet = 0x9BC5 @since(26) @hosts(client) @category(render) (item: string @doc("item name, or a tag such as #swords"), pose: HandUsePose, active: bool) @doc("Pose of a used item in first and third person. active holds the pose without using the item");
+op GlintStyleSet = 0x9BC6 @since(26) @hosts(client) @category(render) (style: GlintStyle, ticks: i32) @doc("Separate glint colours for the world, the UI and armor");
+op ActorMaterialSet = 0x9BC7 @since(26) @hosts(client) @category(render) (material: ActorMaterial) @doc("Outline, tint, retexture or fade an actor");
+op ActorMaterialClear = 0x9BC8 @since(26) @hosts(client) @category(render) (actor: u64, type: string) @doc("Remove an actor material");
+op NameTagSet = 0x9BC9 @since(26) @hosts(client) @category(render) (style: NameTagStyle) @doc("Change or hide a name tag");
+op WorldTextSet = 0x9BCA @since(26) @hosts(client) @category(render) @hot (text: WorldText) @doc("Draw text in the world");
+op WorldItemSet = 0x9BCB @since(26) @hosts(client) @category(render) @hot (item: WorldItem) @doc("Draw an item in the world");
+op WorldPieceClear = 0x9BCC @since(26) @hosts(client) @category(render) (id: string) @doc("Remove a WorldText or WorldItem. Empty removes all of this plugin");
+op GhostBlocksSet = 0x9BCD @since(26) @hosts(client) @category(render) (id: string, blocks: list<GhostBlock> @max(65536)) @doc("Translucent block models without collision, for schematics and placement previews. Empty removes them");
+op BlockHighlightSet = 0x9BCE @since(26) @hosts(client) @category(render) (id: string, names: list<string>, radius: i32, color: u32, fill: bool, throughWalls: bool) @doc("Outline loaded blocks by name; the client keeps the list current. Empty names removes it");
+op ItemPhysicsTune = 0x9BCF @since(26) @hosts(client) @category(render) (speed: f32, scale: f32, bounce: f32, ticks: i32) @doc("Added to ItemPhysicsOverride");
+op ActorCapeSet = 0x9BD0 @since(26) @hosts(client) @category(render) (actor: u64, texture: u32 @doc("gfx texture id; 0 restores it"), elytra: bool) @doc("Show a cape or elytra texture on a player");
+op ActorArmorSet = 0x9BD1 @since(26) @hosts(client) @category(render) (actor: u64, hidden: u32 @doc("bits 0 head to 3 feet, 4 elytra, 5 main hand, 6 off hand"), alpha: f32, ticks: i32) @doc("Hide or fade worn armor");

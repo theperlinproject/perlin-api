@@ -1,0 +1,31 @@
+# ---- Chat ----
+enum ChatClick: u8 @since(26) { None = 0; Run = 1 @doc("send as chat or command after a click"); Suggest = 2 @doc("put into the input"); Url = 3; Copy = 4; Plugin = 5 @doc("raise ChatClicked"); }
+struct ChatPart @since(26) { text: string; click: ChatClick = None; value: string; hover: string; color: u32 = 0xFFFFFFFF; }
+struct ChatLineInfo @since(26) { id: u64; text: string; sender: string; ageMs: u32; visible: bool; x: f32 @doc("GUI pixels"); y: f32; width: f32; height: f32; }
+struct ChatLineStyle @since(26) { id: u64; dx: f32; dy: f32; scale: f32 = 1; alpha: f32 = 1; background: u32; customBackground: bool; }
+struct ChatView @since(26) { x: f32; y: f32; width: f32; height: f32; visibleLines: i32; scroll: f32; open: bool; }
+struct EventChatLine @since(26) { id: u64; text: string; sender: string; }
+struct EventChatClicked @since(26) { id: u64; value: string; right: bool; }
+struct EventChatInput @since(26) { text: string; caret: i32; }
+op ChatShow = 0x9B60 @since(26) @hosts(client) @category(chat) (parts: list<ChatPart>) -> (id: u64) @doc("Local line of up to 64 parts that can be clicked and hovered");
+op ChatLinesGet = 0x9B61 @since(26) @hosts(client) @category(chat) (count: u32) -> (lines: list<ChatLineInfo>) @doc("Newest first, with stable ids");
+op ChatLineEdit = 0x9B62 @since(26) @hosts(client) @permission(Control) @category(chat) (id: u64, parts: list<ChatPart>) @doc("Change a shown line in place");
+op ChatLineRemove = 0x9B63 @since(26) @hosts(client) @permission(Control) @category(chat) (ids: list<u64>) @doc("Empty clears the chat");
+op ChatLineStylesSet = 0x9B64 @since(26) @hosts(client) @category(chat) @hot (styles: list<ChatLineStyle>) @doc("Move, fade and scale single lines, for entrance animations. Replaces the previous list");
+op ChatInputGet = 0x9B65 @since(26) @hosts(client) @permission(Control) @category(chat) -> (open: bool, text: string, caret: i32, selection: i32) @doc("Text, caret and selection of the chat input");
+op ChatInputSet = 0x9B66 @since(26) @hosts(client) @permission(Control) @category(chat) (text: string, caret: i32, open: bool) @doc("With open the chat screen opens. The text is not sent. caret counts bytes");
+op ChatViewGet = 0x9B67 @since(26) @hosts(client) @category(chat) -> ChatView @doc("Position, size and scroll of the chat");
+op ChatScrollSet = 0x9B68 @since(26) @hosts(client) @category(chat) (lines: f32, smoothMs: u32) @doc("Scroll the chat");
+op ChatSuggestionsSet = 0x9B69 @since(26) @hosts(client) @category(chat) (entries: list<string>, replaceFrom: i32) @doc("Offer completions for the text after replaceFrom while the chat is open");
+event ChatLineAdded = 84 @since(26) @hosts(client) @category(chat) EventChatLine @doc("A line was added to the chat");
+event ChatClicked = 85 @since(26) @hosts(client) @category(chat) EventChatClicked @doc("A Plugin part of this plugin was clicked");
+event ChatInputChanged = 86 @since(26) @hosts(client) @category(chat) EventChatInput @doc("The text of the chat input changed");
+
+# ---- Command arguments ----
+enum CommandArgKind: u8 @since(26) { Word = 0; Choice = 1; Player = 2; Number = 3; Position = 4; Item = 5; Block = 6; Asked = 7 @doc("raise CommandSuggest"); Rest = 8; }
+struct CommandArg @since(26) { name: string @max(64); kind: CommandArgKind = Word; optional: bool; choices: list<string>; }
+struct CommandForm @since(26) { args: list<CommandArg>; }
+struct EventCommandSuggest @since(26) { token: u64; name: string; args: string; index: i32; word: string; }
+op CommandArguments = 0x9B70 @since(26) @hosts(client) @category(chat) (name: string, forms: list<CommandForm>) @doc("Arguments of a command this plugin registered, for highlighting and completion");
+op CommandSuggestReply = 0x9B71 @since(26) @hosts(client) @category(chat) (token: u64, entries: list<string>) @doc("Answer a CommandSuggest event");
+event CommandSuggest = 87 @since(26) @hosts(client) @category(chat) EventCommandSuggest @doc("The game asks for completions of an argument; answer with CommandSuggestReply");

@@ -1,6 +1,8 @@
 @echo off
 setlocal EnableExtensions
 set "here=%~dp0"
+where python >nul 2>&1 && (set "py=python") || (set "py=py -3")
+%py% "%here%codegen\generate.py" --ensure || exit /b 1
 set "target=wasm64"
 if /i "%~1"=="--wasm32" (
     set "target=wasm32"
@@ -25,7 +27,6 @@ set "gen=%outfull%gen\%name%"
 if not exist "%gen%" mkdir "%gen%"
 set "manifest=%srcdir%%name%.json"
 if exist "%manifest%" (
-    where python >nul 2>&1 && (set "py=python") || (set "py=py -3")
     %py% "%here%tools\perlin_settings.py" "%manifest%" "%gen%\mod_settings.hpp" || exit /b 1
     if /i not "%srcdir%"=="%outfull%" copy /y "%manifest%" "%outfull%%name%.json" >nul
 )

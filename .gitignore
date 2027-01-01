@@ -6,3 +6,15 @@ __pycache__/
 .vs/
 .idea/
 CMakeUserPresets.json
+
+# Rebuilt from api/*.papi
+/api/perlin_api.json
+/sdk/perlin_abi.h
+/sdk/perlin/abi_table.h
+/sdk/perlin/gen/
+/sdk/luau/
+/host/luau/Schema.inc
+/docs/API.md
+/docs/OPERATIONS.md
+/docs/REVISIONS.md
+/api/README.md

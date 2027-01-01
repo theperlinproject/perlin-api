@@ -2,6 +2,7 @@
 
 set -e
 here=$(cd "$(dirname "$0")" && pwd)
+python3 "$here/codegen/generate.py" --ensure
 target=wasm64
 if [ "$1" = "--wasm32" ]; then
     target=wasm32

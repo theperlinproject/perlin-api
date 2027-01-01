@@ -3,7 +3,48 @@ on:
   push:
   pull_request:
 
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
+  codegen:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate SDK, Luau definitions and reference
+        run: |
+          python codegen/generate.py
+          python codegen/generate.py --check
+          python tools/check_compat.py
+          python tools/check_api.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: perlin-sdk
+          if-no-files-found: error
+          path: |
+            sdk/
+            examples/
+            docs/
+            api/**/*.papi
+            api/README.md
+            codegen/**/*.py
+            tools/*.py
+            build.sh
+            build.cmd
+            LICENSE
+      - name: Export the schema for other languages
+        run: python codegen/generate.py --only json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: perlin-schema
+          path: api/perlin_api.json
+          if-no-files-found: error
+
   test:
     strategy:
       fail-fast: false
@@ -34,7 +75,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DPERLIN_API_BUILD_HOST=ON
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DPERLIN_API_BUILD_HOST=ON -DPERLIN_API_BUILD_LUAU=ON
       - run: cmake --build build --parallel
       - run: ctest --test-dir build --output-on-failure
 

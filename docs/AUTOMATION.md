@@ -1,6 +1,6 @@
 # Revision 4: client automation and local actors
 
-Use `api/80_rev4.papi` as the wire-contract source of truth. C/C++ generated bindings and the schema JSON are included. Check supported operations/revisions with the existing `api_info` and `capabilities` calls. Request the normal `Control` and `Files` permissions for replay operations, and `Control` for local actors. The host does not auto-approve mods in headless mode.
+Use `api/gameplay/53_replay_local_actors.papi` as the wire-contract source of truth. C/C++ generated bindings and the schema JSON are included. Check supported operations/revisions with the existing `api_info` and `capabilities` calls. Request the normal `Control` and `Files` permissions for replay operations, and `Control` for local actors. The host does not auto-approve mods in headless mode.
 
 ## Replay studio
 

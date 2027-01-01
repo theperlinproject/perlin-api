@@ -1,6 +1,6 @@
 # Roadmap
 
-What is still open after revision 28. Nothing here is promised. [What each revision added](REVISIONS.md) lists what exists.
+What is still open after revision 28. Nothing here is promised. [What each revision added](README.md#reference) lists what exists.
 
 Most of the first roadmap is done: capabilities, background work, retained drawing, instancing and indirect draws, per-mod timings, region snapshots, replays with camera paths, mod channels, dependencies, host-managed updates and custom content.
 

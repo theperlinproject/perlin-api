@@ -1,0 +1,52 @@
+# ---- Combat feedback, actors and world events ----
+struct EventActorHurt @since(26) { actor: u64; attacker: u64 @doc("0 when the server does not say"); own: bool; critical: bool; x: f64; y: f64; z: f64; }
+struct EventActorEffect @since(26) { name: string; levelEvent: i32; data: i32; x: f64; y: f64; z: f64; actor: u64; count: i32; fromServer: bool; }
+struct EventSoundStarting @since(26) { id: u64; name: string; x: f64; y: f64; z: f64; volume: f32; pitch: f32; actor: u64 @doc("0 when the game does not know it"); category: AudioCategory; fromServer: bool; }
+struct EventLocalAttack @since(26) { actor: u64; x: f64 @doc("where the ray met the box"); y: f64; z: f64; reach: f32; critical: bool; sprinting: bool; }
+struct EventPotion @since(26) { actor: u64; effect: EffectId; amplifier: i32; ticks: i32; added: bool; }
+struct EventTotem @since(26) { actor: u64; self: bool; }
+struct EventLocalBlock @since(26) { x: i32; y: i32; z: i32; name: string; face: Face; }
+struct EventEquipment @since(26) { actor: u64; slot: i32; item: Item; }
+struct EventPlayerListed @since(26) { uuid: string; name: string; joined: bool; }
+struct EventBossbar @since(26) { id: i64; title: string; progress: f32; removed: bool; }
+struct EventScoreboard @since(26) { objective: string; title: string; }
+struct ActorDetails @since(26) {
+    found: bool; type: string; name: string; nameTag: string; uuid: string; owner: u64; vehicle: u64; passengers: list<u64>;
+    health: f32; maxHealth: f32; armor: i32; absorption: f32; effects: list<Effect>; width: f32; height: f32; eyeHeight: f32; age: bool @doc("true for a baby"); tamed: bool; variant: i32;
+    walkSpeed: f32; jumpStrength: f32 @doc("horses; blocks"); hurtTicks: i32; deathTicks: i32; useTicks: i32; usingItem: bool; blocking: bool; latencyMs: i32 = -1;
+}
+struct ActorPast @since(26) { ageMs: u32; x: f64; y: f64; z: f64; yaw: f32; onGround: bool; }
+op ActorDetailsGet = 0x9BE0 @since(26) @hosts(client) @category(entity) (actor: u64 @doc("0 is the local player")) -> ActorDetails @doc("Health, effects, size, vehicle and state of an actor");
+op ActorHistoryGet = 0x9BE1 @since(26) @hosts(client) @category(entity) (actor: u64, count: u32 @max(100)) -> (positions: list<ActorPast>) @doc("Positions the server sent, newest first, before interpolation");
+op ActorHurtShow = 0x9BE2 @since(26) @hosts(client) @category(entity) (actor: u64, sound: bool) @doc("Play the hurt flash. Nothing is sent and health stays");
+op ActorCritShow = 0x9BE3 @since(26) @hosts(client) @category(entity) (actor: u64, enchanted: bool) @doc("Particles of a critical or enchanted hit");
+op HurtFlashTune = 0x9BE4 @since(26) @hosts(client) @category(render) (durationMs: u32, shake: f32 @doc("camera tilt factor"), armor: bool) @doc("Zero duration restores the default");
+op SoundStartingEdit = 0x9BE5 @since(26) @hosts(client) @category(audio) (id: u64, name: string, volume: f32, pitch: f32) @doc("Inside SoundStarting: change this one sound. An empty name keeps it");
+event ActorHurt = 90 @since(26) @hosts(client) @cancellable @category(entity) EventActorHurt @doc("Cancel to leave out flash and limb jolt; health is not touched");
+event ActorEffectStart = 91 @since(26) @hosts(client) @cancellable @hot @category(render) EventActorEffect @doc("Particles or a level event are about to show");
+event SoundStarting = 92 @since(26) @hosts(client) @cancellable @hot @category(audio) EventSoundStarting @doc("A sound is about to start; cancel to silence it");
+event LocalAttack = 93 @since(26) @hosts(client) @category(entity) EventLocalAttack @doc("The local player attacked, after the attack was submitted");
+event PotionChanged = 94 @since(26) @hosts(client) @category(entity) EventPotion @doc("A status effect was added to or removed from an actor");
+event TotemUsed = 95 @since(26) @hosts(client) @category(entity) EventTotem @doc("An actor used a totem of undying");
+event LocalBlockBroken = 96 @since(26) @hosts(client) @category(world) EventLocalBlock @doc("The server may still put it back");
+event LocalBlockPlaced = 97 @since(26) @hosts(client) @category(world) EventLocalBlock @doc("The player placed a block");
+event EquipmentChanged = 98 @since(26) @hosts(client) @category(entity) EventEquipment @doc("An actor changed armor or held item");
+event PlayerListed = 99 @since(26) @hosts(client) @category(entity) EventPlayerListed @doc("A player was added to or removed from the player list");
+event BossbarChanged = 100 @since(26) @hosts(client) @category(ui) EventBossbar @doc("A boss bar changed or was removed");
+event ScoreboardChanged = 101 @since(26) @hosts(client) @category(ui) EventScoreboard @doc("The sidebar shows another objective or title");
+
+# ---- Movement and prediction of the local player ----
+struct MovementRules @since(26) @doc("What the client uses in its movement step; the server still decides") {
+    java: bool; walkSpeed: f32; flySpeed: f32; gravity: f32; jumpVelocity: f32; stepHeight: f32; slipperiness: f32; itemSlowdown: f32; sneakFactor: f32; sprintFactor: f32; airControl: f32;
+}
+struct PredictedStep @since(26) { tick: u64; x: f64; y: f64; z: f64; vx: f64; vy: f64; vz: f64; onGround: bool; }
+struct EventCorrection @since(26) { tick: u64; x: f64; y: f64; z: f64; dx: f64 @doc("server position minus prediction"); dy: f64; dz: f64; teleport: bool; }
+struct EventKnockback @since(26) { vx: f64; vy: f64; vz: f64; explosion: bool; }
+op MovementRulesGet = 0x9BF0 @since(26) @hosts(client) @category(player) -> MovementRules @doc("Speeds, gravity and other values of the movement prediction");
+op MovementRulesSet = 0x9BF1 @since(26) @hosts(client) @permission(Control) @category(player) (rules: MovementRules @doc("java is ignored: the edition of the connection decides"), ticks: i32) @doc("Change values of the movement prediction for some ticks");
+op MovementPredict = 0x9BF2 @since(26) @hosts(client) @category(player) (input: MoveInput, yaw: f32, steps: u32 @max(100)) -> (path: list<PredictedStep>) @doc("Simulate the coming steps without moving the player");
+op TrajectoryPredict = 0x9BF3 @since(26) @hosts(client) @category(world) (item: string, charge: f32) -> (points: list<PredictedStep>, hit: RaycastHit) @doc("Path of a projectile thrown now with this item");
+op InteractionStateGet = 0x9BF4 @since(26) @hosts(client) @category(player) -> (attackCooldown: f32, useCooldownTicks: i32, breakCooldownTicks: i32, reach: f32, entityReach: f32, usingItem: bool, useTicks: i32) @doc("Cooldowns, reach and item use of the player");
+op ItemCooldownGet = 0x9BF5 @since(26) @hosts(client) @category(player) (item: string) -> (remainingMs: u32, totalMs: u32) @doc("Cooldown of an item");
+event ServerCorrection = 102 @since(26) @hosts(client) @category(player) EventCorrection @doc("The server corrected the position of the player");
+event KnockbackReceived = 103 @since(26) @hosts(client) @category(player) EventKnockback @doc("The server pushed the player");

@@ -43,4 +43,4 @@ bool process_packets(uint32_t incomingId, uint32_t outgoingId, Edit edit) {
 - Existing `perlin::net::send_packet` and `perlin::game::inject_packet` submit new packets directly. Like resolved packets, these skip plugin filters and observation to avoid loops. Normal codec and transport checks still apply.
 - Bedrock hooks start in game. Java hooks operate on play traffic using native IDs after outgoing translation and before gameplay decoding. Connection setup, transport-only messages and replay capture are outside these hooks. A session can still disconnect on malformed bytes, wrong packet order or expired deadlines.
 
-The generated C operations are PacketCapture (0x0F53), PacketPeek (0x0F54) and PacketResolve (0x0F55). See [wire types and operations](API.md).
+The generated C operations are PacketCapture (0x0F53), PacketPeek (0x0F54) and PacketResolve (0x0F55). See [wire types and operations](README.md#reference).

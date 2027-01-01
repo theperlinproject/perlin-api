@@ -1,12 +1,12 @@
-# Getting started
+# Getting started with C++ and WebAssembly
 
-A Perlin plugin is a WebAssembly module written in modern C++ (C++23) or C. It runs inside a sandbox in the game, can see almost everything the game knows, and can draw on the HUD, add commands and key binds, and react to game events. This repository is everything you need to write one: the headers, the schema they are generated from, and a build script.
+For a small mod you can edit while playing, follow the [Lua tutorial](luau.md). The [language comparison](languages.md) explains the tradeoffs.
 
-The steps: get the headers, write a class, build a `.wasm`, drop it into the game.
+This guide builds a C++23 class into a WebAssembly module that runs in Perlin.
 
 ## 1. Get the headers
 
-Only `sdk/` is needed to write a plugin; everything in it is header-only and generated files are committed, so no Python is required.
+The **perlin-sdk** Actions artifact includes ready-to-use headers under `sdk/`. For a source checkout, CMake and the build scripts run the generator automatically with Python 3. If you use a raw include path, first run `python3 codegen/generate.py`.
 
 CMake, pulling the repository in at a tag or commit:
 

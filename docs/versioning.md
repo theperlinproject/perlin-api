@@ -7,7 +7,7 @@ A plugin built today keeps working on every later game, and a game keeps serving
 | Number | Where | Meaning |
 | --- | --- | --- |
 | **Major** (`ApiVersion`, `abi::kApiVersion`) | schema constant, `ApiInfo` | The generation of the wire contract: the wasm import module `perlin` and the message layout. It is 1 and changes only for a complete redesign. |
-| **Revision** (`ApiRevision`, `abi::kApiRevision`) | `api perlin version N;` in `api/00_tags.papi` | Grows by one whenever operations, events or types are added. Every declaration carries `@since(N)`, the revision that introduced it. The generator refuses a schema where the two numbers disagree. |
+| **Revision** (`ApiRevision`, `abi::kApiRevision`) | `api perlin version N;` in `api/00_tags.papi` | Grows by one whenever operations, events or types are added. Every declaration carries `@since(N)`, the revision that introduced it. The generator reads the number once and fills in the SDK constant. |
 | **Oldest** (`ApiOldestRevision`) | schema constant, `ApiInfo` | The oldest revision hosts still serve. It is 1 and does not move within a major. |
 
 ## What a plugin declares
@@ -30,7 +30,7 @@ An operation the game does not have returns `Error::status == UnknownOp`; an eve
 
 ## What is frozen
 
-Frozen revisions are stored in `api/baselines/rev<N>.json`, and `tools/check_compat.py` (run by `ctest`) compares the schema with every one of them. Against a frozen revision, none of these may change:
+Frozen revisions are stored in `api/baselines/rev<N>.json.gz`, and `tools/check_compat.py` (run by `ctest`) compares the schema with every one of them. Against a frozen revision, none of these may change:
 
 * an operation's id, name, request, response, permissions, or the programs that host it (a host may be added, never dropped);
 * an event's id, name, payload or hosts;
@@ -49,7 +49,7 @@ What is always allowed is adding: new operations, events, structs, enum members 
 
 ## Adding a revision
 
-Additions raise the revision. Raise `api perlin version` in `api/00_tags.papi` and `ApiRevision` in `api/10_core.papi` together, tag every new declaration `@since(<that number>)`, run `python3 codegen/generate.py`, and add the new operations to the game's client or server host.
+Additions raise the revision. Raise `api perlin version` in `api/00_tags.papi`, tag every new declaration `@since(<that number>)`, run `python3 codegen/generate.py`, and add the new operations to the game's client or server host.
 
 The newest revision stays open to corrections until it ships. Freezing it is one command; commit the new baseline with it:
 

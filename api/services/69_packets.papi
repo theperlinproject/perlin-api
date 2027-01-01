@@ -1,0 +1,59 @@
+# Revision 26: everything ports of existing mods had to leave out.
+# Overrides belong to the calling plugin and end when it stops. `ticks` = 0 keeps one until it is replaced or cleared.
+
+# ---- Packets: synchronous interception, rules, named fields, delivery out of order ----
+enum PacketDirection: u8 @since(26) { Incoming = 0; Outgoing = 1; }
+enum PacketRuleAction: u8 @since(26) {
+    Pass = 0 @doc("deliver it and skip the rules after this one");
+    Drop = 1;
+    Delay = 2 @doc("deliver it after delayMs, in order with the other packets of the same rule");
+    Patch = 3 @doc("apply patches, then deliver it");
+    Hold = 4 @doc("queue it until PacketHeldRelease or the end of the rule, which delivers it");
+    Duplicate = 5 @doc("deliver it, then deliver copies more");
+}
+struct PacketMatch @since(26) @doc("Matches when every byte of value, masked, equals the body at offset") {
+    offset: i32 = 0 @doc("negative counts from the end");
+    value: bytes;
+    mask: bytes @doc("empty compares whole bytes");
+}
+struct PacketPatch @since(26) { offset: i32 = 0 @doc("negative counts from the end"); remove: u32 = 0 @doc("bytes to cut at offset"); insert: bytes; }
+struct PacketRule @since(26) {
+    id: string @max(64);
+    direction: PacketDirection = Outgoing;
+    packets: list<u32> @max(256) @doc("native play packet ids; empty means every id");
+    matches: list<PacketMatch> @max(16);
+    action: PacketRuleAction = Pass;
+    delayMs: u32 = 0 @unit(ms) @max(60000);
+    copies: u32 = 0 @max(16);
+    patches: list<PacketPatch> @max(32);
+    chance: f32 = 1 @doc("share of matching packets the rule applies to, 0 to 1");
+    limit: u32 = 0 @doc("rule ends after this many hits; 0 is no limit");
+    order: i32 = 0 @doc("lower runs first");
+    ticks: i32 = 0 @unit(ticks);
+}
+struct PacketRuleState @since(26) { id: string; hits: u64; queued: u32; queuedBytes: u32; }
+struct PacketHeldEntry @since(26) { token: u64; rule: string; direction: PacketDirection; id: u32; size: u32; ageUs: u64; }
+struct PacketField @since(26) @doc("One decoded value. Nested values use a path such as items.0.count") {
+    path: string; type: string @doc("value type, such as i32, f32, string, bytes, list; case names the alternative of a variant and absent marks an optional value"); value: string @doc("text form; bytes as hexadecimal");
+}
+struct PacketTypeInfo @since(26) { id: u32; name: string; direction: PacketDirection; decodable: bool; encodable: bool; }
+struct EventPacketIntercept @since(26) { token: u64; direction: PacketDirection; id: u32; name: string; body: bytes; sequence: u64; }
+struct EventPacketRuleHit @since(26) { rule: string; direction: PacketDirection; id: u32; hits: u64; }
+op PacketInterceptSet = 0x9B00 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (incoming: list<u32>, outgoing: list<u32>) @doc("Choose the play packets that raise PacketIntercept. Empty lists stop it");
+op PacketInterceptReplace = 0x9B01 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (token: u64, id: u32, body: bytes) @doc("Inside PacketIntercept: deliver this in place of the original");
+op PacketInterceptAppend = 0x9B02 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (token: u64, before: bool, id: u32, body: bytes) @doc("Inside PacketIntercept: deliver another packet of the same direction right before or after it");
+op PacketRuleSet = 0x9B03 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (rule: PacketRule) @doc("Create or replace a rule that runs in the client without a call per packet. At most 64 per plugin");
+op PacketRuleRemove = 0x9B04 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (id: string, flush: bool) @doc("Empty id removes all of this plugin. flush delivers queued packets, otherwise they are discarded");
+op PacketRuleList = 0x9B05 @since(26) @hosts(client) @permission(Packets) @category(network) -> (rules: list<PacketRuleState>) @doc("Packet rules of the plugin");
+op PacketHeldList = 0x9B06 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (rule: string, limit: u32) -> (entries: list<PacketHeldEntry>) @doc("Packets a rule holds");
+op PacketHeldRead = 0x9B07 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (token: u64) -> (id: u32, body: bytes) @doc("Id and body of a held packet");
+op PacketHeldReplace = 0x9B08 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (token: u64, id: u32, body: bytes) @doc("Change a held packet. It stays in the queue");
+op PacketHeldRelease = 0x9B09 @since(26) @hosts(client) @permission(Packets, Control) @category(network) (tokens: list<u64>, deliver: bool) @doc("Deliver or discard held packets in the given order; any token of the queue is allowed");
+op PacketHeldFlush = 0x9B0A @since(26) @hosts(client) @permission(Packets, Control) @category(network) (rule: string, count: u32, deliver: bool) -> (done: u32) @doc("Oldest first. count 0 means all; empty rule means every rule");
+op PacketDecode = 0x9B0B @since(26) @hosts(client) @permission(Packets) @category(network) (direction: PacketDirection, id: u32, body: bytes) -> (name: string, fields: list<PacketField>) @doc("Read a packet of the connected protocol version by field names");
+op PacketEncode = 0x9B0C @since(26) @hosts(client) @permission(Packets) @category(network) (direction: PacketDirection, name: string, fields: list<PacketField>) -> (id: u32, body: bytes) @doc("Build a packet of the connected protocol version. Fields left out keep their wire default");
+op PacketFieldsSet = 0x9B0D @since(26) @hosts(client) @permission(Packets) @category(network) (direction: PacketDirection, id: u32, body: bytes, fields: list<PacketField>) -> (body: bytes) @doc("Change only the listed fields of an existing body");
+op PacketTypes = 0x9B0E @since(26) @hosts(client) @category(network) -> (types: list<PacketTypeInfo>) @doc("Packets of the connected protocol version");
+op PacketSendMany = 0x9B0F @since(26) @hosts(client) @permission(Packets) @category(network) (packets: list<EventPacket>) @doc("Send or, with outgoing false and Control, inject up to 256 packets in one flush. The arguments of all are checked before the first is submitted");
+event PacketIntercept = 121 @since(26) @hosts(client) @cancellable @hot @category(network) EventPacketIntercept @doc("Raised synchronously before a chosen packet is delivered. Cancel drops it. Keep the handler short");
+event PacketRuleHit = 122 @since(26) @hosts(client) @hot @category(network) EventPacketRuleHit @doc("Raised on the plugin pump, at most once per rule and tick");

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 import argparse
+import gzip
 import json
 import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
-CURRENT = root / "api" / "perlin_api.json"
+from schema import current
 BASELINES = root / "api" / "baselines"
 
 def by_name(items):
@@ -87,20 +88,24 @@ def main():
     ap = argparse.ArgumentParser(description='Fails when the schema breaks a frozen revision')
     ap.add_argument("--update", action="store_true", help="freeze the current schema as this revision's baseline (release step)")
     args = ap.parse_args()
-    cur = json.loads(CURRENT.read_text(encoding="utf-8"))
+    cur = current()
     if args.update:
         BASELINES.mkdir(exist_ok=True)
-        out = BASELINES / f"rev{cur['version']}.json"
-        out.write_text(json.dumps(cur, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        out = BASELINES / f"rev{cur['version']}.json.gz"
+        if out.exists() or out.with_suffix('').exists():
+            ap.error(f"{out.stem} is already frozen")
+        out.write_bytes(gzip.compress(json.dumps(cur, ensure_ascii=False).encode(), mtime=0))
         print(f"froze revision {cur['version']}: {len(cur['ops'])} operations, {len(cur['events'])} events -> {out.relative_to(root)}")
         return 0
-    files = sorted(BASELINES.glob("rev*.json"), key=lambda p: int(p.stem[3:])) if BASELINES.exists() else []
+    files = sorted([*BASELINES.glob("rev*.json"), *BASELINES.glob("rev*.json.gz")],
+                   key=lambda p: int(p.name.split('.')[0][3:]))
     if not files:
         print("check_compat: no frozen revision in api/baselines (run with --update to freeze one)", file=sys.stderr)
         return 2
     failed = False
     for f in files:
-        base = json.loads(f.read_text(encoding="utf-8"))
+        with (gzip.open if f.suffix == ".gz" else open)(f, "rt", encoding="utf-8") as stream:
+            base = json.load(stream)
         problems = compare(base, cur)
         print(f"check_compat: frozen revision {base['version']} ({len(base['ops'])} ops, {len(base['events'])} events) vs current "
               f"revision {cur['version']} ({len(cur['ops'])} ops, {len(cur['events'])} events): {'BROKEN' if problems else 'ok'}")

@@ -1,6 +1,8 @@
-# Building plugins
+# Building WebAssembly plugins
 
-A plugin is a core WebAssembly module (no component model) that imports `perlin.call` and exports `perlin_alloc`, `perlin_free`, `perlin_event`, `perlin_subscriptions_word` and `perlin_api_revision`. The headers in `sdk/perlin` provide those exports, so a C++ plugin only needs the right target and flags; `build.sh` has them.
+[Lua scripts](luau.md) run straight from source. See [how to choose](languages.md).
+
+A compiled plugin is a core WebAssembly module (no component model) that imports `perlin.call` and exports `perlin_alloc`, `perlin_free`, `perlin_event`, `perlin_subscriptions_word` and `perlin_api_revision`. The headers in `sdk/perlin` provide those exports, so a C++ plugin only needs the right target and flags; `build.sh` has them.
 
 ## build.sh
 

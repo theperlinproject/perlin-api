@@ -1,6 +1,6 @@
 # Building real features
 
-What the API gives you for the kind of features a full client has. Each row names the calls to use; the exact signatures are in [Using the game API](game-api.md) and the [reference](API.md).
+What the API gives you for the kind of features a full client has. Each row names the calls to use; the exact signatures are in [Using the game API](game-api.md) and the [reference](README.md#reference).
 
 ## HUD and information
 
@@ -35,9 +35,9 @@ What the API gives you for the kind of features a full client has. Each row name
 | Weather changer (client only) | `hooks::client_weather(rain, thunder)` |
 | Fog colour and distance | `hooks::fog(...)` |
 | Screen tint, vignette | `hooks::screen_tint(...)` |
-| Contrast, saturation, blur and other effects on the whole picture | `Op::PostEffect`, `Op::PostEffectSet` ([guide](REVISION22.md)) |
+| Contrast, saturation, blur and other effects on the whole picture | `Op::PostEffect`, `Op::PostEffectSet` ([guide](revisions/REVISION22.md)) |
 | Coloured lights that move | `Op::DynamicLightSet` |
-| Text, items and ghost blocks in the world | `WorldTextSet`, `WorldItemSet`, `GhostBlocksSet` ([guide](REVISION26.md#world-rendering)) |
+| Text, items and ghost blocks in the world | `WorldTextSet`, `WorldItemSet`, `GhostBlocksSet` ([guide](revisions/REVISION26.md#world-rendering)) |
 | Outline or fade actors, name tags | `ActorMaterialSet`, `NameTagSet` |
 | Block outline colour or hidden | `hooks::block_outline(argb)` |
 | Hand, held item position, swing speed, bobbing | `hooks::view_model({...})` |
@@ -97,12 +97,12 @@ What the API gives you for the kind of features a full client has. Each row name
 
 | Feature | Use |
 | --- | --- |
-| Leave out what is behind walls | `CullBoxesTest`, `CullActorsSet`, `CullSectionsSet` ([guide](REVISION27.md)) |
-| Spread chunk work out, animate far mobs less often, free memory | `ChunkTuneSet`, `ActorRatesSet`, `MemoryTrim` ([guide](REVISION28.md)) |
+| Leave out what is behind walls | `CullBoxesTest`, `CullActorsSet`, `CullSectionsSet` ([guide](revisions/REVISION27.md)) |
+| Spread chunk work out, animate far mobs less often, free memory | `ChunkTuneSet`, `ActorRatesSet`, `MemoryTrim` ([guide](revisions/REVISION28.md)) |
 | Lower a graphics setting for a while | `OptionOverride` |
-| Open your own form, chest menu included | `LocalFormShow` ([guide](REVISION26.md#forms)) |
-| Edit, move or fade chat lines | `ChatLineStylesSet` ([guide](REVISION26.md#chat-and-commands)) |
-| Decide about a packet before it is delivered | `PacketInterceptSet`, `PacketRuleSet` ([guide](REVISION26.md#packets)) |
+| Open your own form, chest menu included | `LocalFormShow` ([guide](revisions/REVISION26.md#forms)) |
+| Edit, move or fade chat lines | `ChatLineStylesSet` ([guide](revisions/REVISION26.md#chat-and-commands)) |
+| Decide about a packet before it is delivered | `PacketInterceptSet`, `PacketRuleSet` ([guide](revisions/REVISION26.md#packets)) |
 | Change the interface of the server's pack | `JsonUiPatch`, `HudControlsSet` |
 
-[Operations by area](OPERATIONS.md) has everything else. What stays closed is on [What plugins cannot do](CLIENT-COVERAGE.md).
+[Operations by area](README.md#reference) has everything else. What stays closed is on [What plugins cannot do](CLIENT-COVERAGE.md).

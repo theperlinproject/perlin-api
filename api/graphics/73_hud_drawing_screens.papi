@@ -1,0 +1,61 @@
+# ---- HUD ----
+struct HudControl @since(26) @doc("Change a control of the HUD by its hud_screen name, or by a native name from HudControls") {
+    control: string @max(64); hidden: bool; dx: f32; dy: f32; scale: f32 = 1; scaleY: f32 = 0 @doc("0 follows scale"); alpha: f32 = 1; rotation: f32 @unit(degrees); tint: u32 = 0xFFFFFFFF; layer: i32;
+}
+struct HudControlInfo @since(26) { control: string; element: i32 = -1 @doc("HudElement or -1"); drawn: bool; x: f32; y: f32; width: f32; height: f32; text: string; }
+struct HotbarView @since(26) { selected: f32 = -1 @doc("fractional while it moves; negative keeps it"); scroll: f32; itemScale: f32 = 1; bob: f32; }
+struct BarStyle @since(26) { value: f32 = -1 @doc("shown fill 0 to 1; negative keeps the real value"); color: u32 = 0xFFFFFFFF; background: u32 = 0xFFFFFFFF; hideText: bool; }
+op HudControlsSet = 0x9B80 @since(26) @hosts(client) @category(ui) (controls: list<HudControl> @max(256)) @doc("Replaces this plugin's list. Covers boss bars, scoreboard, titles, and controls added by packs. Changing both boss_bars and its JSON control covers every boss bar");
+op HudControlsGet = 0x9B81 @since(26) @hosts(client) @category(ui) -> (controls: list<HudControlInfo>) @doc("The first call starts the collection and answers Unavailable; ask again some ticks later");
+op HotbarViewSet = 0x9B82 @since(26) @hosts(client) @category(ui) (view: HotbarView, ticks: i32) @doc("Presentation only; the selected slot of the game stays");
+op HudBarSet = 0x9B83 @since(26) @hosts(client) @category(ui) (bar: string @doc("xp, boss:<index>"), style: BarStyle, ticks: i32) @doc("Style a bar of the HUD");
+op HudTextSet = 0x9B84 @since(26) @hosts(client) @category(ui) (control: string, text: string, ticks: i32) @doc("Replace the text of a HUD label. Empty restores it");
+op ScoreboardStyleSet = 0x9B85 @since(26) @hosts(client) @category(ui) (hideNumbers: bool, background: u32, header: u32, custom: bool @doc("use the two colours"), maxLines: i32) @doc("Style the sidebar");
+op ActionBarSet = 0x9B86 @since(26) @hosts(client) @category(ui) (text: string, stayMs: u32, background: bool) @doc("Show an action bar text on this client");
+op BossbarAdd = 0x9B87 @since(26) @hosts(client) @category(ui) (id: string, title: string, progress: f32, color: i32, notches: i32) @doc("Local boss bar. Create or replace. notches is 0, 6, 10, 12 or 20");
+op BossbarDrop = 0x9B88 @since(26) @hosts(client) @category(ui) (id: string) @doc("Remove a boss bar of the plugin");
+
+# ---- 2D drawing ----
+enum LayerBlend: u8 @since(26) { Alpha = 0; Add = 1; Invert = 2 @doc("inverts what is below where the layer is white"); Multiply = 3; Screen = 4; Difference = 5; Replace = 6; }
+struct BlurRegion @since(26) { x: f32 @doc("framebuffer pixels"); y: f32; width: f32; height: f32; radius: f32 @doc("rounded corners"); strength: f32 @doc("blur radius in pixels"); tint: u32; saturation: f32 = 1; alpha: f32 = 1; }
+struct FontGlyph @since(26) { codepoint: u32; u0: f32; v0: f32; u1: f32; v1: f32; width: f32; height: f32; bearingX: f32; bearingY: f32 @doc("from the top of the line"); advance: f32; page: u32 @doc("gfx texture id"); }
+struct GameTextRun @since(26) { text: string; x: f32; y: f32; scale: f32 = 1; color: u32 = 0xFFFFFFFF; shadow: bool = true; align: f32 @doc("0 left, 0.5 centre, 1 right"); font: string @doc("empty is the game font of the active packs"); }
+struct DollView @since(26) {
+    id: string @max(64); actor: u64 @doc("0 is the local player"); x: f32 @doc("framebuffer pixels"); y: f32; width: f32; height: f32; zoom: f32 = 1;
+    yaw: f32; pitch: f32; headYaw: f32; headPitch: f32; followPointer: bool; items: bool = true; armor: bool = true; animate: bool = true; alpha: f32 = 1; ticks: i32 = 2;
+}
+struct ItemIconRequest @since(26) { item: Item; x: f32; y: f32; size: f32; rotation: f32; alpha: f32 = 1; count: bool = true; durability: bool = true; cooldown: bool = true; }
+op LayerBlendSet = 0x9B90 @since(26) @hosts(client) @category(gfx) (layer: string, blend: LayerBlend) @doc("Choose how a layer mixes with the picture");
+op LayerClipSet = 0x9B91 @since(26) @hosts(client) @category(gfx) (layer: string, x: f32, y: f32, width: f32, height: f32, radius: f32) @doc("Rounded clip of a gfx or ui layer. Zero width removes it");
+op LayerTransformSet = 0x9B92 @since(26) @hosts(client) @category(gfx) @hot (layer: string, matrix: list<f32> @doc("a b c d tx ty"), alpha: f32) @doc("Move, scale, turn or fade a retained layer without sending it again");
+op LayerBlurSet = 0x9B93 @since(26) @hosts(client) @category(gfx) @hot (layer: string, regions: list<BlurRegion> @max(64)) @doc("Blur what lies below the layer inside these rectangles, before the layer is drawn. Regions are framebuffer pixels, also for a ui layer");
+op GameTextDraw = 0x9B94 @since(26) @hosts(client) @category(gfx) @hot (layer: string, z: i32, runs: list<GameTextRun>) @doc("Text with formatting codes in the font of the game, in GUI pixels. An empty list clears it");
+op GameTextMeasure = 0x9B95 @since(26) @hosts(client) @category(gfx) (runs: list<GameTextRun>, wrapWidth: f32) -> (sizes: list<pair<f32, f32>>) @doc("Size of texts in the font of the game");
+op FontLoad = 0x9B96 @since(26) @hosts(client) @category(gfx) (name: string, path: string, size: f32) @doc("TrueType font of the plugin's folder for GameTextRun; fonts with PostScript outlines (.otf) are refused");
+op FontGlyphsGet = 0x9B97 @since(26) @hosts(client) @category(gfx) (font: string, text: string) -> (glyphs: list<FontGlyph>, lineHeight: f32) @doc("Glyphs and line height of a font");
+op PackTextureUse = 0x9B98 @since(26) @hosts(client) @category(gfx) (path: string) -> (texture: u32, width: i32, height: i32, frames: i32) @doc("Texture of the active packs as a gfx texture. It follows pack changes");
+op ItemIconsDraw = 0x9B99 @since(26) @hosts(client) @category(gfx) @hot (layer: string, z: i32, icons: list<ItemIconRequest>) @doc("Items as the game draws them, 3D blocks and glint included, in GUI pixels. An empty list clears them");
+op DollSet = 0x9B9A @since(26) @hosts(client) @category(render) @hot (doll: DollView) @doc("Draw an actor into a rectangle of the screen. At most 16 per plugin");
+op DollClear = 0x9B9B @since(26) @hosts(client) @category(render) (id: string) @doc("Remove a player doll");
+op NativeDollSet = 0x9B9C @since(26) @hosts(client) @category(ui) (hidden: bool, dx: f32, dy: f32, scale: f32, yaw: f32, ticks: i32) @doc("The paper doll of the HUD");
+op FrameCapture = 0x9B9D @since(26) @hosts(client) @permission(Gpu) @category(gfx) (id: u32, stage: i32 @doc("0 world, 1 with HUD, 2 finished"), width: i32, height: i32) @doc("Copy a coming frame; the FrameCaptured event brings it. Zero size keeps the framebuffer size");
+struct EventFrameCaptured @since(26) { id: u32; width: i32; height: i32; rgba: bytes; }
+event FrameCaptured = 88 @since(26) @hosts(client) @category(gfx) EventFrameCaptured @doc("Pixels of a captured frame");
+
+# ---- Screens and transitions ----
+struct ScreenTransition @since(26) { openMs: u32; closeMs: u32; fade: bool = true; scaleFrom: f32 = 1; offsetX: f32; offsetY: f32; easing: string @doc("smooth, linear, sine, cubic, quint or out; empty is smooth"); fadeBackground: bool = true; }
+struct ScreenView @since(26) { alpha: f32 = 1; scale: f32 = 1; dx: f32; dy: f32; dim: f32 = -1 @doc("darkening behind the screen, negative keeps it"); blur: f32 = -1; }
+struct EventScreenTransition @since(26) { screen: Screen = None; route: string; opening: bool; server: bool @doc("form or container of the server"); }
+struct ScreenWidgetRect @since(26) { id: string; kind: i32 @doc("0 other, 1 button, 2 slider, 3 slot, 4 control of JSON UI"); text: string; x: f32; y: f32; width: f32; height: f32; enabled: bool; hovered: bool; focused: bool; }
+op ScreenTransitionSet = 0x9BA0 @since(26) @hosts(client) @permission(Control) @category(ui) (screens: list<Screen> @doc("empty means all"), transition: ScreenTransition) @doc("Entrance and exit animation of native screens. Zero times remove it");
+op ScreenViewSet = 0x9BA1 @since(26) @hosts(client) @permission(Control) @category(ui) @hot (view: ScreenView, ticks: i32) @doc("Opacity and placement of the open screen, player model and items included");
+op ScreenWidgetsGet = 0x9BA2 @since(26) @hosts(client) @permission(Control) @category(ui) -> (widgets: list<ScreenWidgetRect>) @doc("Interactive widgets of the open screen; typed text is left out");
+op ScreenWidgetPress = 0x9BA3 @since(26) @hosts(client) @permission(Control) @category(ui) (id: string) @doc("Press a widget of the open screen");
+op ScreenClose = 0x9BA4 @since(26) @hosts(client) @permission(Control) @category(ui) @doc("Close the open native screen the way Escape does");
+op ScreenRouteOpen = 0x9BA5 @since(26) @hosts(client) @permission(Control) @category(ui) (route: string) -> (opened: bool) @doc("servers, worlds, settings, settings/video, packs, skins, mods and other pages from ScreenRoutes");
+op ScreenRoutes = 0x9BA6 @since(26) @hosts(client) @category(ui) -> (routes: list<string>) @doc("Screens that are open");
+op WindowDrag = 0x9BA7 @since(26) @hosts(client) @category(ui) (x: f32, y: f32, width: f32, height: f32, id: string) @doc("Area of a plugin screen that drags the window with this id; releases and touch are followed by the client. Zero width removes it");
+op WindowDragGet = 0x9BA8 @since(26) @hosts(client) @category(ui) (id: string) -> (active: bool, dx: f32, dy: f32) @doc("Movement of a window drag");
+op JsonUiPatch = 0x9BA9 @since(26) @hosts(client) @permission(Control) @category(ui) (id: string, file: string, json: string, ticks: i32) @doc("Lay a JSON UI definition over the active packs, with the rules of pack UI files. Empty json removes it");
+op JsonUiBindingSet = 0x9BAA @since(26) @hosts(client) @permission(Control) @category(ui) @hot (name: string, value: string) @doc("Value for a binding name used by JsonUiPatch");
+event ScreenTransitioned = 89 @since(26) @hosts(client) @category(ui) EventScreenTransition @doc("A screen starts to open or close");

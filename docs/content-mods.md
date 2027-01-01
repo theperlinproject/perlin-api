@@ -1,6 +1,6 @@
 # Content mods
 
-See the [revision 10 guide](REVISION10.md) for registration, persistence and working examples.
+See the [revision 10 guide](revisions/REVISION10.md) for registration, persistence and working examples.
 
 The server plugin registers content during startup. Perlite advertises namespaced items and blocks in the login registries.
 Entities use a vanilla body with configurable behavior. Custom biomes can replace part of a base biome and supply

@@ -1,0 +1,59 @@
+# ---- Server style forms made by a plugin ----
+enum LocalFormKind: u8 @since(26) { Menu = 0; Message = 1; Custom = 2; Chest = 3 @doc("a grid of item slots with the look of a container"); }
+struct LocalFormButton @since(26) { text: string; image: string @doc("pack texture path or https address"); enabled: bool = true; }
+struct LocalFormField @since(26) {
+    kind: FormElement = Label; label: string; placeholder: string; text: string; choices: list<string>;
+    low: f64 = 0; high: f64 = 0; step: f64 = 0; number: f64 = 0 @doc("Slider value, or index of the choice"); enabled: bool = false;
+}
+struct LocalFormSlot @since(26) { slot: i32; item: Item; image: string @doc("drawn in place of the item when set"); }
+struct LocalForm @since(26) {
+    id: string @max(64); kind: LocalFormKind = Menu; title: string; body: string;
+    buttons: list<LocalFormButton> @max(1024); fields: list<LocalFormField> @max(256);
+    rows: i32 = 0 @doc("Chest: rows of nine slots, 1 to 6"); slots: list<LocalFormSlot>;
+    canClose: bool = true; packLayout: bool = true @doc("let JSON UI of active packs lay it out like a form of the server. A chest always has the built-in look");
+}
+struct EventLocalForm @since(26) {
+    id: string; closed: bool; button: i32 = -1 @doc("index in buttons, or the slot of a chest");
+    fields: list<LocalFormField> @doc("Custom: current state of every field");
+}
+struct EventFormShown @since(26) { token: u64; id: u32; kind: u32; title: string; }
+struct FormButtonDetail @since(26) { text: string; image: string; imageKind: string @doc("path, url or empty"); loaded: bool; }
+op LocalFormShow = 0x9B20 @since(26) @hosts(client) @category(ui) (form: LocalForm) @doc("Open or replace a form of this plugin in the same screen that shows forms of servers. Nothing is sent");
+op LocalFormClose = 0x9B21 @since(26) @hosts(client) @category(ui) (id: string) @doc("Raises no LocalFormAnswer");
+op FormButtonsGet = 0x9B22 @since(26) @hosts(client) @permission(Control) @category(ui) (token: u64) -> (buttons: list<FormButtonDetail>) @doc("Buttons of the open server form with their pictures; press one with ClientFormChoose");
+op FormTextSet = 0x9B23 @since(26) @hosts(client) @permission(Control) @category(ui) (token: u64, title: string, body: string, buttons: list<string>) @doc("Change what the open server form shows. An empty title, body or list keeps the current one. The answer keeps the original indices");
+event LocalFormAnswer = 123 @since(26) @hosts(client) @category(ui) EventLocalForm @doc("Only for the plugin that opened the form");
+event FormShown = 124 @since(26) @hosts(client) @cancellable @category(ui) EventFormShown @doc("A server form is about to open. Cancel to answer it as closed");
+
+# ---- Input ----
+struct GamepadState @since(26) {
+    index: i32; name: string; connected: bool; buttons: u32 @doc("bit n is SDL gamepad button n");
+    leftX: f32; leftY: f32; rightX: f32; rightY: f32; leftTrigger: f32; rightTrigger: f32;
+    gyro: bool; accelerometer: bool; battery: i32 = -1 @doc("percent, -1 when unknown");
+}
+struct EventGamepadInput @since(26) { index: i32; button: i32 = -1; axis: i32 = -1; down: bool; value: f32; }
+struct TouchPoint @since(26) { id: u64; x: f32; y: f32; pressure: f32; }
+struct EventTouchInput @since(26) { point: TouchPoint; phase: i32 @doc("0 down, 1 move, 2 up"); }
+struct EventActionPressed @since(26) { action: string; down: bool; inScreen: bool; binding: string; }
+struct EventWheelInput @since(26) { inScreen: bool; screen: Screen = None; dx: f32; dy: f32 @doc("notches, up is positive"); x: f32 @doc("pointer in framebuffer pixels"); y: f32; }
+struct EventScreenKey @since(26) { screen: Screen = None; key: i32; button: i32 = -1; down: bool; repeat: bool; ctrl: bool; shift: bool; alt: bool; x: f32; y: f32; }
+struct MoveInput @since(26) { active: bool; forward: f32; strafe: f32; jump: bool; sneak: bool; sprint: bool; }
+op GamepadList = 0x9B30 @since(26) @hosts(client) @category(input) -> (pads: list<GamepadState>) @doc("Connected gamepads");
+op GamepadRumble = 0x9B31 @since(26) @hosts(client) @category(input) (index: i32, low: f32, high: f32, durationMs: u32) @doc("Rumble a gamepad");
+op GamepadLight = 0x9B32 @since(26) @hosts(client) @category(input) (index: i32, color: u32) @doc("The default colour returns when the plugin stops");
+op MotionSensorGet = 0x9B33 @since(26) @hosts(client) @category(input) -> (available: bool, gyroX: f32, gyroY: f32, gyroZ: f32, accelX: f32, accelY: f32, accelZ: f32) @doc("Radians per second and metres per second squared, from the gamepad in use or the device");
+op TouchPointsGet = 0x9B34 @since(26) @hosts(client) @category(input) -> (points: list<TouchPoint>) @doc("Fingers on the screen");
+op KeyboardShow = 0x9B35 @since(26) @hosts(client) @category(input) (show: bool, x: f32, y: f32, width: f32, height: f32) @doc("On-screen keyboard and text input for a field of the plugin at this framebuffer rectangle. The plugin must hold the keyboard, and text arrives as its text input");
+op KeyboardStateGet = 0x9B36 @since(26) @hosts(client) @category(input) -> (supported: bool, visible: bool, height: f32 @doc("0 when the system does not tell"), composing: string) @doc("State and height of the on-screen keyboard");
+op ActionConsume = 0x9B37 @since(26) @hosts(client) @permission(Control) @category(input) (action: string, ticks: i32) @doc("Keep an action from the game while the lease lasts, in play and in screens; 0 ends it");
+op ActionPress = 0x9B38 @since(26) @hosts(client) @permission(Control) @category(input) (action: string, ticks: i32) @doc("Hold a native action by name for a number of ticks");
+op MoveInputSet = 0x9B39 @since(26) @hosts(client) @permission(Control) @category(input) (input: MoveInput, ticks: i32) @doc("Replace the movement input before the movement step. Collision and speed rules stay those of the server");
+op MoveInputGet = 0x9B3A @since(26) @hosts(client) @category(input) -> (input: MoveInput) @doc("What the devices ask for, before MoveInputSet");
+op ScreenMovementSet = 0x9B3B @since(26) @hosts(client) @permission(Control) @category(input) (screens: list<Screen>, enabled: bool) @doc("Movement keys keep working while one of these screens is open and no text field has the focus");
+op CursorSet = 0x9B3C @since(26) @hosts(client) @permission(Control) @category(input) (shape: string, visible: bool) @doc("arrow, text, hand, move, resize_h, resize_v, wait; empty gives it back to the game");
+op PointerMove = 0x9B3D @since(26) @hosts(client) @permission(Control) @category(input) (x: f32, y: f32) @doc("Framebuffer pixels, while a screen is open");
+event ActionPressed = 125 @since(26) @hosts(client) @cancellable @category(input) EventActionPressed @doc("A bound native action, whichever device it came from. Cancel and the game does not see it");
+event WheelInput = 126 @since(26) @hosts(client) @cancellable @category(input) EventWheelInput @doc("The wheel turned, also without a mouse grab. Cancel and hotbar, zoom and lists do not see it");
+event ScreenKey = 127 @since(26) @hosts(client) @cancellable @category(input) EventScreenKey @doc("Key or mouse button in an open screen. Escape cannot be cancelled. Account screens report nothing");
+event GamepadInput = 81 @since(26) @hosts(client) @cancellable @hot @category(input) EventGamepadInput @doc("A button or stick of a gamepad changed");
+event TouchInput = 82 @since(26) @hosts(client) @cancellable @hot @category(input) EventTouchInput @doc("A finger touched, moved or left the screen");

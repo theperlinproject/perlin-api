@@ -1,6 +1,8 @@
 # Speed and platforms
 
-## Which engine runs a plugin
+For a [Lua script](luau.md), subscribe only to the events you need and keep repeated work out of the frame callback. The engine table and measurements below cover WASM. See [choosing a language](languages.md).
+
+## Which engine runs a compiled plugin
 
 | Platform | Engine | Modules |
 | --- | --- | --- |
@@ -29,7 +31,7 @@ Phones and consoles are slower than this computer, so expect longer times there.
 
 * **Compile with `-O2` or `-O3`.** `build.sh` uses `-O2`. With `-Os` the text example took 36.6 ms on wasm3 instead of 22.7.
 * **Subscribe only to what you need.** A plugin that has no handler for an event is not called.
-* **Do not send what did not change.** `ctx.hud` and `gfx::Layer` compare for you. To move, fade or hide a layer, use [`GfxLayerConfigure`](REVISION5.md) or `LayerTransformSet` and leave its content alone.
+* **Do not send what did not change.** `ctx.hud` and `gfx::Layer` compare for you. To move, fade or hide a layer, use [`GfxLayerConfigure`](revisions/REVISION5.md) or `LayerTransformSet` and leave its content alone.
 * **Ask once per frame, not once per item.** `Entities`, `Region`, `BatchRead` and `BatchApply` return many things with one call.
 * **Work on ticks when you can.** There are 20 ticks per second and often more than 100 frames.
 * **Move heavy work off the frame.** [Background callbacks](background.md) do not hold up the game.

@@ -7,23 +7,24 @@ GUIDES = {
     2: ('camera-blocks-animation.md', 'Camera, block rendering and animation'),
     3: ('content-mods.md', 'Content mods'),
     4: ('AUTOMATION.md', 'Client automation'),
-    5: ('REVISION5.md', 'Retained graphics'),
-    7: ('REVISION7.md', 'Lighting and server actors'),
-    8: ('REVISION8.md', 'GPU, jobs and world tools'),
-    9: ('REVISION9.md', 'Timers, data jobs and snapshots'),
-    10: ('REVISION10.md', 'Content, dependencies and background work'),
-    11: ('REVISION11.md', 'HUD layout'),
+    5: ('revisions/REVISION5.md', 'Retained graphics'),
+    7: ('revisions/REVISION7.md', 'Lighting and server actors'),
+    8: ('revisions/REVISION8.md', 'GPU, jobs and world tools'),
+    9: ('revisions/REVISION9.md', 'Timers, data jobs and snapshots'),
+    10: ('revisions/REVISION10.md', 'Content, dependencies and background work'),
+    11: ('revisions/REVISION11.md', 'HUD layout'),
     16: ('PACKETS.md', 'Packet control'),
-    17: ('REVISION17.md', 'Client access'),
-    18: ('REVISION18.md', 'Forms, books and benchmarks'),
-    19: ('REVISION19.md', 'Game state and GPU layers'),
-    20: ('REVISION20.md', 'Shared bindings and runtime assets'),
-    21: ('REVISION21.md', 'Alternate bindings, maps and actor state'),
-    22: ('REVISION22.md', 'Post effects, lights and camera paths'),
-    23: ('REVISION23.md', 'Rigging, world edits and emitters'),
-    26: ('REVISION26.md', 'Gaps found by mod ports'),
-    27: ('REVISION27.md', 'Culling'),
-    28: ('REVISION28.md', 'Performance control'),
+    17: ('revisions/REVISION17.md', 'Client access'),
+    18: ('revisions/REVISION18.md', 'Forms, books and benchmarks'),
+    19: ('revisions/REVISION19.md', 'Game state and GPU layers'),
+    20: ('revisions/REVISION20.md', 'Shared bindings and runtime assets'),
+    21: ('revisions/REVISION21.md', 'Alternate bindings, maps and actor state'),
+    22: ('revisions/REVISION22.md', 'Post effects, lights and camera paths'),
+    23: ('revisions/REVISION23.md', 'Rigging, world edits and emitters'),
+    26: ('revisions/REVISION26.md', 'Gaps found by mod ports'),
+    27: ('revisions/REVISION27.md', 'Culling'),
+    29: ('revisions/REVISION29.md', 'Springs, NPCs, GPU targets and world overlays'),
+    28: ('revisions/REVISION28.md', 'Performance control'),
 }
 
 def link(api, r):
@@ -54,7 +55,7 @@ def names(items):
 
 def operations(api):
     out = ['# Operations by area', '',
-           'Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this file.', '',
+           'Generated from `api/**/*.papi` by `codegen/generate.py`. Edit the schema, not this file.', '',
            f'Revision {api.version} has {len(api.ops)} operations and {len(api.events)} events: '
            + ', '.join(f'{sum(h in o.hosts for o in api.ops)} operations and {sum(h in e.hosts for e in api.events)} events on the {h}'
                        for h in ('client', 'server')) + '. Some are on both. '
@@ -77,7 +78,7 @@ def operations(api):
 
 def revisions(api):
     out = ['# What each revision added', '',
-           'Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this file.', '',
+           'Generated from `api/**/*.papi` by `codegen/generate.py`. Edit the schema, not this file.', '',
            'Every revision only adds, so a plugin built for one keeps working on all later ones. See [Versioning](versioning.md).', '']
     for r in range(api.version, 0, -1):
         ops = [o for o in api.ops if since(o) == r]
@@ -100,7 +101,7 @@ def revisions(api):
 
 def generate(api):
     out = [f'# Perlin mod API reference (schema v{api.version})', '',
-           'Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this file.', '',
+           'Generated from `api/**/*.papi` by `codegen/generate.py`. Edit the schema, not this file.', '',
            '## Tags', '', '| Tag | Parameters | Applies to | Meaning |', '|---|---|---|---|']
     for t in api.tags.values():
         out.append(f'| `@{t.name}` | {", ".join(t.params) or "-"} | {", ".join(t.targets)} | {t.doc()} |')
@@ -133,4 +134,19 @@ def generate(api):
                                 [next((t.args[0] for t in f.tags if t.name == 'doc' and t.args), '')]).strip()
                 out.append(f'| {f.name} | {link(api, f.type)} | {f.default.text if f.default else ""} | {note} |')
         out.append('')
-    return {'docs/API.md': '\n'.join(out) + '\n', 'docs/OPERATIONS.md': operations(api), 'docs/REVISIONS.md': revisions(api)}
+    return {'api/README.md': source_index(api), 'docs/API.md': '\n'.join(out) + '\n', 'docs/OPERATIONS.md': operations(api), 'docs/REVISIONS.md': revisions(api)}
+
+
+def source_index(api):
+    lines = ['# Schema sources', '',
+             'Edit the relevant `.papi` file and run `python3 codegen/generate.py` from the repository root.',
+             'The numeric prefixes control parse order. The `@since` tag records the revision.', '',
+             'See [the syntax guide](../docs/schema-and-codegen.md) and [operations by area](../docs/OPERATIONS.md).',
+             'This index is generated from the same declarations as the SDK.', '',
+             '| Source | Operations | Events |', '| --- | ---: | ---: |']
+    files = {d.file for d in [*api.tags.values(), *api.order, *api.ops, *api.events]}
+    for path in sorted(files):
+        ops = sum(d.file == path for d in api.ops)
+        events = sum(d.file == path for d in api.events)
+        lines.append(f'| [{path}]({path}) | {ops} | {events} |')
+    return '\n'.join(lines) + '\n'

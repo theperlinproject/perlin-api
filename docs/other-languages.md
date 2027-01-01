@@ -1,6 +1,6 @@
 # Other languages and the wire contract
 
-A plugin is any WebAssembly module (core wasm, no component model), 32-bit or 64-bit (memory64). 32-bit modules run on every platform, 64-bit ones only where Perlin compiles plugins, see [Speed and platforms](performance.md). C gets the whole API from `perlin.h`; other languages generate their bindings from `api/perlin_api.json`. The contract:
+A compiled plugin is a WebAssembly module (core wasm, no component model), 32-bit or 64-bit (memory64). 32-bit modules run on every platform, 64-bit ones only where Perlin compiles plugins, see [Speed and platforms](performance.md). C gets the whole API from `perlin.h`; other languages can use the **perlin-schema** Actions artifact or run `python3 codegen/generate.py --only json` to export `api/perlin_api.json`. The contract:
 
 * Import module `perlin`, name `call`: `(op: i32, in: ptr, in_len, out: ptr, out_cap) -> i32`.
 * Export `perlin_alloc(size) -> ptr`, `perlin_free(ptr)`, `perlin_event(id: i32, ptr, len) -> i32`, and `perlin_subscriptions_word(word: i32) -> i32` (bit `id % 32` of word `id / 32`, event ids go up to 127). Older modules export `perlin_subscriptions() -> i32` for the ids 0 to 31 and `perlin_subscriptions_hi() -> i32` for 32 to 63 instead; without any of them the host sends every event.

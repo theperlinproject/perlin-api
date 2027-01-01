@@ -1,38 +1,40 @@
 # Perlin API
 
-The API for Perlin plugins: a header-only SDK (C and C++), the schema it is generated from, the code generator, and the host core that runs plugins in the game and the dedicated server.
+Use **Lua** for small mods you can edit while playing. Use **C++ or C compiled to WebAssembly** for larger plugins and performance-sensitive work. All three use one [API schema](api/).
 
-Plugins are WebAssembly modules written in C++23 or C. They run in a sandbox, can read almost everything the game knows, and can draw on the HUD, add commands and key binds and react to game events.
+| I want to | Start here |
+| --- | --- |
+| Choose a language | [Lua for small scripts, C++ or C for compiled plugins](docs/languages.md) |
+| Edit a mod while playing | [Luau guide](docs/luau.md) · [Coordinates example](examples/luau/Coordinates.luau) |
+| Build a WebAssembly mod | [C++ quickstart](docs/getting-started.md) · [Build tools](docs/building.md) · [Examples](examples/) |
+| Find a call or event | [Feature guide](docs/feature-guide.md) · [Reference](docs/README.md#reference) |
+| Change the API | [Contributing](docs/contributing.md) · [Schema syntax](docs/schema-and-codegen.md) |
 
-```cpp
-#include <perlin/perlin.hpp>
+## Try Lua with Luau
 
-using namespace perlin;
+Save this as `mods/hello.luau` in a Luau-enabled Perlin client.
 
-class Hello : public Plugin {
-public:
-    void registerCommands(Context& ctx) override {
-        ctx.command<"here">("prints your block position", [] {
-            if (auto p = game::player())
-                (void)act::message("you are at {}", BlockPos(game::position(*p)));
-        });
-    }
-};
-PERLIN_REGISTER(Hello)
+```luau
+papi.on("Connected", function()
+    papi.Toast({text = "Connected", ms = 3000})
+end)
 ```
 
-* Documentation: [docs/](docs/README.md), starting with [Getting started](docs/getting-started.md).
-* Use the headers from CMake: `FetchContent_Declare(perlin_api GIT_REPOSITORY https://github.com/theperlinproject/perlin-api.git GIT_TAG main)`, then `target_link_libraries(my_plugin PRIVATE perlin::api)`. Or just add `sdk/` to the include path.
-* Changing the API: [docs/contributing.md](docs/contributing.md).
+Open **Mods** to edit, reload or disable it. You can also use an external editor with **Hot Reload On Save** enabled.
 
-## Find your way
+## Get the SDK
 
-| You want to | Read |
+GitHub Actions builds **perlin-sdk** with ready-to-use headers, Luau definitions, examples and the reference. **perlin-schema** contains an optional JSON export for developers writing language bindings.
+
+For a source checkout, CMake and the plugin build scripts generate the headers with Python 3. Run `python3 codegen/generate.py` once before using a raw include path. Link CMake targets to `perlin::api` or include `<perlin/perlin.hpp>` with `sdk/` on the include path.
+
+## Repository map
+
+| Folder | Purpose |
 | --- | --- |
-| Write a first plugin | [Getting started](docs/getting-started.md) |
-| Know which call builds a feature | [Building real features](docs/feature-guide.md) |
-| Look up an operation | [Operations by area](docs/OPERATIONS.md), [full reference](docs/API.md) |
-| See what a revision added | [All revisions](docs/REVISIONS.md) |
-| Know what is not possible | [What plugins cannot do](docs/CLIENT-COVERAGE.md) |
-| Run on phones, consoles and the web | [Speed and platforms](docs/performance.md) |
-| Copy a working mod | [examples/](examples) |
+| [api](api/) | Editable declarations grouped by feature and frozen compatibility snapshots |
+| [sdk](sdk/) | Public headers for compiled mods |
+| [host](host/) | Plugin execution, sandboxing and dispatch |
+| [codegen](codegen/) | One parser and the output generators |
+| [cmake](cmake/) · [tools](tools/) · [tests](tests/) | Build integration, checks and tests |
+| [docs](docs/) · [examples](examples/) | Guides and working mods |

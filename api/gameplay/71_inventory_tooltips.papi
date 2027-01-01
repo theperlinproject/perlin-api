@@ -1,0 +1,47 @@
+# ---- Items, slots and containers ----
+struct PointerSlot @since(26) { found: bool; slot: i32 = -1 @doc("same slot address as InventoryClick"); x: f32 @doc("GUI pixels"); y: f32; width: f32; height: f32; item: Item; }
+struct SlotRect @since(26) { slot: i32; x: f32 @doc("GUI pixels"); y: f32; width: f32; height: f32; item: Item; }
+struct EnchantmentDetail @since(26) { id: i32; name: string; level: i32; label: string; }
+struct BannerLayer @since(26) { pattern: string; color: i32; }
+struct ContainerStack @since(26) { slot: i32 @doc("index inside the container"); item: Item; }
+struct ItemDetails @since(26) @doc("Everything the client knows of a stack") {
+    item: Item; numericId: i32; blockRuntimeId: i32; maxCount: i32; maxDurability: i32; repairCost: i32; unbreakable: bool;
+    colored: bool; color: u32 @doc("0xRRGGBB of dyed leather"); trimPattern: string; trimMaterial: string;
+    enchantments: list<EnchantmentDetail>; banner: list<BannerLayer>; contents: list<ContainerStack> @doc("shulker box, bundle or crossbow");
+    bees: i32 = -1; honey: i32 = -1; potion: i32 = -1; mapId: i64 = -1; bookPages: i32 = -1;
+    canDestroy: list<string>; canPlaceOn: list<string>; nbtTags: u32; components: list<string>;
+}
+struct ItemTraits @since(26) {
+    tool: Tool = None; material: string; armorSlot: i32 = -1 @doc("0 head to 3 feet"); armor: i32; toughness: f32; attack: f32;
+    use: string @doc("eat, drink, bow, crossbow, trident, spear, shield, spyglass, brush, horn or empty"); useTicks: i32;
+    nutrition: i32; saturation: f32; rarity: i32; offhand: bool; fuelTicks: i32; tags: list<string>;
+}
+struct BlockEntityDetails @since(26) {
+    found: bool; type: string; customName: string; items: list<ContainerStack>; itemsKnown: bool @doc("servers send contents only when the container is opened");
+    command: string; commandOutput: string; text: list<string>; bees: i32 = -1; banner: list<BannerLayer>; note: i32 = -1; nbt: bytes @doc("network little endian; empty when unknown");
+}
+struct EventContainerContent @since(26) { title: string; type: string; hasPosition: bool; x: i32; y: i32; z: i32; items: list<ContainerStack>; }
+op PointerSlotGet = 0x9B40 @since(26) @hosts(client) @category(inventory) -> PointerSlot @doc("Slot under the pointer");
+op SlotRectsGet = 0x9B41 @since(26) @hosts(client) @category(inventory) -> (slots: list<SlotRect>) @doc("Every item slot of the open screen");
+op ItemDetailsGet = 0x9B42 @since(26) @hosts(client) @category(inventory) (slot: i32 @doc("slot address; -1 is the slot under the pointer")) -> ItemDetails @doc("Everything known about the item of a slot");
+op ItemNbtGet = 0x9B43 @since(26) @hosts(client) @category(inventory) (slot: i32, json: bool) -> (data: bytes) @doc("Raw tag as network little endian NBT, or as JSON text");
+op ActorItemDetails = 0x9B44 @since(26) @hosts(client) @category(entity) (actor: u64, slot: i32 @doc("0 main hand, 1 off hand, 2 head to 5 feet, 6 dropped item")) -> ItemDetails @doc("Everything known about an item an actor wears or holds");
+op ItemTraitsGet = 0x9B45 @since(26) @hosts(client) @category(inventory) (name: string) -> ItemTraits @doc("Tool, armor, attack, use and food values of an item");
+op BlockEntityDetailsGet = 0x9B46 @since(26) @hosts(client) @category(world) (x: i32, y: i32, z: i32) -> BlockEntityDetails @doc("Contents, texts and state of a block entity");
+op LastContainerGet = 0x9B47 @since(26) @hosts(client) @category(inventory) (ender: bool) -> EventContainerContent @doc("Contents of the container, or of the ender chest, opened last in this session");
+op SlotMoveMany = 0x9B48 @since(26) @hosts(client) @permission(Control) @category(inventory) (moves: list<pair<i32, i32>>, perTick: u32) -> (queued: u32) @doc("Queue swaps between slot addresses through native inventory actions");
+op SlotLockSet = 0x9B49 @since(26) @hosts(client) @permission(Control) @category(inventory) (slots: list<i32>) @doc("The player cannot move, drop or swap these slots. Replaces the previous list");
+op RecipeBookSet = 0x9B4A @since(26) @hosts(client) @permission(Control) @category(inventory) (open: bool, tab: string @doc("construction, equipment, items or nature"), search: string, craftableOnly: bool) @doc("Open or filter the recipe book");
+op RecipeBookGet = 0x9B4B @since(26) @hosts(client) @category(inventory) -> (available: bool, open: bool, tab: string, search: string, craftableOnly: bool) @doc("State of the recipe book");
+event ContainerContent = 83 @since(26) @hosts(client) @category(inventory) EventContainerContent @doc("Contents of an opened container arrived");
+
+# ---- Tooltips ----
+struct TooltipStyle @since(26) @doc("Colours are ARGB") {
+    scale: f32 = 1; scrollX: f32; scrollY: f32; wrapWidth: f32 @doc("GUI pixels, 0 is no wrap"); background: u32; border: u32; borderEnd: u32; custom: bool @doc("use the three colours"); alpha: f32 = 1;
+}
+struct TooltipImage @since(26) { texture: u32 @doc("gfx texture id"); width: f32; height: f32; above: bool; }
+op TooltipStyleSet = 0x9B50 @since(26) @hosts(client) @category(ui) (style: TooltipStyle) @doc("Style the tooltips");
+op TooltipReplace = 0x9B51 @since(26) @hosts(client) @category(ui) (lines: list<string>) @doc("Inside the Tooltip event: replace every line");
+op TooltipItems = 0x9B52 @since(26) @hosts(client) @category(ui) (items: list<ContainerStack>, columns: i32, rows: i32) @doc("Inside the Tooltip event: draw a slot grid under the text, such as a shulker box preview");
+op TooltipImageAdd = 0x9B53 @since(26) @hosts(client) @category(ui) (image: TooltipImage) @doc("Inside the Tooltip event");
+op TooltipRectGet = 0x9B54 @since(26) @hosts(client) @category(ui) -> (visible: bool, x: f32, y: f32, width: f32, height: f32) @doc("Position and size of the tooltip on screen");

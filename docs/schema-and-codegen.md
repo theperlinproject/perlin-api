@@ -1,6 +1,6 @@
 # Schema and code generation
 
-## The schema (`api/*.papi`)
+## The schema (`api/**/*.papi`)
 
 This repository is the Perlin mod API. Everything a plugin can call or receive, on the client and on the server, is declared once in the schema files in `api/`, and everything else is generated from them by `codegen/generate.py`:
 
@@ -23,13 +23,15 @@ Declarations are `api`, `tag`, `const`, `enum`, `flags`, `alias`, `struct`, `op`
 | `sdk/perlin/gen/event_tags.hpp`, `plugin_wire.hpp` | `event::Name` tags and the automatic `onName` wiring for plugin classes. |
 | `sdk/perlin/gen/client_service.hpp`, `server_service.hpp` | A host interface per program: a virtual `OpName(ctx, request)` per op it serves, and `Bind(table)` registering them all. The server implements `ServerService`; an op it does not override answers `Unavailable`. |
 | `sdk/perlin/gen/coverage.hpp`, `sdk/perlin/abi_table.h` | Op and event lists per host, and an X-macro table for C. |
-| `api/perlin_api.json` | The whole schema as JSON, for C#, Rust, Java, Zig, Python and JavaScript generators. |
+| `api/perlin_api.json` | Optional export with `--only json`, for C#, Rust, Java, Zig, Python and JavaScript generators. |
+| `sdk/luau/perlin.d.luau` | Luau language server definitions |
+| `host/luau/Schema.inc` | Luau wire types and dispatch tables |
 | `docs/API.md` | The reference: every op, event, enum and struct with its tags. |
 | `docs/OPERATIONS.md`, `docs/REVISIONS.md` | The operations by area, and what each revision added. |
 
 `generate.py --check` runs in ctest (`perlin_api_codegen_check`), and `tools/check_api.py` fails when the schema has an op or event a host never serves. `abi::host::RequestMatchesSchema` / `ResponseMatchesSchema` check any message against the schema; set `PERLIN_MOD_WIRE_CHECK=1` to make the client log every call that does not match.
 
-Adding an operation is: one `op` line in the schema, run the generator, then either override `OpName` in the server's service or `Handle<Op::Name>` in the client. The wrappers in C and C++ appear by themselves.
+Adding an operation is: one `op` line in the schema, run the generator, then either override `OpName` in the server's service or `Handle<Op::Name>` in the client. The C, C++ and Luau bindings are generated together.
 
 Server plugins have friendly wrappers in `perlin/server.hpp` plus every generated call:
 
